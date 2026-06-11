@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>রসায়ন ল্যাব (Chemistry Lab) — NextEdu</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+    :root {
+      --font: 'Space Grotesk', 'Noto Sans Bengali', sans-serif;
+      --display: 'Syne', sans-serif;
+      --r: 14px;
+      --rl: 20px;
+      --rxl: 28px;
+    }
+
+    body.theme-light {
+      --bg: #FFFFFF;
+      --bg2: #F3F4F6;
+      --bg3: #E5E7EB;
+      --bg4: #FFFFFF;
+      --text: #111827;
+      --text1: #111827;
+      --text2: #6B7280;
+      --text3: #374151;
+      --muted: #9CA3AF;
+      --teal: #00A63E;
+      --teal2: #00B14F;
+      --cyan: #008F3A;
+      --purple: #1D4ED8;
+      --amber: #F59E0B;
+      --coral: #DC2626;
+      --emerald: #059669;
+      --pink: #DB2777;
+      --glass: rgba(243, 244, 246, 0.7);
+      --glass2: rgba(0, 166, 62, 0.04);
+      --glass3: rgba(0, 166, 62, 0.1);
+      --border: rgba(0, 0, 0, 0.08);
+      --border2: rgba(0, 166, 62, 0.25);
+      --border3: rgba(0, 166, 62, 0.45);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --hover: #E6F7ED;
+    }
+
+    body.theme-dark {
+      --bg: #050a14;
+      --bg2: #080e1c;
+      --bg3: #0d1525;
+      --bg4: #111d30;
+      --teal: #00d4aa;
+      --teal2: #00f5c8;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #818cf8;
+      --emerald: #10b981;
+      --pink: #f472b6;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass2: rgba(255, 255, 255, 0.055);
+      --glass3: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.065);
+      --border2: rgba(0, 212, 170, 0.25);
+      --border3: rgba(0, 212, 170, 0.45);
+      --text: #e8f0ff;
+      --text1: #e8f0ff;
+      --text2: #7a8fad;
+      --text3: #344661;
+      --muted: #7a8fad;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --radius: 20px;
+      --hover: rgba(0, 212, 170, 0.12);
+    }
+
+    body.theme-blue {
+      --bg: #0f172a;
+      --bg2: #1e293b;
+      --bg3: #334155;
+      --bg4: #475569;
+      --teal: #3b82f6;
+      --teal2: #60a5fa;
+      --cyan: #93c5fd;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #2563eb;
+      --emerald: #10b981;
+      --pink: #ec4899;
+      --glass: rgba(255, 255, 255, 0.02);
+      --glass2: rgba(255, 255, 255, 0.05);
+      --glass3: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(59, 130, 246, 0.25);
+      --border3: rgba(59, 130, 246, 0.45);
+      --text: #f8fafc;
+      --text1: #f8fafc;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --muted: #94a3b8;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(59, 130, 246, 0.12);
+    }
+
+    /* Font Sizing Controls */
+    body {
+      --font-scale: 1;
+    }
+
+    body.font-normal {
+      --font-scale: 1;
+    }
+
+    body.font-large {
+      --font-scale: 1.25;
+    }
+
+    body.font-xl {
+      --font-scale: 1.45;
+    }
+
+    body,
+    p,
+    span,
+    a,
+    li,
+    td,
+    th,
+    label,
+    input,
+    select,
+    textarea,
+    button,
+    .feat-desc,
+    .path-desc,
+    .sc-count,
+    .element-name,
+    .element-mass,
+    .bohr-info-row span,
+    .bohr-info-row strong,
+    .bonding-row label {
+      font-size: calc(14px * var(--font-scale)) !important;
+    }
+
+    h1,
+    .hero-title {
+      font-size: calc(2.4rem * var(--font-scale)) !important;
+    }
+
+    h2,
+    .sec-title {
+      font-size: calc(1.8rem * var(--font-scale)) !important;
+    }
+
+    h3 {
+      font-size: calc(1.4rem * var(--font-scale)) !important;
+    }
+
+    /* Settings Controls Styling */
+    .settings-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-select {
+      background: var(--glass3);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .settings-select:hover {
+      background: var(--hover);
+      border-color: var(--teal);
+    }
+
+    .settings-select option {
+      background: var(--bg2);
+      color: var(--text);
+    }
+
+    body.theme-light .hero {
+      background: linear-gradient(135deg, #F3F4F6, #E6F7ED);
+      border: 1px solid rgba(0, 166, 62, 0.15);
+      color: #111827;
+    }
+
+    body.theme-light .hero-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 166, 62, 0.12);
+      color: #111827;
+    }
+
+    body.theme-light .hero p {
+      color: #4b5563 !important;
+    }
+
+    body.theme-light .hero-card p {
+      color: #4b5563 !important;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', "Noto Sans Bengali", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 30px 30px;
+      opacity: 0.35;
+      z-index: -2;
+    }
+
+    .container {
+      width: min(1440px, 95%);
+      margin: 0 auto;
+    }
+
+    .floating-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: 0.22;
+      z-index: -1;
+      animation: floatOrb 14s ease-in-out infinite;
+    }
+
+    .orb1 {
+      width: 250px;
+      height: 250px;
+      left: -80px;
+      top: 120px;
+      background: rgba(0, 212, 170, 0.14);
+    }
+
+    .orb2 {
+      width: 200px;
+      height: 200px;
+      right: -20px;
+      top: 280px;
+      background: rgba(129, 140, 248, 0.12);
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-20px) translateX(20px) scale(1.05);
+      }
+    }
+
+    header {
+      padding: 34px 0 18px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      padding: 40px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(8, 14, 28, 0.8), rgba(13, 21, 37, 0.8));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.25);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal2);
+      margin-bottom: 14px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Syne', sans-serif;
+      margin-top: 0;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--text) 30%, var(--teal2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      max-width: 62ch;
+      color: var(--text2);
+    }
+
+    .btn {
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.22s, box-shadow 0.22s, opacity 0.22s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-light {
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: #050a14;
+      box-shadow: 0 4px 20px rgba(0, 212, 170, 0.3);
+    }
+
+    .hero-card {
+      background: rgba(5, 10, 20, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(28px);
+      background: var(--bg);
+      opacity: 0.95;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--teal2);
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text2);
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      transition: all 0.22s;
+    }
+
+    .nav-links a:hover {
+      transform: translateY(-1px);
+      background: rgba(0, 212, 170, 0.08);
+      border-color: rgba(0, 212, 170, 0.28);
+      color: var(--teal2);
+    }
+
+    main {
+      padding: 28px 0 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border2);
+    }
+
+    .two-col {
+      grid-column: span 6;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .mini-tag {
+      background: rgba(0, 212, 170, 0.08);
+      color: var(--teal2);
+      border: 1px solid rgba(0, 212, 170, 0.18);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Periodic Table grid styling */
+    .periodic-container {
+      display: grid;
+      grid-template-columns: repeat(18, 1fr);
+      gap: 4px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .element-card {
+      aspect-ratio: 1;
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .element-card:hover {
+      transform: scale(1.1);
+      z-index: 10;
+      border-color: var(--teal);
+      box-shadow: 0 0 10px rgba(0, 212, 170, 0.3);
+    }
+
+    .element-card.selected {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.4);
+    }
+
+    .element-num {
+      font-size: 9px;
+      color: var(--text2);
+      position: absolute;
+      top: 2px;
+      left: 4px;
+    }
+
+    .element-symbol {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .element-name {
+      font-size: 8px;
+      color: var(--text2);
+      margin-top: 1px;
+    }
+
+    .element-mass {
+      font-size: 7px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* Bohr Atom Canvas styling */
+    .bohr-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      min-height: 280px;
+    }
+
+    #bohrCanvas {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 320px;
+      height: 300px;
+    }
+
+    .bohr-details {
+      margin-top: 14px;
+      width: 100%;
+    }
+
+    .bohr-info-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      padding: 6px 0;
+      font-size: 14px;
+    }
+
+    .bohr-info-row strong {
+      color: var(--teal2);
+    }
+
+    /* Bonding Simulator styling */
+    .bonding-interface {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 14px;
+    }
+
+    .bonding-selectors {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bonding-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--glass2);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .bonding-row label {
+      font-size: 14px;
+      font-weight: 500;
+      flex-grow: 1;
+    }
+
+    .bonding-select {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .bonding-select:focus {
+      border-color: var(--teal);
+    }
+
+    .btn-bond {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(244, 114, 182, 0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-bond:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(244, 114, 182, 0.35);
+    }
+
+    .bonding-stage {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #bondingCanvas {
+      width: 100%;
+      height: 240px;
+      background: transparent;
+    }
+
+    .bond-formula-overlay {
+      position: absolute;
+      bottom: 12px;
+      background: rgba(5, 10, 20, 0.85);
+      border: 1px solid var(--border2);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--teal2);
+      backdrop-filter: blur(8px);
+      display: none;
+    }
+
+    .explain-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(0, 212, 170, 0.03);
+      border-left: 4px solid var(--teal);
+      border: 1px solid rgba(0, 212, 170, 0.1);
+      border-left: 4px solid var(--teal);
+      font-size: 14px;
+      color: var(--text2);
+    }
+
+    /* Periodic categories styling */
+    .element-card.reactive-nonmetal {
+      background: rgba(0, 212, 170, 0.08);
+      border-color: rgba(0, 212, 170, 0.15);
+    }
+
+    .element-card.noble-gas {
+      background: rgba(129, 140, 248, 0.08);
+      border-color: rgba(129, 140, 248, 0.15);
+    }
+
+    .element-card.alkali-metal {
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.15);
+    }
+
+    .element-card.alkaline-earth {
+      background: rgba(244, 63, 94, 0.08);
+      border-color: rgba(244, 63, 94, 0.15);
+    }
+
+    .element-card.metalloid {
+      background: rgba(236, 72, 153, 0.08);
+      border-color: rgba(236, 72, 153, 0.15);
+    }
+
+    .element-card.post-transition {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.15);
+    }
+
+    .key-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .key-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 11px;
+      justify-content: center;
+    }
+
+    .key-item {
+      display: flex;
+      align-items: center;
+      color: var(--text2);
+    }
+
+    @media (max-width: 950px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+
+      .two-col {
+        grid-column: span 12;
+      }
+
+      .bonding-interface {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-orb orb1"></div>
+  <div class="floating-orb orb2"></div>
+
+  <header class="container">
+    <div class="hero">
+      <div>
+        <span class="badge">🧪 রসায়ন • Interactive Science Lab</span>
+        <h1>পর্যায় সারণী ও রাসায়নিক বন্ধন ল্যাব</h1>
+        <p>
+          পর্যায় সারণীর ১ম ২০টি মৌলের পরমাণু গঠন ও ইলেকট্রন বিন্যাস এবং আয়নিক ও সমযোজী বন্ধনের ইলেকট্রন আদান-প্রদান বা
+          শেয়ারিং কীভাবে ঘটে তা চমৎকার ভিজ্যুয়াল অ্যানিমেশনের মাধ্যমে শিখো।
+        </p>
+      </div>
+      <div class="hero-card">
+        <h3>রাসায়নিক বন্ধন</h3>
+        <p style="font-size: 13px; color: var(--text2); margin-top: 4px;">
+          <strong>আয়নিক বন্ধন:</strong> ধাতু থেকে অধাতুতে ইলেকট্রন স্থানান্তরের মাধ্যমে গঠিত বন্ধন (যেমন: NaCl)।<br><br>
+          <strong>সমযোজী বন্ধন:</strong> অধাতুর পরমাণুগুলোর মধ্যে ইলেকট্রন শেয়ারিংয়ের মাধ্যমে গঠিত বন্ধন (যেমন: H₂O)।
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container nav-wrap">
+      <div class="brand" onclick="window.location.href='nextedu.html'" style="cursor:pointer;">Next<span>Edu</span> Lab
+      </div>
+      <div class="nav-links" style="display:flex; align-items:center; gap:8px;">
+        <a href="nextedu.html" style="border-color:var(--border2); color:var(--teal2);">← Dashboard</a>
+        <a href="#periodic-table">পর্যায় সারণী এক্সপ্লোরার</a>
+        <a href="#bond-simulator">বন্ধন সিমুলেটর</a>
+
+        <div class="settings-controls" style="margin-left:12px;">
+          <select id="themeSelector" class="settings-select theme-selector-btn" onchange="applyTheme(this.value)">
+            <option value="light">☀️ Light</option>
+            <option value="dark">🌙 Dark</option>
+            <option value="blue">🔵 Blue</option>
+          </select>
+          <select id="fontSizeSelector" class="settings-select font-selector-btn" onchange="applyFontSize(this.value)">
+            <option value="normal">normal</option>
+            <option value="large">large</option>
+            <option value="xl">extra large</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Section 1: Periodic Table -->
+    <section id="periodic-table" class="card">
+      <div class="section-title">
+        <h2>পর্যায় সারণী (১ম ২০টি মৌল)</h2>
+        <span class="mini-tag">Periodic Table & Bohr Atoms</span>
+      </div>
+      <p style="color:var(--text2); font-size:14px; margin-top: -8px; margin-bottom: 20px;">
+        নিচের যেকোনো মৌলে ক্লিক করে ডানের প্যানেলে তার বোর (Bohr) পরমাণু মডেলের ঘূর্ণায়মান ইলেকট্রন ও শক্তিস্তর (Shell)
+        দেখো।
+      </p>
+
+      <div class="grid">
+        <div class="card two-col" style="border:none; padding:0; background:transparent; box-shadow:none;">
+          <div class="periodic-container" id="periodicGrid">
+            <!-- Dynamically populated first 20 elements with proper grid coordinates -->
+          </div>
+
+          <div class="key-container">
+            <div class="key-item"><span class="key-dot"
+                style="background: rgba(245, 158, 11, 0.4); border:1px solid var(--amber);"></span> ক্ষার ধাতু (Alkali
+              Metals)</div>
+            <div class="key-item"><span class="key-dot"
+                style="background: rgba(244, 63, 94, 0.4); border:1px solid var(--coral);"></span> মৃৎক্ষার ধাতু
+              (Alkaline Earth)</div>
+            <div class="key-item"><span class="key-dot"
+                style="background: rgba(0, 212, 170, 0.4); border:1px solid var(--teal);"></span> অধাতু (Reactive
+              Nonmetals)</div>
+            <div class="key-item"><span class="key-dot"
+                style="background: rgba(129, 140, 248, 0.4); border:1px solid var(--purple);"></span> নিষ্ক্রিয় গ্যাস
+              (Noble Gases)</div>
+            <div class="key-item"><span class="key-dot"
+                style="background: rgba(236, 72, 153, 0.4); border:1px solid var(--pink);"></span> অপধাতু (Metalloids)
+            </div>
+            <div class="key-item"><span class="key-dot"
+                style="background: rgba(16, 185, 129, 0.4); border:1px solid var(--emerald);"></span> অন্যান্য ধাতু
+              (Post-transition)</div>
+          </div>
+        </div>
+
+        <div class="card two-col">
+          <div class="section-title">
+            <h2 id="bohrTitle">হাইড্রোজেন (H) এর পরমাণু গঠন</h2>
+            <span class="mini-tag">Bohr Model Animation</span>
+          </div>
+          <div class="grid" style="gap: 16px;">
+            <div class="two-col bohr-view">
+              <canvas id="bohrCanvas" width="300" height="300"></canvas>
+            </div>
+            <div class="two-col">
+              <div class="bohr-details">
+                <div class="bohr-info-row">
+                  <span>পারমাণবিক সংখ্যা:</span>
+                  <strong id="bohrZ">১</strong>
+                </div>
+                <div class="bohr-info-row">
+                  <span>আপেক্ষিক পারমাণবিক ভর:</span>
+                  <strong id="bohrMass">১.০০৮</strong>
+                </div>
+                <div class="bohr-info-row">
+                  <span>প্রোটন সংখ্যা:</span>
+                  <strong id="bohrProtons">১</strong>
+                </div>
+                <div class="bohr-info-row">
+                  <span>ইলেকট্রন সংখ্যা:</span>
+                  <strong id="bohrElectrons">১</strong>
+                </div>
+                <div class="bohr-info-row">
+                  <span>শক্তিস্তর বিন্যাস:</span>
+                  <strong id="bohrConfig">১ (K: 1)</strong>
+                </div>
+                <div class="bohr-info-row">
+                  <span>যোজনী (Valency):</span>
+                  <strong id="bohrValency">১</strong>
+                </div>
+              </div>
+              <div class="explain-box" id="bohrExplanation">
+                হাইড্রোজেন হলো মহাবিশ্বের সবচেয়ে হালকা ও সরল মৌল। এর নিউক্লিয়াসে ১টি প্রোটন ও বাইরে K শক্তিস্তরে ১টি
+                ঘূর্ণায়মান ইলেকট্রন রয়েছে।
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Bonding Simulator -->
+    <section id="bond-simulator" class="card">
+      <div class="section-title">
+        <h2>রাসায়নিক বন্ধন সিমুলেটর (Bonding Simulator)</h2>
+        <span class="mini-tag">Chemical Reaction</span>
+      </div>
+      <p style="color:var(--text2); font-size:14px; margin-top: -8px; margin-bottom: 20px;">
+        নিচের ড্রপডাউন থেকে মৌলসমূহ নির্বাচন করে 'বন্ধন তৈরি করো' বাটনে ক্লিক করো। ইলেকট্রন কীভাবে শেয়ার বা ট্রান্সফার
+        হচ্ছে তা অ্যানিমেশনে সরাসরি দেখতে পাবে।
+      </p>
+
+      <div class="bonding-interface">
+        <div>
+          <div class="bonding-selectors">
+            <div class="bonding-row">
+              <label for="bondPreset">বিক্রিয়া প্রিসেট নির্বাচন করো:</label>
+              <select class="bonding-select" id="bondPreset">
+                <option value="nacl">Na + Cl → NaCl (আয়নিক বন্ধন)</option>
+                <option value="h2o">2H + O → H₂O (সমযোজী বন্ধন)</option>
+                <option value="mgo">Mg + O → MgO (আয়নিক বন্ধন)</option>
+                <option value="co2">C + 2O → CO₂ (সমযোজী বন্ধন)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn-bond" id="btnStartBonding">বন্ধন তৈরি করো (Create Bond) ⚡</button>
+
+          <div class="explain-box" id="bondExplainText" style="min-height: 120px; border-left-color: var(--purple);">
+            Na (সোডিয়াম) ১টি ইলেকট্রন বর্জন করে Na⁺ ক্যাটায়নে পরিণত হয় এবং Cl (ক্লোরিন) সেই ইলেকট্রন গ্রহণ করে Cl⁻
+            অ্যানায়নে পরিণত হয়। বিপরীতমুখী চার্জ দ্বয়ের স্থির তড়িৎ আকর্ষণের মাধ্যমে গঠিত হয় সোডিয়াম ক্লোরাইড (NaCl) নামক
+            আয়নিক যৌগ।
+          </div>
+        </div>
+
+        <div class="bonding-stage">
+          <canvas id="bondingCanvas" width="400" height="240"></canvas>
+          <div class="bond-formula-overlay" id="bondFormula">NaCl</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // First 20 Elements details
+    const elementsData = [
+      { z: 1, symbol: 'H', name: 'Hydrogen', bangla: 'হাইড্রোজেন', mass: 1.008, valency: 1, config: [1], group: 1, period: 1, type: 'reactive-nonmetal', explain: 'হাইড্রোজেন হলো মহাবিশ্বের সবচেয়ে হালকা ও সরল মৌল। এর নিউক্লিয়াসে ১টি প্রোটন ও বাইরে K শক্তিস্তরে ১টি ইলেকট্রন রয়েছে।' },
+      { z: 2, symbol: 'He', name: 'Helium', bangla: 'হিলিয়াম', mass: 4.002, valency: 0, config: [2], group: 18, period: 1, type: 'noble-gas', explain: 'হিলিয়াম একটি নিষ্ক্রিয় গ্যাস। এর একমাত্র শক্তিস্তরে ২টি ইলেকট্রন দ্বারা পূর্ণ (দ্বিত্ব নীতি), তাই এটি অত্যন্ত স্থিতিশীল।' },
+      { z: 3, symbol: 'Li', name: 'Lithium', bangla: 'লিথিয়াম', mass: 6.94, valency: 1, config: [2, 1], group: 1, period: 2, type: 'alkali-metal', explain: 'লিথিয়াম পর্যায় সারণীর ১ম ক্ষার ধাতু। এর বহিঃস্থ স্তরে ১টি ইলেকট্রন থাকার কারণে এটি সহজে ১টি ইলেকট্রন ছেড়ে দিয়ে ক্যাটায়ন গঠন করে।' },
+      { z: 4, symbol: 'Be', name: 'Beryllium', bangla: 'বেরিলিয়াম', mass: 9.012, valency: 2, config: [2, 2], group: 2, period: 2, type: 'alkaline-earth', explain: 'বেরিলিয়াম মৃৎক্ষার ধাতু। এর শেষ স্তরে ২টি ইলেকট্রন আছে। বিভিন্ন সংকর ধাতু তৈরিতে এর ব্যাপক ব্যবহার রয়েছে।' },
+      { z: 5, symbol: 'B', name: 'Boron', bangla: 'বোরন', mass: 10.81, valency: 3, config: [2, 3], group: 13, period: 2, type: 'metalloid', explain: 'বোরন একটি অপধাতু যা ধাতু ও অধাতু উভয়ের গুণাবলী প্রদর্শন করতে পারে। কাঁচ ও সিরামিক শিল্পে এটি ব্যবহূত হয়।' },
+      { z: 6, symbol: 'C', name: 'Carbon', bangla: 'কার্বন', mass: 12.011, valency: 4, config: [2, 4], group: 14, period: 2, type: 'reactive-nonmetal', explain: 'কার্বন সমস্ত জৈব যৌগের ভিত্তি। এটি সমযোজী বন্ধনের মাধ্যমে ৪টি সমযোজী বন্ধন গঠন করে বিশাল সংখ্যক অনু তৈরি করতে সক্ষম।' },
+      { z: 7, symbol: 'N', name: 'Nitrogen', bangla: 'নাইট্রোজেন', mass: 14.007, valency: 3, config: [2, 5], group: 15, period: 2, type: 'reactive-nonmetal', explain: 'নাইট্রোজেন গ্যাস আমাদের বায়ুমণ্ডলের ৭৮% ভাগ গঠন করে। প্রোটিন ও ডিএনএ গঠনে নাইট্রোজেন অপরিহার্য মৌল।' },
+      { z: 8, symbol: 'O', name: 'Oxygen', bangla: 'অক্সিজেন', mass: 15.999, valency: 2, config: [2, 6], group: 16, period: 2, type: 'reactive-nonmetal', explain: 'অক্সিজেন জীবের শ্বাসকার্য ও দহন প্রক্রিয়ায় অত্যন্ত প্রয়োজনীয়। এটি সমযোজী ও আয়নিক উভয় ধরনের বন্ধন তৈরি করতে পারে।' },
+      { z: 9, symbol: 'F', name: 'Fluorine', bangla: 'ফ্লোরিন', mass: 18.998, valency: 1, config: [2, 7], group: 17, period: 2, type: 'reactive-nonmetal', explain: 'ফ্লোরিন অত্যন্ত সক্রিয় হ্যালোজেন অধাতু। এর তড়িৎ ঋণাত্মকতা সবচেয়ে বেশি এবং এটি সহজেই অন্য ধাতু থেকে ১টি ইলেকট্রন কেড়ে নেয়।' },
+      { z: 10, symbol: 'Ne', name: 'Neon', bangla: 'নিয়ন', mass: 20.180, valency: 0, config: [2, 8], group: 18, period: 2, type: 'noble-gas', explain: 'নিয়ন একটি নিষ্ক্রিয় গ্যাস। এর বহিঃস্থ শক্তিস্তর ৮টি ইলেকট্রন দ্বারা অষ্টক পূর্ণ থাকায় এটি কোনো রাসায়নিক বিক্রিয়ায় অংশ নেয় না।' },
+      { z: 11, symbol: 'Na', name: 'Sodium', bangla: 'সোডিয়াম', mass: 22.990, valency: 1, config: [2, 8, 1], group: 1, period: 3, type: 'alkali-metal', explain: 'সোডিয়াম খুবই নরম ও সক্রিয় ক্ষার ধাতু। এটি বাতাসে অক্সিজেনের সাথে দ্রুত বিক্রিয়া করে বলে কেরোসিনে ডুবিয়ে সংরক্ষণ করা হয়।' },
+      { z: 12, symbol: 'Mg', name: 'Magnesium', bangla: 'ম্যাগনেসিয়াম', mass: 24.305, valency: 2, config: [2, 8, 2], group: 2, period: 3, type: 'alkaline-earth', explain: 'ম্যাগনেসিয়াম উদ্ভিদের ক্লোরোফিলে পাওয়া যায় এবং এটি আলোক ও তাপ উৎপাদী তীব্র ক্ষারীয় শিখার সাথে জ্বলতে পারে।' },
+      { z: 13, symbol: 'Al', name: 'Aluminium', bangla: 'অ্যালুমিনিয়াম', mass: 26.982, valency: 3, config: [2, 8, 3], group: 13, period: 3, type: 'post-transition', explain: 'অ্যালুমিনিয়াম হালকা ও টেকসই ধাতু। জং প্রতিরোধী হওয়ায় উড়োজাহাজ ও রান্নার তৈজসপত্র তৈরিতে এর ব্যাপক ব্যবহার আছে।' },
+      { z: 14, symbol: 'Si', name: 'Silicon', bangla: 'সিলিকন', mass: 28.085, valency: 4, config: [2, 8, 4], group: 14, period: 3, type: 'metalloid', explain: 'সিলিকন একটি বিখ্যাত অর্ধপরিবাহী (Semiconductor)। আধুনিক কম্পিউটার চিপ ও সোলার প্যানেল তৈরিতে সিলিকন অপরিহার্য মৌল।' },
+      { z: 15, symbol: 'P', name: 'Phosphorus', bangla: 'ফসফরাস', mass: 30.974, valency: 3, config: [2, 8, 5], group: 15, period: 3, type: 'reactive-nonmetal', explain: 'ফসফরাস আমাদের হাড় ও দাঁতের অন্যতম উপাদান। এটি দিয়াশলাইয়ের বারুদ তৈরিতেও অত্যন্ত ব্যাপকভাবে ব্যবহৃত হয়।' },
+      { z: 16, symbol: 'S', name: 'Sulfur', bangla: 'সালফার', mass: 32.06, valency: 2, config: [2, 8, 6], group: 16, period: 3, type: 'reactive-nonmetal', explain: 'সালফার (গন্ধক) আগ্নেয়গিরির লাভা ও পেঁয়াজে ঝাঁঝালো গন্ধের জন্য দায়ী। এটি বিভিন্ন ধরনের ঔষধ ও সার প্রস্তুতিতে ব্যবহৃত হয়।' },
+      { z: 17, symbol: 'Cl', name: 'Chlorine', bangla: 'ক্লোরিন', mass: 35.45, valency: 1, config: [2, 8, 7], group: 17, period: 3, type: 'reactive-nonmetal', explain: 'ক্লোরিন হ্যালোজেন শ্রেণীর তীব্র গ্যাসীয় অধাতু। এটি পানির জীবাণুনাশক হিসেবে এবং খাবার লবণ তৈরিতে বহুল ব্যবহৃত হয়।' },
+      { z: 18, symbol: 'Ar', name: 'Argon', bangla: 'আর্গন', mass: 39.948, valency: 0, config: [2, 8, 8], group: 18, period: 3, type: 'noble-gas', explain: 'আর্গন নিষ্ক্রিয় গ্যাস যা বৈদ্যুতিক বাল্বের আয়ুষ্কাল বৃদ্ধির জন্য ফিলামেন্টের চারপাশে নিষ্ক্রিয় পরিবেশ সৃষ্টিতে ব্যবহৃত হয়।' },
+      { z: 19, symbol: 'K', name: 'Potassium', bangla: 'পটাশিয়াম', mass: 39.098, valency: 1, config: [2, 8, 8, 1], group: 1, period: 4, type: 'alkali-metal', explain: 'পটাশিয়াম শরীরের স্নায়বিক সংকেত পরিবহনে ও তরল সাম্যাবস্থা রক্ষায় অন্যতম গুরুত্বপূর্ণ একটি ইলেক্ট্রোলাইট।' },
+      { z: 20, symbol: 'Ca', name: 'Calcium', bangla: 'ক্যালসিয়াম', mass: 40.078, valency: 2, config: [2, 8, 8, 2], group: 2, period: 4, type: 'alkaline-earth', explain: 'ক্যালসিয়াম চুনাপাথর ও খড়িমাটির প্রধান উপাদান। আমাদের হাড় মজবুত ও দৃঢ় করতে ক্যালসিয়াম অতিপ্রয়োজনীয় মৌল।' }
+    ];
+
+    // Populate periodic table grid
+    const periodicGrid = document.getElementById('periodicGrid');
+
+    // We map elements to their groups (1 to 18) and periods (1 to 4)
+    // Create elements and position them using grid-column and grid-row
+    elementsData.forEach(el => {
+      const card = document.createElement('div');
+      card.className = `element-card ${el.type}`;
+      card.style.gridColumn = el.group;
+      card.style.gridRow = el.period;
+      card.dataset.z = el.z;
+
+      card.innerHTML = `
+        <span class="element-num">${el.z}</span>
+        <span class="element-symbol">${el.symbol}</span>
+        <span class="element-name">${el.symbol}</span>
+      `;
+
+      card.addEventListener('click', () => {
+        selectElement(el.z);
+      });
+
+      periodicGrid.appendChild(card);
+    });
+
+    // Handle initial selection
+    let selectedZ = 1;
+    let bohrAnimationId = null;
+    let angle = 0;
+
+    function selectElement(z) {
+      selectedZ = z;
+
+      // Update selected class
+      document.querySelectorAll('.element-card').forEach(card => {
+        if (card.dataset.z == z) {
+          card.classList.add('selected');
+        } else {
+          card.classList.remove('selected');
+        }
+      });
+
+      const el = elementsData.find(e => e.z === z);
+      if (!el) return;
+
+      // Update text details
+      document.getElementById('bohrTitle').innerText = `${el.bangla} (${el.symbol}) এর পরমাণু গঠন`;
+      document.getElementById('bohrZ').innerText = el.z.toLocaleString('bn');
+      document.getElementById('bohrMass').innerText = el.mass.toLocaleString('bn');
+      document.getElementById('bohrProtons').innerText = el.z.toLocaleString('bn');
+      document.getElementById('bohrElectrons').innerText = el.z.toLocaleString('bn');
+
+      // Format electron config representation
+      const shellNames = ['K', 'L', 'M', 'N'];
+      const configStr = el.config.join(', ') + ' (' + el.config.map((num, idx) => `${shellNames[idx]}: ${num}`).join(', ') + ')';
+      document.getElementById('bohrConfig').innerText = configStr;
+      document.getElementById('bohrValency').innerText = el.valency.toLocaleString('bn');
+      document.getElementById('bohrExplanation').innerText = el.explain;
+
+      // Restart Bohr Model animation
+      startBohrAnimation(el);
+    }
+
+    // Bohr Model Canvas rendering
+    const canvas = document.getElementById('bohrCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function startBohrAnimation(el) {
+      if (bohrAnimationId) {
+        cancelAnimationFrame(bohrAnimationId);
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+
+        // 1. Draw Nucleus
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 22, 0, Math.PI * 2);
+        ctx.fillStyle = '#f43f5e'; // Protons color
+        ctx.fill();
+        ctx.strokeStyle = '#050a14';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#818cf8'; // Neutrons color
+        ctx.beginPath();
+        ctx.arc(centerX + 6, centerY - 6, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 11px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${el.symbol}`, centerX - 2, centerY);
+
+        // 2. Draw Shell Orbits and Electrons
+        angle += 0.015; // Orbital speed
+
+        el.config.forEach((electronsInShell, shellIndex) => {
+          const radius = 45 + (shellIndex * 30);
+
+          // Draw orbit ring
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(34, 211, 238, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]); // Reset
+
+          // Draw electrons on the orbit ring
+          for (let i = 0; i < electronsInShell; i++) {
+            // Distribute electrons equally around the circle
+            const startPos = (Math.PI * 2 / electronsInShell) * i;
+            // Introduce orbital motion
+            const currentAngle = startPos + (angle * (1.5 - shellIndex * 0.3));
+
+            const eX = centerX + radius * Math.cos(currentAngle);
+            const eY = centerY + radius * Math.sin(currentAngle);
+
+            // Glow effect
+            ctx.shadowBlur = 6;
+            ctx.shadowColor = '#00d4aa';
+            ctx.beginPath();
+            ctx.arc(eX, eY, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#00d4aa';
+            ctx.fill();
+
+            // Electron core highlight
+            ctx.shadowBlur = 0;
+            ctx.beginPath();
+            ctx.arc(eX, eY, 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff';
+            ctx.fill();
+          }
+        });
+
+        bohrAnimationId = requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    // Bonding Simulator Logic
+    const bondingCanvas = document.getElementById('bondingCanvas');
+    const bondCtx = bondingCanvas.getContext('2d');
+    let bondAnimationId = null;
+    let bondTime = 0;
+
+    const bondExplanations = {
+      nacl: "NaCl (সোডিয়াম ক্লোরাইড) হলো একটি আয়নিক যৌগ। Na (সোডিয়াম) তার বহিঃস্থ স্তরের ১টি ইলেকট্রন Cl (ক্লোরিন)-কে দান করে Na⁺ ক্যাটায়নে পরিণত হয় এবং Cl সেই ইলেকট্রনটি গ্রহণ করে Cl⁻ অ্যানায়নে পরিণত হয়। অতঃপর তাদের মধ্যকার বৈদ্যুতিক আকর্ষণে NaCl গঠিত হয়।",
+      h2o: "H₂O (পানি) হলো সমযোজী যৌগ। এখানে অক্সিজেন পরমাণুর শেষ কক্ষপথে ৬টি এবং দুটি হাইড্রোজেন পরমাণুর প্রতিটিতে ১টি করে ইলেকট্রন রয়েছে। অক্সিজেন ২টি হাইড্রোজেন পরমাণুর সাথে ২টি ইলেকট্রন শেয়ার করে নিজের বহিঃস্থ স্তরে ৮টি (অষ্টক পূর্ণ) ও হাইড্রোজেন জোড় পূর্ণ (দ্বিত্ব পূর্ণ) করে H₂O গঠন করে।",
+      mgo: "MgO (ম্যাগনেসিয়াম অক্সাইড) একটি আয়নিক যৌগ। Mg তার শেষ শক্তিস্তরের ২টি ইলেকট্রন অক্সিজেন (O) পরমাণুকে সরাসরি দান করে Mg²⁺ ক্যাটায়নে ও অক্সিজেন ইলেকট্রন দুটি গ্রহণ করে O²⁻ অ্যানায়নে পরিণত হয়। পরস্পর স্থির বৈদ্যুতিক বল দ্বারা তীব্র আকর্ষণ করে এই আয়নদ্বয় MgO যৌগ গঠন করে।",
+      co2: "CO₂ (কার্বন ডাই অক্সাইড) একটি সমযোজী যৌগ। কার্বনের বহিঃস্থ স্তরে ৪টি এবং অক্সিজেনের বহিঃস্থ স্তরে ৬টি করে ইলেকট্রন রয়েছে। কার্বন পরমাণু ২টি অক্সিজেন পরমাণুর সাথে পৃথকভাবে ২টি করে জোড়া ইলেকট্রন শেয়ার করে সমযোজী দ্বিবন্ধন (O=C=O) এর মাধ্যমে CO₂ গঠন করে।"
+    };
+
+    const bondFormulas = {
+      nacl: "NaCl (খাবার লবণ)",
+      h2o: "H₂O (পানি)",
+      mgo: "MgO (ম্যাগনেসিয়াম অক্সাইড)",
+      co2: "CO₂ (কার্বন ডাই অক্সাইড)"
+    };
+
+    document.getElementById('btnStartBonding').addEventListener('click', () => {
+      const type = document.getElementById('bondPreset').value;
+
+      // Update text explanation
+      document.getElementById('bondExplainText').innerText = bondExplanations[type];
+
+      // Trigger canvas animation
+      triggerBondAnimation(type);
+    });
+
+    function triggerBondAnimation(type) {
+      if (bondAnimationId) {
+        cancelAnimationFrame(bondAnimationId);
+      }
+
+      bondTime = 0;
+      document.getElementById('bondFormula').style.display = 'none';
+
+      function animate() {
+        bondTime += 1;
+        bondCtx.clearRect(0, 0, bondingCanvas.width, bondingCanvas.height);
+
+        const w = bondingCanvas.width;
+        const h = bondingCanvas.height;
+
+        if (type === 'nacl') {
+          // Na on left, Cl on right
+          const naX = w * 0.25 + Math.min(bondTime * 1.5, w * 0.15);
+          const clX = w * 0.75 - Math.min(bondTime * 1.5, w * 0.15);
+          const centerY = h / 2;
+
+          // Draw Na
+          bondCtx.beginPath();
+          bondCtx.arc(naX, centerY, 30, 0, Math.PI * 2);
+          bondCtx.fillStyle = 'rgba(245, 158, 11, 0.15)';
+          bondCtx.fill();
+          bondCtx.strokeStyle = 'var(--amber)';
+          bondCtx.stroke();
+
+          bondCtx.fillStyle = '#fff';
+          bondCtx.font = 'bold 12px Arial';
+          bondCtx.fillText(bondTime > 80 ? 'Na+' : 'Na', naX - 10, centerY + 4);
+
+          // Draw Cl
+          bondCtx.beginPath();
+          bondCtx.arc(clX, centerY, 35, 0, Math.PI * 2);
+          bondCtx.fillStyle = 'rgba(0, 212, 170, 0.12)';
+          bondCtx.fill();
+          bondCtx.strokeStyle = 'var(--teal)';
+          bondCtx.stroke();
+
+          bondCtx.fillStyle = '#fff';
+          bondCtx.fillText(bondTime > 80 ? 'Cl-' : 'Cl', clX - 10, centerY + 4);
+
+          // Draw migrating electron
+          if (bondTime < 80) {
+            const eX = naX + (clX - naX) * (bondTime / 80);
+            const eY = centerY - 15 * Math.sin((bondTime / 80) * Math.PI);
+
+            bondCtx.beginPath();
+            bondCtx.arc(eX, eY, 4, 0, Math.PI * 2);
+            bondCtx.fillStyle = 'var(--cyan)';
+            bondCtx.fill();
+          } else {
+            // Draw bonded electron pair around Cl
+            bondCtx.beginPath();
+            bondCtx.arc(clX - 28, centerY, 4, 0, Math.PI * 2);
+            bondCtx.fillStyle = 'var(--cyan)';
+            bondCtx.fill();
+
+            // Show formula
+            document.getElementById('bondFormula').style.display = 'block';
+            document.getElementById('bondFormula').innerText = bondFormulas.nacl;
+          }
+
+        } else if (type === 'h2o') {
+          // O in middle, H on top-left, H on bottom-left
+          const oX = w / 2;
+          const oY = h / 2;
+
+          const progress = Math.min(bondTime / 80, 1);
+          const h1X = w * 0.15 + (oX - w * 0.15 - 42) * progress;
+          const h1Y = h * 0.25 + (oY - h * 0.25 - 28) * progress;
+
+          const h2X = w * 0.15 + (oX - w * 0.15 - 42) * progress;
+          const h2Y = h * 0.75 + (oY - h * 0.75 + 28) * progress;
+
+          // Draw Oxygen (O)
+          bondCtx.beginPath();
+          bondCtx.arc(oX, oY, 36, 0, Math.PI * 2);
+          bondCtx.fillStyle = 'rgba(34, 211, 238, 0.15)';
+          bondCtx.fill();
+          bondCtx.strokeStyle = 'var(--cyan)';
+          bondCtx.stroke();
+          bondCtx.fillStyle = '#fff';
+          bondCtx.font = 'bold 12px Arial';
+          bondCtx.fillText('O', oX - 5, oY + 4);
+
+          // Draw Hydrogen 1 (H)
+          bondCtx.beginPath();
+          bondCtx.arc(h1X, h1Y, 18, 0, Math.PI * 2);
+          bondCtx.fillStyle = 'rgba(129, 140, 248, 0.15)';
+          bondCtx.fill();
+          bondCtx.strokeStyle = 'var(--purple)';
+          bondCtx.stroke();
+          bondCtx.fillStyle = '#fff';
+          bondCtx.fillText('H', h1X - 5, h1Y + 4);
+
+          // Draw Hydrogen 2 (H)
+          bondCtx.beginPath();
+          bondCtx.arc(h2X, h2Y, 18, 0, Math.PI * 2);
+          bondCtx.fillStyle = 'rgba(129, 140, 248, 0.15)';
+          bondCtx.fill();
+          bondCtx.strokeStyle = 'var(--purple)';
+          bondCtx.stroke();
+          bondCtx.fillStyle = '#fff';
+          bondCtx.fillText('H', h2X - 5, h2Y + 4);
+
+          if (bondTime >= 80) {
+            // Draw shared electrons (covalent bonds)
+            // H1 shared pair
+            bondCtx.beginPath();
+            bondCtx.arc(oX - 32, oY - 20, 3.5, 0, Math.PI * 2);
+            bondCtx.arc(oX - 26, oY - 24, 3.5, 0, Math.PI * 2);
+            bondCtx.fillStyle = '#00d4aa';
+            bondCtx.fill();
+
+            // H2 shared pair
+            bondCtx.beginPath();
+            bondCtx.arc(oX - 32, oY + 20, 3.5, 0, Math.PI * 2);
+            bondCtx.arc(oX - 26, oY + 24, 3.5, 0, Math.PI * 2);
+            bondCtx.fillStyle = '#00d4aa';
+            bondCtx.fill();
+
+            document.getElementById('bondFormula').style.display = 'block';
+            document.getElementById('bondFormula').innerText = bondFormulas.h2o;
+          }
+
+        } else if (type === 'mgo') {
+          // Mg on left, O on right
+          const mgX = w * 0.25 + Math.min(bondTime * 1.5, w * 0.15);
+          const oX = w * 0.75 - Math.min(bondTime * 1.5, w * 0.15);
+          const centerY = h / 2;
+
+          // Draw Mg
+          bondCtx.beginPath();
+          bondCtx.arc(mgX, centerY, 32, 0, Math.PI * 2);
+          bondCtx.fillStyle = 'rgba(244, 63, 94, 0.15)';
+          bondCtx.fill();
+          bondCtx.strokeStyle = 'var(--coral)';
+          bondCtx.stroke();
+
+          bondCtx.fillStyle = '#fff';
+          bondCtx.font = 'bold 12px Arial';
+          bondCtx.fillText(bondTime > 80 ? 'Mg2+' : 'Mg', mgX - 13, centerY + 4);
+
+          // Draw O
+          bondCtx.beginPath();
+          bondCtx.arc(oX, centerY, 34, 0, Math.PI * 2);
+          bondCtx.fillStyle = 'rgba(34, 211, 238, 0.15)';
+          bondCtx.fill();
+          bondCtx.strokeStyle = 'var(--cyan)';
+          bondCtx.stroke();
+
+          bondCtx.fillStyle = '#fff';
+          bondCtx.fillText(bondTime > 80 ? 'O2-' : 'O', oX - 5, centerY + 4);
+
+          // Draw 2 migrating electrons
+          if (bondTime < 80) {
+            const eX1 = mgX + (oX - mgX) * (bondTime / 80);
+            const eY1 = centerY - 10 - 15 * Math.sin((bondTime / 80) * Math.PI);
+
+            const eX2 = mgX + (oX - mgX) * (bondTime / 80);
+            const eY2 = centerY + 10 + 15 * Math.sin((bondTime / 80) * Math.PI);
+
+            bondCtx.beginPath();
+            bondCtx.arc(eX1, eY1, 4, 0, Math.PI * 2);
+            bondCtx.arc(eX2, eY2, 4, 0, Math.PI * 2);
+            bondCtx.fillStyle = 'var(--teal2)';
+            bondCtx.fill();
+          } else {
+            // Draw double electron addition to O
+            bondCtx.beginPath();
+            bondCtx.arc(oX - 28, centerY - 8, 4, 0, Math.PI * 2);
+            bondCtx.arc(oX - 28, centerY + 8, 4, 0, Math.PI * 2);
+            bondCtx.fillStyle = 'var(--teal2)';
+            bondCtx.fill();
+
+            document.getElementById('bondFormula').style.display = 'block';
+            document.getElementById('bondFormula').innerText = bondFormulas.mgo;
+          }
+
+        } else if (type === 'co2') {
+          // C in middle, O on left, O on right
+          const cX = w / 2;
+          const cY = h / 2;
+          const progress = Math.min(bondTime / 80, 1);
+          const o1X = w * 0.15 + (cX - w * 0.15 - 55) * progress;
+          const o2X = w * 0.85 - (w * 0.85 - cX - 55) * progress;
+
+          // Draw Carbon (C)
+          bondCtx.beginPath();
+          bondCtx.arc(cX, cY, 30, 0, Math.PI * 2);
+          bondCtx.fillStyle = 'rgba(0, 212, 170, 0.15)';
+          bondCtx.fill();
+          bondCtx.strokeStyle = 'var(--teal)';
+          bondCtx.stroke();
+          bondCtx.fillStyle = '#fff';
+          bondCtx.font = 'bold 12px Arial';
+          bondCtx.fillText('C', cX - 5, cY + 4);
+
+          // Draw Oxygen 1 (O)
+          bondCtx.beginPath();
+          bondCtx.arc(o1X, cY, 32, 0, Math.PI * 2);
+          bondCtx.fillStyle = 'rgba(34, 211, 238, 0.15)';
+          bondCtx.fill();
+          bondCtx.strokeStyle = 'var(--cyan)';
+          bondCtx.stroke();
+          bondCtx.fillStyle = '#fff';
+          bondCtx.fillText('O', o1X - 5, cY + 4);
+
+          // Draw Oxygen 2 (O)
+          bondCtx.beginPath();
+          bondCtx.arc(o2X, cY, 32, 0, Math.PI * 2);
+          bondCtx.fillStyle = 'rgba(34, 211, 238, 0.15)';
+          bondCtx.fill();
+          bondCtx.strokeStyle = 'var(--cyan)';
+          bondCtx.stroke();
+          bondCtx.fillStyle = '#fff';
+          bondCtx.fillText('O', o2X - 5, cY + 4);
+
+          if (bondTime >= 80) {
+            // Draw double covalent bond (4 shared electrons on each side)
+            bondCtx.fillStyle = '#f59e0b';
+
+            // Left bonds
+            bondCtx.beginPath();
+            bondCtx.arc(cX - 24, cY - 8, 3.5, 0, Math.PI * 2);
+            bondCtx.arc(cX - 24, cY + 8, 3.5, 0, Math.PI * 2);
+            bondCtx.arc(cX - 18, cY - 8, 3.5, 0, Math.PI * 2);
+            bondCtx.arc(cX - 18, cY + 8, 3.5, 0, Math.PI * 2);
+            bondCtx.fill();
+
+            // Right bonds
+            bondCtx.beginPath();
+            bondCtx.arc(cX + 24, cY - 8, 3.5, 0, Math.PI * 2);
+            bondCtx.arc(cX + 24, cY + 8, 3.5, 0, Math.PI * 2);
+            bondCtx.arc(cX + 18, cY - 8, 3.5, 0, Math.PI * 2);
+            bondCtx.arc(cX + 18, cY + 8, 3.5, 0, Math.PI * 2);
+            bondCtx.fill();
+
+            document.getElementById('bondFormula').style.display = 'block';
+            document.getElementById('bondFormula').innerText = bondFormulas.co2;
+          }
+        }
+
+        bondAnimationId = requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    // Initialize Periodic Table Selection on Load
+    selectElement(1);
+
+    // Theme & FontSize Script
+    function initSettings() {
+      const savedTheme = localStorage.getItem('ne_theme') || 'light';
+      const savedFontSize = localStorage.getItem('ne_font_size') || 'normal';
+      applyTheme(savedTheme, false);
+      applyFontSize(savedFontSize, false);
+
+      const tSel = document.getElementById('themeSelector');
+      const fSel = document.getElementById('fontSizeSelector');
+      if (tSel) tSel.value = savedTheme;
+      if (fSel) fSel.value = savedFontSize;
+    }
+
+    function applyTheme(theme, save = true) {
+      document.body.classList.remove('theme-light', 'theme-dark', 'theme-blue');
+      document.body.classList.add('theme-' + theme);
+      if (save) {
+        localStorage.setItem('ne_theme', theme);
+      }
+      document.querySelectorAll('.theme-selector-btn').forEach(sel => {
+        sel.value = theme;
+      });
+    }
+
+    function applyFontSize(size, save = true) {
+      document.body.classList.remove('font-normal', 'font-large', 'font-xl');
+      document.body.classList.add('font-' + size);
+      if (save) {
+        localStorage.setItem('ne_font_size', size);
+      }
+      document.querySelectorAll('.font-selector-btn').forEach(sel => {
+        sel.value = size;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initSettings);
+  </script>
+</body>
+
+</html>

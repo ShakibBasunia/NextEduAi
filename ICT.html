@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>আইসিটি ল্যাব (ICT Lab) — NextEdu</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+    :root {
+      --font: 'Space Grotesk', 'Noto Sans Bengali', sans-serif;
+      --display: 'Syne', sans-serif;
+      --radius: 20px;
+    }
+
+    body.theme-light {
+      --bg: #FFFFFF;
+      --bg2: #F3F4F6;
+      --bg3: #E5E7EB;
+      --bg4: #FFFFFF;
+      --text: #111827;
+      --text1: #111827;
+      --text2: #6B7280;
+      --text3: #374151;
+      --muted: #9CA3AF;
+      --teal: #00A63E;
+      --teal2: #00B14F;
+      --cyan: #008F3A;
+      --purple: #1D4ED8;
+      --amber: #F59E0B;
+      --coral: #DC2626;
+      --emerald: #059669;
+      --pink: #DB2777;
+      --glass: rgba(243, 244, 246, 0.7);
+      --glass2: rgba(0, 166, 62, 0.04);
+      --glass3: rgba(0, 166, 62, 0.1);
+      --border: rgba(0, 0, 0, 0.08);
+      --border2: rgba(0, 166, 62, 0.25);
+      --border3: rgba(0, 166, 62, 0.45);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --hover: #E6F7ED;
+    }
+
+    body.theme-dark {
+      --bg: #050a14;
+      --bg2: #080e1c;
+      --bg3: #0d1525;
+      --bg4: #111d30;
+      --teal: #00d4aa;
+      --teal2: #00f5c8;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #818cf8;
+      --emerald: #10b981;
+      --pink: #f472b6;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass2: rgba(255, 255, 255, 0.055);
+      --glass3: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.065);
+      --border2: rgba(0, 212, 170, 0.25);
+      --border3: rgba(0, 212, 170, 0.45);
+      --text: #e8f0ff;
+      --text1: #e8f0ff;
+      --text2: #7a8fad;
+      --text3: #344661;
+      --muted: #7a8fad;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(0, 212, 170, 0.12);
+    }
+
+    body.theme-blue {
+      --bg: #0f172a;
+      --bg2: #1e293b;
+      --bg3: #334155;
+      --bg4: #475569;
+      --teal: #3b82f6;
+      --teal2: #60a5fa;
+      --cyan: #93c5fd;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #2563eb;
+      --emerald: #10b981;
+      --pink: #ec4899;
+      --glass: rgba(255, 255, 255, 0.02);
+      --glass2: rgba(255, 255, 255, 0.05);
+      --glass3: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(59, 130, 246, 0.25);
+      --border3: rgba(59, 130, 246, 0.45);
+      --text: #f8fafc;
+      --text1: #f8fafc;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --muted: #94a3b8;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(59, 130, 246, 0.12);
+    }
+
+    /* Font Sizing Controls */
+    body {
+      --font-scale: 1;
+    }
+
+    body.font-normal {
+      --font-scale: 1;
+    }
+
+    body.font-large {
+      --font-scale: 1.25;
+    }
+
+    body.font-xl {
+      --font-scale: 1.45;
+    }
+
+    body,
+    p,
+    span,
+    a,
+    li,
+    td,
+    th,
+    label,
+    input,
+    select,
+    textarea,
+    button,
+    .feat-desc,
+    .path-desc,
+    .sc-count,
+    .control-row label,
+    .layer-name,
+    .layer-unit,
+    .osi-detail-row p {
+      font-size: calc(14px * var(--font-scale)) !important;
+    }
+
+    h1,
+    .hero-title {
+      font-size: calc(2.4rem * var(--font-scale)) !important;
+    }
+
+    h2,
+    .sec-title {
+      font-size: calc(1.8rem * var(--font-scale)) !important;
+    }
+
+    h3 {
+      font-size: calc(1.4rem * var(--font-scale)) !important;
+    }
+
+    /* Settings Controls Styling */
+    .settings-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-select {
+      background: var(--glass3);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .settings-select:hover {
+      background: var(--hover);
+      border-color: var(--teal);
+    }
+
+    .settings-select option {
+      background: var(--bg2);
+      color: var(--text);
+    }
+
+    body.theme-light .hero {
+      background: linear-gradient(135deg, #F3F4F6, #E6F7ED);
+      border: 1px solid rgba(0, 166, 62, 0.15);
+      color: #111827;
+    }
+
+    body.theme-light .hero-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 166, 62, 0.12);
+      color: #111827;
+    }
+
+    body.theme-light .hero p {
+      color: #4b5563 !important;
+    }
+
+    body.theme-light .hero-card p {
+      color: #4b5563 !important;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', "Noto Sans Bengali", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 30px 30px;
+      opacity: 0.35;
+      z-index: -2;
+    }
+
+    .container {
+      width: min(1440px, 95%);
+      margin: 0 auto;
+    }
+
+    .floating-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: 0.22;
+      z-index: -1;
+      animation: floatOrb 14s ease-in-out infinite;
+    }
+
+    .orb1 {
+      width: 250px;
+      height: 250px;
+      left: -80px;
+      top: 120px;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .orb2 {
+      width: 200px;
+      height: 200px;
+      right: -20px;
+      top: 280px;
+      background: rgba(34, 211, 238, 0.12);
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-20px) translateX(20px) scale(1.05);
+      }
+    }
+
+    header {
+      padding: 34px 0 18px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      padding: 40px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(8, 14, 28, 0.8), rgba(13, 21, 37, 0.8));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 14px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Syne', sans-serif;
+      margin-top: 0;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--text) 30%, var(--emerald) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      max-width: 62ch;
+      color: var(--text2);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(28px);
+      background: var(--bg);
+      opacity: 0.95;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--teal2);
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text2);
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      transition: all 0.22s;
+    }
+
+    .nav-links a:hover {
+      transform: translateY(-1px);
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.28);
+      color: var(--emerald);
+    }
+
+    main {
+      padding: 28px 0 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border2);
+    }
+
+    .two-col {
+      grid-column: span 6;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .mini-tag {
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Network Topology Interface Styles */
+    .topology-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      margin-top: 14px;
+    }
+
+    .topo-stage {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #topoCanvas {
+      width: 100%;
+      height: 300px;
+      background: transparent;
+    }
+
+    .topo-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-row {
+      background: var(--glass2);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .control-row label {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text2);
+      margin-bottom: 6px;
+    }
+
+    .control-select {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      outline: none;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .btn-send {
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: #050a14;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 212, 170, 0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-send:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0, 212, 170, 0.35);
+    }
+
+    .explain-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.03);
+      border-left: 4px solid var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.1);
+      border-left: 4px solid var(--emerald);
+      font-size: 14px;
+      color: var(--text2);
+    }
+
+    /* OSI 7-Layer visualizer styles */
+    .osi-container {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      margin-top: 14px;
+    }
+
+    .osi-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .osi-layer {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.22s;
+    }
+
+    .osi-layer:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+      transform: translateX(4px);
+    }
+
+    .osi-layer.active {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: var(--emerald);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+    }
+
+    .layer-num {
+      background: rgba(255, 255, 255, 0.04);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text2);
+      margin-right: 12px;
+    }
+
+    .osi-layer.active .layer-num {
+      background: var(--emerald);
+      color: #050a14;
+    }
+
+    .layer-name {
+      font-weight: 700;
+      flex-grow: 1;
+    }
+
+    .layer-unit {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--glass3);
+      color: var(--teal2);
+    }
+
+    .osi-details-card {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .osi-detail-row {
+      margin-bottom: 12px;
+    }
+
+    .osi-detail-row h3 {
+      color: var(--teal2);
+      margin-bottom: 6px;
+    }
+
+    .osi-header-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      color: var(--cyan);
+      font-size: 11px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 950px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+
+      .two-col {
+        grid-column: span 12;
+      }
+
+      .topology-wrap,
+      .osi-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-orb orb1"></div>
+  <div class="floating-orb orb2"></div>
+
+  <header class="container">
+    <div class="hero">
+      <div>
+        <span class="badge">💻 আইসিটি • Interactive Computer Network Lab</span>
+        <h1>নেটওয়ার্ক টপোলজি ও OSI ৭-লেয়ার ল্যাব</h1>
+        <p>
+          কম্পিউটার নেটওয়ার্কের বিভিন্ন সংযোগ ব্যবস্থা (টপোলজি) ও নেটওয়ার্কের ভেতর কীভাবে এক নোড থেকে অন্য নোডে ডাটা
+          প্যাকেট প্যাসিভভাবে বা সক্রিয়ভাবে রাউট হয় এবং ওএসআই মডেলের ৭টি স্তরে এনক্যাপসুলেশন কীভাবে ঘটে তা ভিজ্যুয়ালি
+          শিখো।
+        </p>
+      </div>
+      <div class="hero-card">
+        <h3>ডাটা রাউটিং ও প্রোটোকল</h3>
+        <p style="font-size: 13px; color: var(--text2); margin-top: 4px;">
+          <strong>টপোলজি:</strong> নেটওয়ার্কের কম্পিউটারসমূহের ভৌত সংযোগের নকশা।<br><br>
+          <strong>OSI Model:</strong> ইন্টারনেটের মাধ্যমে দুটি ডিভাইসের মধ্যে যোগাযোগ স্থাপনের ৭টি স্তরবিশিষ্ট
+          স্ট্যান্ডার্ড কাঠামো।
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container nav-wrap">
+      <div class="brand" onclick="window.location.href='nextedu.html'" style="cursor:pointer;">Next<span>Edu</span> Lab
+      </div>
+      <div class="nav-links" style="display:flex; align-items:center; gap:8px;">
+        <a href="nextedu.html" style="border-color:var(--border2); color:var(--teal2);">← Dashboard</a>
+        <a href="#topology">টপোলজি প্যাকেট সিমুলেটর</a>
+        <a href="#osi-model">OSI ৭-লেয়ার ভিজ্যুয়ালাইজার</a>
+
+        <div class="settings-controls" style="margin-left:12px;">
+          <select id="themeSelector" class="settings-select theme-selector-btn" onchange="applyTheme(this.value)">
+            <option value="light">☀️ Light</option>
+            <option value="dark">🌙 Dark</option>
+            <option value="blue">🔵 Blue</option>
+          </select>
+          <select id="fontSizeSelector" class="settings-select font-selector-btn" onchange="applyFontSize(this.value)">
+            <option value="normal">normal</option>
+            <option value="large">large</option>
+            <option value="xl">extra large</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Section 1: Network Topology packet simulator -->
+    <section id="topology" class="card">
+      <div class="section-title">
+        <h2>কম্পিউটার নেটওয়ার্ক টপোলজি ও ডাটা প্যাকেট সিমুলেটর</h2>
+        <span class="mini-tag">Topology Packet Router</span>
+      </div>
+      <p style="color:var(--text2); font-size:14px; margin-top:-8px; margin-bottom: 20px;">
+        টপোলজি ধরন, প্রেরক (Sender) ও প্রাপক (Receiver) নোড নির্বাচন করে 'প্যাকেট পাঠাও' ক্লিক করো। ডাটা প্রবাহের গতিপথ
+        সরাসরি অ্যানিমেশনে দেখতে পাবে।
+      </p>
+
+      <div class="topology-wrap">
+        <div class="topo-stage">
+          <canvas id="topoCanvas" width="400" height="300"></canvas>
+        </div>
+
+        <div class="topo-controls">
+          <div class="control-row">
+            <label for="topoType"><strong>টপোলজি নির্বাচন করো:</strong></label>
+            <select class="control-select" id="topoType">
+              <option value="star">Star Topology (তারকা টপোলজি)</option>
+              <option value="ring">Ring Topology (বৃত্তাকার টপোলজি)</option>
+              <option value="mesh">Mesh Topology (পরস্পর সংযুক্ত টপোলজি)</option>
+              <option value="bus">Bus Topology (বাস টপোলজি)</option>
+            </select>
+          </div>
+
+          <div class="grid" style="gap: 12px; grid-template-columns: 1fr 1fr;">
+            <div class="control-row" style="grid-column: span 6;">
+              <label for="senderNode"><strong>প্রেরক নোড (Sender):</strong></label>
+              <select class="control-select" id="senderNode">
+                <option value="A">Node A</option>
+                <option value="B">Node B</option>
+                <option value="C">Node C</option>
+                <option value="D">Node D</option>
+                <option value="E">Node E</option>
+              </select>
+            </div>
+            <div class="control-row" style="grid-column: span 6;">
+              <label for="receiverNode"><strong>প্রাপক নোড (Receiver):</strong></label>
+              <select class="control-select" id="receiverNode">
+                <option value="A">Node A</option>
+                <option value="B">Node B</option>
+                <option value="C">Node C</option>
+                <option value="D" selected>Node D</option>
+                <option value="E">Node E</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn-send" id="btnSendPacket">ডাটা প্যাকেট পাঠাও (Send Packet) ➜</button>
+
+          <div class="explain-box" id="topoExplain" style="min-height: 100px;">
+            স্টার টপোলজিতে সমস্ত নোড একটি কেন্দ্রীয় সুইচ (Switch/Hub) এর সাথে সংযুক্ত থাকে। প্রেরক নোড থেকে পাঠানো তথ্য
+            কেন্দ্রীয় সুইচে যায় এবং সুইচ তা বিশ্লেষণ করে সরাসরি নির্দিষ্ট প্রাপক নোডে পাঠিয়ে দেয়।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: OSI Layer Explorer -->
+    <section id="osi-model" class="card">
+      <div class="section-title">
+        <h2>OSI ৭-লেয়ার রেফারেন্স মডেল এক্সপ্লোরার</h2>
+        <span class="mini-tag">OSI 7 Layers Architecture</span>
+      </div>
+      <p style="color:var(--text2); font-size:14px; margin-top:-8px; margin-bottom: 20px;">
+        নিচের ওএসআই স্ট্যাকের যেকোনো স্তরে (Layer) ক্লিক করে তার প্রধান প্রোটোকল, ডাটা ইউনিট এবং সংযোগের ভূমিকা বিশদভাবে
+        জানো।
+      </p>
+
+      <div class="osi-container">
+        <div class="osi-stack">
+          <div class="osi-layer" onclick="selectOsiLayer(7)">
+            <span class="layer-num">৭</span>
+            <span class="layer-name">Application Layer (অ্যাপ্লিকেশন লেয়ার)</span>
+            <span class="layer-unit">Data</span>
+          </div>
+          <div class="osi-layer" onclick="selectOsiLayer(6)">
+            <span class="layer-num">৬</span>
+            <span class="layer-name">Presentation Layer (প্রেজেন্টেশন লেয়ার)</span>
+            <span class="layer-unit">Data</span>
+          </div>
+          <div class="osi-layer" onclick="selectOsiLayer(5)">
+            <span class="layer-num">৫</span>
+            <span class="layer-name">Session Layer (সেশন লেয়ার)</span>
+            <span class="layer-unit">Data</span>
+          </div>
+          <div class="osi-layer active" onclick="selectOsiLayer(4)">
+            <span class="layer-num">৪</span>
+            <span class="layer-name">Transport Layer (ট্রান্সপোর্ট লেয়ার)</span>
+            <span class="layer-unit">Segment</span>
+          </div>
+          <div class="osi-layer" onclick="selectOsiLayer(3)">
+            <span class="layer-num">৩</span>
+            <span class="layer-name">Network Layer (নেটওয়ার্ক লেয়ার)</span>
+            <span class="layer-unit">Packet</span>
+          </div>
+          <div class="osi-layer" onclick="selectOsiLayer(2)">
+            <span class="layer-num">২</span>
+            <span class="layer-name">Data Link Layer (ডাটা লিংক লেয়ার)</span>
+            <span class="layer-unit">Frame</span>
+          </div>
+          <div class="osi-layer" onclick="selectOsiLayer(1)">
+            <span class="layer-num">১</span>
+            <span class="layer-name">Physical Layer (ফিজিক্যাল লেয়ার)</span>
+            <span class="layer-unit">Bits</span>
+          </div>
+        </div>
+
+        <div class="osi-details-card">
+          <div>
+            <h3 id="osiTitle">লেয়ার ৪: ট্রান্সপোর্ট লেয়ার (Transport Layer)</h3>
+            <p id="osiSubtitle" style="color:var(--text2); font-size:13.5px; font-style:italic;">ডাটা ইউনিট: Segment
+              (সেগমেন্ট)</p>
+            <div class="osi-header-badge" id="osiHeader">Header: Source/Dest Port added</div>
+            <p id="osiDesc" style="color:var(--text2); font-size:14.5px; margin-top: 14px;">
+              এই লেয়ারের কাজ হলো এক হোস্ট থেকে অন্য হোস্টে নির্ভরযোগ্য ও নিরবচ্ছিন্নভাবে ডেটা ট্রান্সমিশন নিশ্চিত করা।
+              এটি বড় আকারের ডেটাকে ছোট ছোট ভাগে (সেগমেন্টেশন) বিভক্ত করে এবং ত্রুটিমুক্ত ডাটা প্রবাহ নিয়ন্ত্রণ করে।
+            </p>
+          </div>
+          <div class="explain-box" id="osiProtocols" style="border-left-color: var(--cyan); margin-top:10px;">
+            প্রধান প্রোটোকলসমূহ: TCP, UDP, SCTP, DCCP
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // OSI Layer specifications
+    const osiData = {
+      7: {
+        title: "লেয়ার ৭: অ্যাপ্লিকেশন লেয়ার (Application Layer)",
+        unit: "ডাটা ইউনিট: Data",
+        header: "Header: App Data details",
+        desc: "এটি ওএসআই মডেলের সর্বাপেক্ষা উপরের স্তর যা সরাসরি ব্যবহারকারীর সাথে যুক্ত থাকে। এই স্তরের কাজ হলো বিভিন্ন নেটওয়ার্ক সফটওয়্যার বা ব্রাউজারের মাধ্যমে অ্যাপ্লিকেশনগুলোতে সরাসরি ইন্টারনেট পরিষেবা নিশ্চিত করা। যেমন ওয়েব ব্রাউজিং বা ইমেইল আদান-প্রদান করা।",
+        protocols: "প্রধান প্রোটোকলসমূহ: HTTP, HTTPS, FTP, SMTP, DNS, DHCP"
+      },
+      6: {
+        title: "লেয়ার ৬: প্রেজেন্টেশন লেয়ার (Presentation Layer)",
+        unit: "ডাটা ইউনিট: Data",
+        header: "Header: Encryption/Compression tag",
+        desc: "এই স্তরটি ব্যবহারকারীর অ্যাপ্লিকেশন থেকে পাওয়া ডাটাকে নেটওয়ার্কের মাধ্যমে পাঠানোর জন্য উপযুক্ত ফর্ম্যাটে রূপান্তর করে (Translation)। এছাড়াও এটি ডাটা এনক্রিপশন (নিরাপত্তা) এবং ডেটা কম্প্রেশন (ফাইলের সাইজ কমানো) করার কাজও করে থাকে।",
+        protocols: "প্রধান প্রোটোকলসমূহ: SSL, TLS, ASCII, JPEG, MPEG, MIDI"
+      },
+      5: {
+        title: "লেয়ার ৫: সেশন লেয়ার (Session Layer)",
+        unit: "ডাটা ইউনিট: Data",
+        header: "Header: Session ID added",
+        desc: "সেশন লেয়ারের মূল দায়িত্ব হলো দুটি ডিভাইসের সংযোগ স্থাপন করা, সেশন সক্রিয় রাখা এবং কাজ শেষে সেশন বন্ধ বা সমাপ্ত করা। এটি ডাটা স্থানান্তরের সময় সাময়িক চেকপয়েন্ট তৈরি করে যেন সংযোগ বিচ্ছিন্ন হলেও পুনরায় সেখান থেকে ডাটা রিজিউম করা যায়।",
+        protocols: "প্রধান প্রোটোকলসমূহ: NetBIOS, PPTP, RPC, L2TP, SQL"
+      },
+      4: {
+        title: "লেয়ার ৪: ট্রান্সপোর্ট লেয়ার (Transport Layer)",
+        unit: "ডাটা ইউনিট: Segment (সেগমেন্ট)",
+        header: "Header: Source/Dest Port added",
+        desc: "এই লেয়ারের কাজ হলো এক ডিভাইস থেকে অন্য ডিভাইসে নির্ভরযোগ্য ও নিরবচ্ছিন্নভাবে ডেটা ট্রান্সমিশন নিশ্চিত করা। এটি বড় আকারের ডেটাকে ছোট ছোট ভাগে (সেগমেন্টেশন) বিভক্ত করে, ত্রুটিমুক্ত ডাটা প্রবাহ (Flow control) ও সঠিক ক্রমানুসারে ডেটা প্রাপ্তি নিয়ন্ত্রণ করে।",
+        protocols: "প্রধান প্রোটোকলসমূহ: TCP, UDP, SCTP, DCCP"
+      },
+      3: {
+        title: "লেয়ার ৩: নেটওয়ার্ক লেয়ার (Network Layer)",
+        unit: "ডাটা ইউনিট: Packet (প্যাকেট)",
+        header: "Header: Source/Dest IP added",
+        desc: "নেটওয়ার্ক লেয়ারের প্রধান কাজ হলো বিভিন্ন নেটওয়ার্কের মধ্যকার রাউটিং (Routing) করা। এটি প্রেরকের আইপি এবং প্রাপকের আইপি এড্রেস ব্যবহার করে ডাটা প্যাকেটটিকে সবচেয়ে সংক্ষিপ্ত ও সর্বোত্তম পথ দিয়ে গন্তব্যে প্রেরণের ব্যবস্থা করে থাকে।",
+        protocols: "প্রধান প্রোটোকলসমূহ: IP (IPv4/IPv6), ICMP, OSPF, RIP, ARP"
+      },
+      2: {
+        title: "লেয়ার ২: ডাটা লিংক লেয়ার (Data Link Layer)",
+        unit: "ডাটা ইউনিট: Frame (ফ্রেম)",
+        header: "Header & Trailer: MAC addresses, CRC checksum added",
+        desc: "এই লেয়ারটি মূলত একটি ফিজিক্যাল লিংকের মাধ্যমে এক ডিভাইস থেকে অন্য ডিভাইসে সরাসরি বিশ্বস্ত ফ্রেম পাঠানো নিশ্চিত করে। এটি ফিজিক্যাল অ্যাড্রেস (MAC Address) যুক্ত করে এবং স্থানান্তরিত ডাটায় কোনো ভুলত্রুটি হয়েছে কিনা তা চেকসাম (CRC) দিয়ে সনাক্ত করে।",
+        protocols: "প্রধান প্রোটোকলসমূহ: Ethernet, Wi-Fi (802.11), PPP, Switch protocols"
+      },
+      1: {
+        title: "লেয়ার ১: ফিজিক্যাল লেয়ার (Physical Layer)",
+        unit: "ডাটা ইউনিট: Bits (বাইনারি বিট)",
+        header: "No Header: Direct binary voltages/pulses",
+        desc: "এটি মডেলের সর্বনিম্ন লেয়ার। এই স্তরের কাজ হলো বাইনারি বিটগুলোকে (১ এবং ০) বৈদ্যুতিক ভোল্টেজ, আলোক সিগন্যাল বা রেডিও তরঙ্গে রূপান্তর করে ক্যাবল, ফাইবার অপটিক বা ওয়্যারলেসের মাধ্যমে ফিজিক্যাল ডিভাইসে সরাসরি প্রেরণ ও গ্রহণ করা।",
+        protocols: "প্রধান হার্ডওয়্যার: Cables, Hub, Repeater, NIC, Fiber-optics"
+      }
+    };
+
+    function selectOsiLayer(num) {
+      document.querySelectorAll('.osi-layer').forEach((layer, index) => {
+        // layer 7 to 1 are at index 0 to 6
+        if (7 - index === num) {
+          layer.classList.add('active');
+        } else {
+          layer.classList.remove('active');
+        }
+      });
+
+      const data = osiData[num];
+      if (!data) return;
+
+      document.getElementById('osiTitle').innerText = data.title;
+      document.getElementById('osiSubtitle').innerText = data.unit;
+      document.getElementById('osiHeader').innerText = data.header;
+      document.getElementById('osiDesc').innerText = data.desc;
+      document.getElementById('osiProtocols').innerText = data.protocols;
+    }
+
+    // Network Topology Packet Simulator logic
+    const canvas = document.getElementById('topoCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const topoSelect = document.getElementById('topoType');
+    const senderSelect = document.getElementById('senderNode');
+    const receiverSelect = document.getElementById('receiverNode');
+    const btnSend = document.getElementById('btnSendPacket');
+
+    // Define Node Coordinates
+    const nodes = {
+      A: { x: 80, y: 80, label: "Node A" },
+      B: { x: 320, y: 80, label: "Node B" },
+      C: { x: 340, y: 220, label: "Node C" },
+      D: { x: 180, y: 240, label: "Node D" },
+      E: { x: 60, y: 200, label: "Node E" },
+      Switch: { x: 200, y: 150, label: "Hub/Switch" } // Used in Star
+    };
+
+    const topoExplanations = {
+      star: "তারকা (Star) টপোলজিতে সব নোড সেন্ট্রাল সুইচ/হাবের সাথে সংযুক্ত থাকে। নোড A থেকে নোড D তে প্যাকেট পাঠালে ডাটা নোড A -> সুইচ -> নোড D পথে পরিবাহিত হয়। এটি সবচেয়ে জনপ্রিয় নেটওয়ার্ক ল্যান ডিজাইন।",
+      ring: "বৃত্তাকার (Ring) টপোলজিতে ডাটা বৃত্তাকারে এক নোড থেকে পরবর্তী নোডে চক্রাকারে ঘোরে। যেমন A থেকে D তে পাঠালে A -> B -> C -> D সিরিয়ালে প্যাকেট পরিবাহিত হবে। পথে প্রতি নোড ডাটার গন্তব্য পরীক্ষা করে।",
+      mesh: "পরস্পর সংযুক্ত (Mesh) টপোলজিতে প্রতিটি নোড অন্য সব নোডের সাথে সরাসরি যুক্ত থাকে। নোড A থেকে D তে প্যাকেট পাঠালে তা সরাসরি নোড A -> নোড D ক্যাবল দিয়ে চোখের পলকে চলে যায়। এটি অত্যন্ত নির্ভরযোগ্য ও দ্রুততম।",
+      bus: "বাস (Bus) টপোলজিতে একটি মূল ক্যাবল (Backbone Line) এর সাথে সব নোড সংযুক্ত থাকে। যখন A থেকে D তে প্যাকেট পাঠানো হয়, ডাটা ক্যাবলের দুদিকে ছড়িয়ে পড়ে সব নোডে পৌঁছায়, তবে শুধু D তা গ্রহণ করে এবং বাকিরা তা বর্জন (drop) করে।"
+    };
+
+    topoSelect.addEventListener('change', () => {
+      document.getElementById('topoExplain').innerText = topoExplanations[topoSelect.value];
+      drawTopology();
+    });
+
+    let animId = null;
+    let animProgress = 0;
+    let animPath = []; // Array of points representing current animation path
+    let isAnimating = false;
+    let busRejectionShow = false;
+
+    btnSend.addEventListener('click', () => {
+      if (isAnimating) return;
+
+      const sender = senderSelect.value;
+      const receiver = receiverSelect.value;
+
+      if (sender === receiver) {
+        alert("দয়া করে পৃথক প্রেরক ও প্রাপক নোড নির্বাচন করো!");
+        return;
+      }
+
+      // Calculate path depending on topology
+      const topo = topoSelect.value;
+      animPath = [];
+      busRejectionShow = false;
+
+      if (topo === 'star') {
+        animPath = [nodes[sender], nodes.Switch, nodes[receiver]];
+      } else if (topo === 'ring') {
+        // Clockwise Ring sequence: A -> B -> C -> D -> E -> A
+        const sequence = ['A', 'B', 'C', 'D', 'E'];
+        let startIdx = sequence.indexOf(sender);
+        let endIdx = sequence.indexOf(receiver);
+
+        animPath.push(nodes[sequence[startIdx]]);
+        let currentIdx = startIdx;
+        while (currentIdx !== endIdx) {
+          currentIdx = (currentIdx + 1) % sequence.length;
+          animPath.push(nodes[sequence[currentIdx]]);
+        }
+      } else if (topo === 'mesh') {
+        // Direct link in mesh
+        animPath = [nodes[sender], nodes[receiver]];
+      } else if (topo === 'bus') {
+        // Bus path: Sender goes to backbone tap, flows through backbone to Receiver, and branch taps also receive it.
+        // Let's mock a simple backbone routing line. Backbone line y = 150 from x=40 to x=360.
+        // Taps are connected vertically to backbone.
+        const tapY = 150;
+        const senderNode = nodes[sender];
+        const receiverNode = nodes[receiver];
+
+        animPath = [
+          senderNode,
+          { x: senderNode.x, y: tapY },
+          { x: receiverNode.x, y: tapY },
+          receiverNode
+        ];
+        busRejectionShow = true;
+      }
+
+      triggerRoutingAnimation();
+    });
+
+    function triggerRoutingAnimation() {
+      isAnimating = true;
+      animProgress = 0;
+
+      function step() {
+        animProgress += 0.012; // Speed of transmission
+        drawTopology();
+
+        // Draw animating packet
+        if (animProgress < 1) {
+          // Determine which segment of the path we are on
+          const segmentCount = animPath.length - 1;
+          const currentSegmentFloat = animProgress * segmentCount;
+          const currentIdx = Math.floor(currentSegmentFloat);
+          const t = currentSegmentFloat - currentIdx; // progress within the current segment
+
+          const p1 = animPath[currentIdx];
+          const p2 = animPath[currentIdx + 1];
+
+          if (p1 && p2) {
+            const x = p1.x + (p2.x - p1.x) * t;
+            const y = p1.y + (p2.y - p1.y) * t;
+
+            // Draw packet orb
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = '#00f5c8';
+            ctx.beginPath();
+            ctx.arc(x, y, 7, 0, Math.PI * 2);
+            ctx.fillStyle = '#00f5c8';
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          }
+
+          animId = requestAnimationFrame(step);
+        } else {
+          isAnimating = false;
+          // Completed drawing, show final success blink
+          ctx.beginPath();
+          const lastNode = animPath[animPath.length - 1];
+          ctx.arc(lastNode.x, lastNode.y, 20, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.6)';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
+      }
+
+      step();
+    }
+
+    function drawTopology() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const topo = topoSelect.value;
+      const isLight = document.body.classList.contains('theme-light');
+
+      // Draw Connections (Backbone/Links)
+      ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 2.5;
+
+      const keys = ['A', 'B', 'C', 'D', 'E'];
+
+      if (topo === 'star') {
+        // Connect switch to all nodes
+        keys.forEach(k => {
+          ctx.beginPath();
+          ctx.moveTo(nodes.Switch.x, nodes.Switch.y);
+          ctx.lineTo(nodes[k].x, nodes[k].y);
+          ctx.stroke();
+        });
+        // Draw Switch hub in center
+        ctx.beginPath();
+        ctx.arc(nodes.Switch.x, nodes.Switch.y, 16, 0, Math.PI * 2);
+        ctx.fillStyle = isLight ? 'rgba(29, 78, 216, 0.15)' : 'rgba(129, 140, 248, 0.2)';
+        ctx.fill();
+        ctx.strokeStyle = 'var(--purple)';
+        ctx.stroke();
+        ctx.fillStyle = isLight ? '#111827' : '#fff';
+        ctx.font = '9px Arial';
+        ctx.fillText("Hub/Switch", nodes.Switch.x - 22, nodes.Switch.y + 25);
+
+      } else if (topo === 'ring') {
+        // Connect in circle A->B->C->D->E->A
+        ctx.beginPath();
+        ctx.moveTo(nodes.A.x, nodes.A.y);
+        ctx.lineTo(nodes.B.x, nodes.B.y);
+        ctx.lineTo(nodes.C.x, nodes.C.y);
+        ctx.lineTo(nodes.D.x, nodes.D.y);
+        ctx.lineTo(nodes.E.x, nodes.E.y);
+        ctx.closePath();
+        ctx.stroke();
+
+      } else if (topo === 'mesh') {
+        // Full mesh connections
+        for (let i = 0; i < keys.length; i++) {
+          for (let j = i + 1; j < keys.length; j++) {
+            ctx.beginPath();
+            ctx.moveTo(nodes[keys[i]].x, nodes[keys[i]].y);
+            ctx.lineTo(nodes[keys[j]].x, nodes[keys[j]].y);
+            ctx.stroke();
+          }
+        }
+
+      } else if (topo === 'bus') {
+        // Draw single central backbone wire
+        const tapY = 150;
+        ctx.beginPath();
+        ctx.moveTo(40, tapY);
+        ctx.lineTo(360, tapY);
+        ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, 0.3)' : 'rgba(255, 255, 255, 0.25)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.lineWidth = 2.5; // Reset
+
+        // Taps to each node
+        keys.forEach(k => {
+          ctx.beginPath();
+          ctx.moveTo(nodes[k].x, nodes[k].y);
+          ctx.lineTo(nodes[k].x, tapY);
+          ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.08)';
+          ctx.stroke();
+        });
+      }
+
+      // Draw Nodes A, B, C, D, E
+      keys.forEach(k => {
+        const node = nodes[k];
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, 14, 0, Math.PI * 2);
+
+        const isSender = senderSelect.value === k;
+        const isReceiver = receiverSelect.value === k;
+
+        if (isSender) {
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.2)';
+          ctx.strokeStyle = 'var(--amber)';
+        } else if (isReceiver) {
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+          ctx.strokeStyle = 'var(--emerald)';
+        } else {
+          ctx.fillStyle = isLight ? 'rgba(0, 0, 0, 0.03)' : 'rgba(255, 255, 255, 0.04)';
+          ctx.strokeStyle = 'var(--border)';
+        }
+
+        ctx.fill();
+        ctx.stroke();
+
+        // Node labels
+        ctx.fillStyle = isLight ? '#111827' : '#fff';
+        ctx.font = 'bold 11px Arial';
+        ctx.fillText(k, node.x - 4, node.y + 4);
+
+        if (isSender) {
+          ctx.font = '9px Arial';
+          ctx.fillStyle = 'var(--amber)';
+          ctx.fillText("Sender", node.x - 16, node.y - 18);
+        } else if (isReceiver) {
+          ctx.font = '9px Arial';
+          ctx.fillStyle = 'var(--emerald)';
+          ctx.fillText("Receiver", node.x - 20, node.y - 18);
+        }
+      });
+    }
+
+    // Initial setups
+    drawTopology();
+    selectOsiLayer(4);
+
+    // Theme & FontSize Script
+    function initSettings() {
+      const savedTheme = localStorage.getItem('ne_theme') || 'light';
+      const savedFontSize = localStorage.getItem('ne_font_size') || 'normal';
+      applyTheme(savedTheme, false);
+      applyFontSize(savedFontSize, false);
+
+      const tSel = document.getElementById('themeSelector');
+      const fSel = document.getElementById('fontSizeSelector');
+      if (tSel) tSel.value = savedTheme;
+      if (fSel) fSel.value = savedFontSize;
+    }
+
+    function applyTheme(theme, save = true) {
+      document.body.classList.remove('theme-light', 'theme-dark', 'theme-blue');
+      document.body.classList.add('theme-' + theme);
+      if (save) {
+        localStorage.setItem('ne_theme', theme);
+      }
+      document.querySelectorAll('.theme-selector-btn').forEach(sel => {
+        sel.value = theme;
+      });
+      // Redraw topology with new theme colors
+      drawTopology();
+    }
+
+    function applyFontSize(size, save = true) {
+      document.body.classList.remove('font-normal', 'font-large', 'font-xl');
+      document.body.classList.add('font-' + size);
+      if (save) {
+        localStorage.setItem('ne_font_size', size);
+      }
+      document.querySelectorAll('.font-selector-btn').forEach(sel => {
+        sel.value = size;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initSettings);
+  </script>
+</body>
+
+</html>

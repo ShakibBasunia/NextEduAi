@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>জীববিজ্ঞান ল্যাব (Biology Lab) — NextEdu</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+    :root {
+      --font: 'Space Grotesk', 'Noto Sans Bengali', sans-serif;
+      --display: 'Syne', sans-serif;
+      --radius: 20px;
+    }
+
+    body.theme-light {
+      --bg: #FFFFFF;
+      --bg2: #F3F4F6;
+      --bg3: #E5E7EB;
+      --bg4: #FFFFFF;
+      --text: #111827;
+      --text1: #111827;
+      --text2: #6B7280;
+      --text3: #374151;
+      --muted: #9CA3AF;
+      --teal: #00A63E;
+      --teal2: #00B14F;
+      --cyan: #008F3A;
+      --purple: #1D4ED8;
+      --amber: #F59E0B;
+      --coral: #DC2626;
+      --emerald: #059669;
+      --pink: #DB2777;
+      --glass: rgba(243, 244, 246, 0.7);
+      --glass2: rgba(0, 166, 62, 0.04);
+      --glass3: rgba(0, 166, 62, 0.1);
+      --border: rgba(0, 0, 0, 0.08);
+      --border2: rgba(0, 166, 62, 0.25);
+      --border3: rgba(0, 166, 62, 0.45);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --hover: #E6F7ED;
+    }
+
+    body.theme-dark {
+      --bg: #050a14;
+      --bg2: #080e1c;
+      --bg3: #0d1525;
+      --bg4: #111d30;
+      --teal: #00d4aa;
+      --teal2: #00f5c8;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #818cf8;
+      --emerald: #10b981;
+      --pink: #f472b6;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass2: rgba(255, 255, 255, 0.055);
+      --glass3: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.065);
+      --border2: rgba(0, 212, 170, 0.25);
+      --border3: rgba(0, 212, 170, 0.45);
+      --text: #e8f0ff;
+      --text1: #e8f0ff;
+      --text2: #7a8fad;
+      --text3: #344661;
+      --muted: #7a8fad;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(0, 212, 170, 0.12);
+    }
+
+    body.theme-blue {
+      --bg: #0f172a;
+      --bg2: #1e293b;
+      --bg3: #334155;
+      --bg4: #475569;
+      --teal: #3b82f6;
+      --teal2: #60a5fa;
+      --cyan: #93c5fd;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #2563eb;
+      --emerald: #10b981;
+      --pink: #ec4899;
+      --glass: rgba(255, 255, 255, 0.02);
+      --glass2: rgba(255, 255, 255, 0.05);
+      --glass3: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(59, 130, 246, 0.25);
+      --border3: rgba(59, 130, 246, 0.45);
+      --text: #f8fafc;
+      --text1: #f8fafc;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --muted: #94a3b8;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(59, 130, 246, 0.12);
+    }
+
+    /* Font Sizing Controls */
+    body {
+      --font-scale: 1;
+    }
+
+    body.font-normal {
+      --font-scale: 1;
+    }
+
+    body.font-large {
+      --font-scale: 1.25;
+    }
+
+    body.font-xl {
+      --font-scale: 1.45;
+    }
+
+    body,
+    p,
+    span,
+    a,
+    li,
+    td,
+    th,
+    label,
+    input,
+    select,
+    textarea,
+    button,
+    .feat-desc,
+    .path-desc,
+    .sc-count,
+    .organelle-details p,
+    .phase-steps li {
+      font-size: calc(14px * var(--font-scale)) !important;
+    }
+
+    h1,
+    .hero-title {
+      font-size: calc(2.4rem * var(--font-scale)) !important;
+    }
+
+    h2,
+    .sec-title {
+      font-size: calc(1.8rem * var(--font-scale)) !important;
+    }
+
+    h3 {
+      font-size: calc(1.4rem * var(--font-scale)) !important;
+    }
+
+    /* Settings Controls Styling */
+    .settings-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-select {
+      background: var(--glass3);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .settings-select:hover {
+      background: var(--hover);
+      border-color: var(--teal);
+    }
+
+    .settings-select option {
+      background: var(--bg2);
+      color: var(--text);
+    }
+
+    body.theme-light .hero {
+      background: linear-gradient(135deg, #F3F4F6, #E6F7ED);
+      border: 1px solid rgba(0, 166, 62, 0.15);
+      color: #111827;
+    }
+
+    body.theme-light .hero-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 166, 62, 0.12);
+      color: #111827;
+    }
+
+    body.theme-light .hero p {
+      color: #4b5563 !important;
+    }
+
+    body.theme-light .hero-card p {
+      color: #4b5563 !important;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', "Noto Sans Bengali", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 30px 30px;
+      opacity: 0.35;
+      z-index: -2;
+    }
+
+    .container {
+      width: min(1440px, 95%);
+      margin: 0 auto;
+    }
+
+    .floating-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: 0.22;
+      z-index: -1;
+      animation: floatOrb 14s ease-in-out infinite;
+    }
+
+    .orb1 {
+      width: 250px;
+      height: 250px;
+      left: -80px;
+      top: 120px;
+      background: rgba(129, 140, 248, 0.14);
+    }
+
+    .orb2 {
+      width: 200px;
+      height: 200px;
+      right: -20px;
+      top: 280px;
+      background: rgba(0, 212, 170, 0.12);
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-20px) translateX(20px) scale(1.05);
+      }
+    }
+
+    header {
+      padding: 34px 0 18px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      padding: 40px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(8, 14, 28, 0.8), rgba(13, 21, 37, 0.8));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.1);
+      border: 1px solid rgba(129, 140, 248, 0.25);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 14px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Syne', sans-serif;
+      margin-top: 0;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--text) 30%, var(--purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      max-width: 62ch;
+      color: var(--text2);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(28px);
+      background: var(--bg);
+      opacity: 0.95;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--teal2);
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text2);
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      transition: all 0.22s;
+    }
+
+    .nav-links a:hover {
+      transform: translateY(-1px);
+      background: rgba(129, 140, 248, 0.08);
+      border-color: rgba(129, 140, 248, 0.28);
+      color: var(--purple);
+    }
+
+    main {
+      padding: 28px 0 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border2);
+    }
+
+    .two-col {
+      grid-column: span 6;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .mini-tag {
+      background: rgba(129, 140, 248, 0.08);
+      color: var(--purple);
+      border: 1px solid rgba(129, 140, 248, 0.18);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Cell Explorer Styles */
+    .cell-explorer-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+
+    .cell-svg-container {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .cell-svg {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+    }
+
+    .cell-part {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cell-part:hover {
+      filter: drop-shadow(0 0 8px rgba(0, 212, 170, 0.8));
+      opacity: 0.95;
+    }
+
+    .cell-part.active {
+      filter: drop-shadow(0 0 12px var(--teal));
+      stroke: var(--teal2) !important;
+      stroke-width: 2px !important;
+    }
+
+    .organelle-details {
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .detail-item {
+      margin-bottom: 12px;
+    }
+
+    .detail-item h3 {
+      color: var(--teal2);
+      margin-bottom: 6px;
+    }
+
+    .explain-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(129, 140, 248, 0.03);
+      border-left: 4px solid var(--purple);
+      border: 1px solid rgba(129, 140, 248, 0.1);
+      border-left: 4px solid var(--purple);
+      font-size: 14px;
+      color: var(--text2);
+    }
+
+    /* Mitosis division styling */
+    .division-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .slider-card {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .range-control {
+      margin: 20px 0;
+    }
+
+    .range-control label {
+      display: block;
+      font-size: 14px;
+      color: var(--text2);
+      margin-bottom: 10px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--purple);
+      background: rgba(255, 255, 255, 0.05);
+      height: 6px;
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .phase-indicator {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    .phase-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 14px;
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      color: var(--coral);
+      margin-bottom: 12px;
+    }
+
+    .mitosis-stage {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      min-height: 280px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    #mitosisCanvas {
+      width: 100%;
+      max-width: 360px;
+      height: 260px;
+      background: transparent;
+    }
+
+    .phase-steps {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0 0;
+    }
+
+    .phase-steps li {
+      font-size: 13.5px;
+      color: var(--text2);
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .phase-steps li::before {
+      content: "✓";
+      color: var(--teal);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    @media (max-width: 950px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+
+      .two-col {
+        grid-column: span 12;
+      }
+
+      .cell-explorer-wrap,
+      .division-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-orb orb1"></div>
+  <div class="floating-orb orb2"></div>
+
+  <header class="container">
+    <div class="hero">
+      <div>
+        <span class="badge">🧬 জীববিজ্ঞান • Interactive Science Lab</span>
+        <h1>জীবকোষ ও কোষ বিভাজন ল্যাব</h1>
+        <p>
+          একটি আদর্শ জীবকোষের অভ্যন্তরীণ অঙ্গাণুসমূহের কাজ এবং মাইটোসিস কোষ বিভাজনের বিভিন্ন পর্যায় কীভাবে নিউক্লিয়াস ও
+          ক্রোমোজোম বিভক্ত হয় তা সুন্দর অ্যানিমেশনের সাহায্যে সহজে শিখো।
+        </p>
+      </div>
+      <div class="hero-card">
+        <h3>মাইটোসিস বিভাজন</h3>
+        <p style="font-size: 13px; color: var(--text2); margin-top: 4px;">
+          মাইটোসিস হলো উন্নত জীবদেহের একটি ধারাবাহিক বিভাজন প্রক্রিয়া যার মাধ্যমে একটি মাতৃকোষ সমগুণসম্পন্ন দুটি অপত্য
+          কোষে পরিণত হয়। এতে ক্রোমোজোম সংখ্যা অপরিবর্তিত থাকে।
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container nav-wrap">
+      <div class="brand" onclick="window.location.href='nextedu.html'" style="cursor:pointer;">Next<span>Edu</span> Lab
+      </div>
+      <div class="nav-links" style="display:flex; align-items:center; gap:8px;">
+        <a href="nextedu.html" style="border-color:var(--border2); color:var(--teal2);">← Dashboard</a>
+        <a href="#cell-explorer">কোষ অঙ্গাণু এক্সপ্লোরার</a>
+        <a href="#cell-division">কোষ বিভাজন অ্যানিমেটর</a>
+
+        <div class="settings-controls" style="margin-left:12px;">
+          <select id="themeSelector" class="settings-select theme-selector-btn" onchange="applyTheme(this.value)">
+            <option value="light">☀️ Light</option>
+            <option value="dark">🌙 Dark</option>
+            <option value="blue">🔵 Blue</option>
+          </select>
+          <select id="fontSizeSelector" class="settings-select font-selector-btn" onchange="applyFontSize(this.value)">
+            <option value="normal">normal</option>
+            <option value="large">large</option>
+            <option value="xl">extra large</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Section 1: Cell Explorer -->
+    <section id="cell-explorer" class="card">
+      <div class="section-title">
+        <h2>প্রাণীকোষের অভ্যন্তরীণ গঠন ও অঙ্গাণুসমূহ</h2>
+        <span class="mini-tag">Cell Organelles Explorer</span>
+      </div>
+      <p style="color:var(--text2); font-size:14px; margin-top:-8px; margin-bottom: 20px;">
+        নিচের কোষটির যেকোনো অংশে বা অঙ্গাণুর (যেমন: নিউক্লিয়াস, মাইটোকন্ড্রিয়া, গলজি বডি) উপর ক্লিক করে তার নাম ও
+        বিস্তারিত কাজ দেখো।
+      </p>
+
+      <div class="cell-explorer-wrap">
+        <div class="cell-svg-container">
+          <svg class="cell-svg" viewBox="0 0 300 300">
+            <!-- Cell Membrane -->
+            <ellipse cx="150" cy="150" rx="130" ry="110" fill="rgba(34, 211, 238, 0.08)" stroke="var(--cyan)"
+              stroke-width="3" />
+
+            <!-- Cytoplasm dotted mesh -->
+            <ellipse cx="150" cy="150" rx="122" ry="102" fill="none" stroke="rgba(255,255,255,0.02)" stroke-width="2" />
+
+            <!-- Mitochondrion 1 -->
+            <g class="cell-part" id="mitochondria" onclick="selectOrganelle('mitochondria')">
+              <path d="M 60,110 Q 55,90 75,95 Q 95,100 85,120 Q 75,130 60,110 Z" fill="#f43f5e" opacity="0.8"
+                stroke="#050a14" stroke-width="1" />
+              <!-- Inner folds -->
+              <path d="M 62,108 Q 66,98 70,105 Q 74,98 78,107 Q 82,102 83,115" fill="none" stroke="#fff"
+                stroke-width="1.2" />
+            </g>
+
+            <!-- Mitochondrion 2 -->
+            <g class="cell-part" id="mitochondria2" onclick="selectOrganelle('mitochondria')">
+              <path d="M 220,180 Q 210,200 230,205 Q 250,210 240,190 Q 230,170 220,180 Z" fill="#f43f5e" opacity="0.8"
+                stroke="#050a14" stroke-width="1" />
+              <path d="M 222,185 Q 228,195 230,188 Q 236,198 238,190" fill="none" stroke="#fff" stroke-width="1.2" />
+            </g>
+
+            <!-- Golgi Apparatus -->
+            <g class="cell-part" id="golgi" onclick="selectOrganelle('golgi')">
+              <path
+                d="M 200,90 Q 220,80 230,100 M 195,98 Q 218,88 226,108 M 190,106 Q 215,96 222,116 M 185,114 Q 210,104 218,124"
+                fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="236" cy="98" r="3" fill="#f59e0b" />
+              <circle cx="232" cy="115" r="3.5" fill="#f59e0b" />
+              <circle cx="180" cy="120" r="2.5" fill="#f59e0b" />
+            </g>
+
+            <!-- Lysosome -->
+            <g class="cell-part" id="lysosome" onclick="selectOrganelle('lysosome')">
+              <circle cx="70" cy="180" r="10" fill="#ec4899" stroke="#050a14" stroke-width="1" />
+              <circle cx="68" cy="178" r="2" fill="#fff" opacity="0.6" />
+              <circle cx="100" cy="70" r="8" fill="#ec4899" stroke="#050a14" stroke-width="1" />
+            </g>
+
+            <!-- Endoplasmic Reticulum (ER) -->
+            <g class="cell-part" id="er" onclick="selectOrganelle('er')">
+              <path d="M 105,135 Q 90,130 95,150 Q 80,145 92,165 Q 100,170 108,160 M 110,170 Q 95,180 115,190"
+                fill="none" stroke="#818cf8" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <!-- Nucleus -->
+            <g class="cell-part" id="nucleus" onclick="selectOrganelle('nucleus')">
+              <circle cx="150" cy="150" r="38" fill="rgba(16, 185, 129, 0.22)" stroke="var(--emerald)"
+                stroke-width="2.5" />
+              <!-- Nucleolus inside nucleus -->
+              <circle cx="145" cy="145" r="12" fill="#10b981" />
+              <!-- Chromatin fibers -->
+              <path d="M 132,155 Q 138,162 145,156 T 155,165 T 168,148" fill="none" stroke="#10b981" stroke-width="1.2"
+                opacity="0.7" />
+              <path d="M 138,138 Q 146,142 152,135 T 162,142" fill="none" stroke="#10b981" stroke-width="1.2"
+                opacity="0.7" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="organelle-details">
+          <div class="detail-item">
+            <h3 id="orgTitle">অঙ্গাণু নির্বাচন করো</h3>
+            <p id="orgSubtitle" style="color:var(--text2); font-size:13px; font-style:italic;">কোষের যেকোনো একটি অঙ্গে
+              ক্লিক করো</p>
+          </div>
+          <div class="detail-item">
+            <p id="orgDesc" style="color:var(--text2); font-size:14.5px;">
+              নিউক্লিয়াস, মাইটোকন্ড্রিয়া, লাইসোজোম, এন্ডোপ্লাজমিক রেটিকুলাম ও গলজি বডি—এর কাজ দেখতে কোষে চিহ্নিত
+              কালারফুল অঙ্গাণুর উপর ক্লিক করো।
+            </p>
+          </div>
+          <div class="explain-box" id="orgExtra" style="margin-top:10px;">
+            মাইটোকন্ড্রিয়াকে কোষের শক্তিঘর বলা হয়। এটি কোষের বিভিন্ন কাজের প্রয়োজনীয় শক্তি (ATP) উৎপন্ন করে।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Mitosis Animator -->
+    <section id="cell-division" class="card">
+      <div class="section-title">
+        <h2>মাইটোসিস কোষ বিভাজন অ্যানিমেটর (Mitosis Phase Animator)</h2>
+        <span class="mini-tag">Cell Division Stages</span>
+      </div>
+      <p style="color:var(--text2); font-size:14px; margin-top:-8px; margin-bottom: 20px;">
+        নিচের স্লাইডারটি টেনে মাইটোসিস বিভাজনের ধাপসমূহ (প্রোফেজ, মেটাফেজ, অ্যানাফেজ, টেলোফেজ) ক্রমান্বয়ে দেখো ও
+        প্রতিটির বৈশিষ্ট্য শিখো।
+      </p>
+
+      <div class="division-wrap">
+        <div class="slider-card">
+          <div class="phase-badge" id="phaseBadge">ধাপ ১: প্রোফেজ (Prophase)</div>
+
+          <div class="range-control">
+            <label for="phaseSlider"><strong>বিভাজন পর্যায় নিয়ন্ত্রণ করো:</strong></label>
+            <input type="range" id="phaseSlider" min="1" max="4" value="1" step="1">
+            <div class="phase-indicator">
+              <span>প্রোফেজ</span>
+              <span>মেটাফেজ</span>
+              <span>অ্যানাফেজ</span>
+              <span>টেলোফেজ</span>
+            </div>
+          </div>
+
+          <div style="min-height: 120px;">
+            <p id="phaseDesc" style="font-size: 14.5px; color: var(--text);">
+              ১. ক্রোমোজোমগুলো জলবিয়োজন করে সংকুচিত হয়।<br>
+              ২. ক্রোমোজোমগুলো মোটা ও খাটো হতে শুরু করে এবং মাইক্রোস্কোপে স্পষ্ট দেখা যায়।<br>
+              ৩. প্রতিটি ক্রোমোজোম দুটি সেন্ট্রোমিয়ার ছাড়া লম্বালম্বি বিভক্ত হয়ে দুটি ক্রোমাটিড গঠন করে।
+            </p>
+          </div>
+        </div>
+
+        <div class="mitosis-stage">
+          <canvas id="mitosisCanvas" width="360" height="260"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Cell Explorer Data
+    const organelleData = {
+      nucleus: {
+        title: "নিউক্লিয়াস (Nucleus)",
+        subtitle: "কোষের প্রাণকেন্দ্র (Brain of the Cell)",
+        desc: "নিউক্লিয়াস হলো দ্বিস্তরী ঝিল্লিবেষ্টিত কোষের সর্বাপেক্ষা ঘন ও প্রধান অঙ্গাণু। এটি কোষের সকল প্রকার শারীরবৃত্তীয় ও বিপাকীয় কার্যক্রম নিয়ন্ত্রণ করে। এর মধ্যে বংশগতির প্রধান উপাদান ক্রোমাটিন তন্তু বা ডিএনএ থাকে যা পরবর্তী প্রজন্মে জীবের বৈশিষ্ট্য স্থানান্তর করে।",
+        extra: "কাজ: ১. কোষের সব ধরনের জৈবিক কাজ নিয়ন্ত্রণ করে। ২. আরএনএ (RNA) ও প্রোটিন সংশ্লেষণ করে। ৩. ক্রোমোজোম ধারণ করে যা জীবের জিন বহন করে।"
+      },
+      mitochondria: {
+        title: "মাইটোকন্ড্রিয়া (Mitochondria)",
+        subtitle: "কোষের পাওয়ার হাউস (Powerhouse of the Cell)",
+        desc: "মাইটোকন্ড্রিয়া হলো দ্বিস্তরী আবরণী দ্বারা আবৃত গোল বা দণ্ডাকার অঙ্গাণু। এর প্রধান কাজ হলো কোষের শ্বসন কার্যে অংশ নেওয়া এবং শ্বসনের বিভিন্ন চক্র যেমন ক্রেবস চক্র পরিচালনা করা। শ্বসনের মাধ্যমে এটি কোষের প্রয়োজনীয় সমস্ত শক্তি বা এটিপি (ATP) উৎপন্ন করে।",
+        extra: "কাজ: ১. শ্বসন ক্রিয়ার মাধ্যমে শক্তি উৎপন্ন করে। ২. নিজস্ব ডিএনএ ও রাইবোজোম ধারণ করে প্রোটিন সংশ্লেষ করে। ৩. ক্যালসিয়াম আয়নের ভারসাম্য বজায় রাখে।"
+      },
+      golgi: {
+        title: "গলজি বডি (Golgi Apparatus)",
+        subtitle: "কোষের প্যাকেজিং সেন্টার (Packaging & Shipping Unit)",
+        desc: "গলজি বস্তু হলো নিউক্লিয়াসের কাছাকাছি অবস্থিত চ্যাপ্টা থলির মতো সমান্তরাল নালিকা বিশেষ। এটি কোষের নিঃসৃত বিভিন্ন পদার্থের (যেমন প্রোটিন, এনজাইম, হরমোন) রূপান্তর, প্যাকেজিং এবং কোষের বাইরে প্রেরণে মুখ্য ভূমিকা পালন করে থাকে।",
+        extra: "কাজ: ১. লাইসোজোম গঠনে সাহায্য করে। ২. জটিল শর্করা সংশ্লেষণ করে। ৩. বিভিন্ন প্রোটিন ও এনজাইম নিঃসরণে সাহায্য করে।"
+      },
+      lysosome: {
+        title: "লাইসোজোম (Lysosome)",
+        subtitle: "কোষের ঝাড়ুদার/আত্মঘাতী থলিকা (Suicidal Bag)",
+        desc: "লাইসোজোম হলো ঝিল্লিবেষ্টিত গোলাকার অঙ্গাণু যাতে শক্তিশালী হাইড্রোলাইটিক এনজাইম থাকে। এটি কোষে প্রবেশ করা বিভিন্ন রোগজীবাণু ভক্ষণ করে ধ্বংস করে। তীব্র খাদ্যভাব বা কোষে ত্রুটি দেখা দিলে এরা ফেটে গিয়ে সম্পূর্ণ কোষকে গ্রাস করে ফেলে (Autophagy)।",
+        extra: "কাজ: ১. ফাগোসাইটোসিস প্রক্রিয়ায় জীবাণু ধ্বংস করে। ২. কোষের মৃত বা অকেজো অঙ্গাণুগুলো পরিপাক করে কোষ পরিষ্কার রাখে। ৩. কোষ বিভাজনে উদ্দীপনা জোগায়।"
+      },
+      er: {
+        title: "এন্ডোপ্লাজমিক রেটিকুলাম (Endoplasmic Reticulum - ER)",
+        subtitle: "কোষের পরিবহন জালিকা (Intracellular Highway)",
+        desc: "এন্ডোপ্লাজমিক রেটিকুলাম হলো কোষের সাইটোপ্লাজমে ছড়িয়ে থাকা কতগুলো সমান্তরাল ও নলাকার জালিকা। এটি প্রধানত কোষের অভ্যন্তরে লিপিড ও প্রোটিন পরিবহনে কাজ করে। এর গায়ে রাইবোজোম দানা যুক্ত থাকলে তাকে অমসৃণ রেটিকুলাম বলে যা প্রোটিন তৈরি করে।",
+        extra: "কাজ: ১. কোষের প্রোটিন ও লিপিড সংশ্লেষ ও পরিবহন করে। ২. সাইটোপ্লাজমকে কাঠামো দান করে দৃঢ়তা দেয়। ৩. ক্ষতিকারক টক্সিন অপসারিত করে।"
+      }
+    };
+
+    function selectOrganelle(key) {
+      // Clear active styles
+      document.querySelectorAll('.cell-part').forEach(part => {
+        part.classList.remove('active');
+      });
+
+      // Highlight selected
+      const target = document.getElementById(key);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      // Handle duplicate group for mitochondria
+      if (key === 'mitochondria') {
+        const target2 = document.getElementById('mitochondria2');
+        if (target2) target2.classList.add('active');
+      }
+
+      const data = organelleData[key];
+      if (!data) return;
+
+      document.getElementById('orgTitle').innerText = data.title;
+      document.getElementById('orgSubtitle').innerText = data.subtitle;
+      document.getElementById('orgDesc').innerText = data.desc;
+      document.getElementById('orgExtra').innerText = data.extra;
+    }
+
+    // Mitosis Canvas Simulator
+    const mCanvas = document.getElementById('mitosisCanvas');
+    const mCtx = mCanvas.getContext('2d');
+    const slider = document.getElementById('phaseSlider');
+    let mitosisTime = 0;
+    let mitosisAnimId = null;
+
+    const phaseSpecs = {
+      1: {
+        badge: "ধাপ ১: প্রোফেজ (Prophase)",
+        desc: "১. ক্রোমোজোমগুলো জলবিয়োজন করে সংকুচিত হতে শুরু করে।<br>২. প্রতিটি ক্রোমোজোম লম্বালম্বি বিভক্ত হয়ে দুটি ক্রোমাটিড গঠন করে, যা সেন্ট্রোমিয়ার দিয়ে যুক্ত থাকে।<br>৩. নিউক্লিয়ার মেমব্রেন এবং নিউক্লিওলাস ধীরে ধীরে বিলুপ্ত হতে শুরু করে।",
+        draw: (ctx, t, w, h) => {
+          const cx = w / 2;
+          const cy = h / 2;
+
+          // Draw fading nuclear membrane
+          ctx.beginPath();
+          ctx.arc(cx, cy, 65, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Fading nucleolus
+          ctx.beginPath();
+          ctx.arc(cx - 20, cy - 20, 8, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.4)';
+          ctx.fill();
+
+          // 4 Condensing Chromosomes (X shaped but wiggly)
+          ctx.lineWidth = 3;
+
+          // Chromosome 1 (Red/Pink)
+          ctx.strokeStyle = '#f43f5e';
+          ctx.beginPath();
+          ctx.moveTo(cx - 25, cy - 10);
+          ctx.quadraticCurveTo(cx - 10, cy, cx + 5, cy + 10);
+          ctx.moveTo(cx - 25, cy + 10);
+          ctx.quadraticCurveTo(cx - 10, cy, cx + 5, cy - 10);
+          ctx.stroke();
+
+          // Chromosome 2 (Blue)
+          ctx.strokeStyle = '#22d3ee';
+          ctx.beginPath();
+          ctx.moveTo(cx + 25, cy + 15);
+          ctx.quadraticCurveTo(cx + 10, cy + 5, cx - 5, cy - 5);
+          ctx.moveTo(cx + 25, cy - 5);
+          ctx.quadraticCurveTo(cx + 10, cy + 5, cx - 5, cy + 15);
+          ctx.stroke();
+
+          // Centromere dots
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(cx - 10, cy, 3, 0, Math.PI * 2);
+          ctx.arc(cx + 10, cy + 5, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      },
+      2: {
+        badge: "ধাপ ২: মেটাফেজ (Metaphase)",
+        desc: "১. নিউক্লিয়ার মেমব্রেন ও নিউক্লিওলাস সম্পূর্ণ বিলুপ্ত হয়ে স্পিন্ডল যন্ত্র গঠিত হয়।<br>২. ক্রোমোজোমগুলো স্পিন্ডল যন্ত্রের বিষুবীয় অঞ্চলে (Equatorial Plane) সারিবদ্ধভাবে অবস্থান করে।<br>৩. ক্রোমোজোমগুলো সবচেয়ে বেশি খাটো ও মোটা দেখায়।",
+        draw: (ctx, t, w, h) => {
+          const cx = w / 2;
+          const cy = h / 2;
+
+          // Draw Spindle Fibers from poles
+          const pole1X = 50, pole1Y = cy;
+          const pole2X = w - 50, pole2Y = cy;
+
+          // Poles dots
+          ctx.fillStyle = '#818cf8';
+          ctx.beginPath();
+          ctx.arc(pole1X, pole1Y, 5, 0, Math.PI * 2);
+          ctx.arc(pole2X, pole2Y, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Spindle lines
+          ctx.strokeStyle = 'rgba(129, 140, 248, 0.25)';
+          ctx.lineWidth = 1;
+          for (let offset = -40; offset <= 40; offset += 20) {
+            ctx.beginPath();
+            ctx.moveTo(pole1X, pole1Y);
+            ctx.quadraticCurveTo(cx, cy + offset, pole2X, pole2Y);
+            ctx.stroke();
+          }
+
+          // Equatorial Aligned Chromosomes (vertical line in center)
+          ctx.lineWidth = 3;
+
+          // Chr 1 (Red) at top center
+          ctx.strokeStyle = '#f43f5e';
+          ctx.beginPath();
+          ctx.moveTo(cx - 12, cy - 45); ctx.lineTo(cx + 12, cy - 25);
+          ctx.moveTo(cx - 12, cy - 25); ctx.lineTo(cx + 12, cy - 45);
+          ctx.stroke();
+
+          // Chr 2 (Blue) at bottom center
+          ctx.strokeStyle = '#22d3ee';
+          ctx.beginPath();
+          ctx.moveTo(cx - 12, cy + 25); ctx.lineTo(cx + 12, cy + 45);
+          ctx.moveTo(cx - 12, cy + 45); ctx.lineTo(cx + 12, cy + 25);
+          ctx.stroke();
+
+          // Centromeres on the spindle center
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(cx, cy - 35, 3.5, 0, Math.PI * 2);
+          ctx.arc(cx, cy + 35, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      },
+      3: {
+        badge: "ধাপ ৩: অ্যানাফেজ (Anaphase)",
+        desc: "১. প্রতিটি ক্রোমোজোমের সেন্ট্রোমিয়ার বিভক্ত হয়ে ক্রোমাটিড দুটি আলাদা হয়ে দুটি অপত্য ক্রোমোজোমে পরিণত হয়।<br>২. অপত্য ক্রোমোজোমগুলোর অর্ধেক উত্তর মেরুর দিকে এবং বাকি অর্ধেক দক্ষিণ মেরুর দিকে ধাবিত হয়।<br>৩. ক্রোমোজোমগুলো V (মেটাসেন্ট্রিক), L (সাব-মেটাসেন্ট্রিক), J (অ্যাক্রোসেন্ট্রিক) বা I (টেলোসেন্ট্রিক) আকার ধারণ করে।",
+        draw: (ctx, t, w, h) => {
+          const cx = w / 2;
+          const cy = h / 2;
+
+          const pole1X = 50, pole1Y = cy;
+          const pole2X = w - 50, pole2Y = cy;
+
+          // Poles
+          ctx.fillStyle = '#818cf8';
+          ctx.beginPath();
+          ctx.arc(pole1X, pole1Y, 5, 0, Math.PI * 2);
+          ctx.arc(pole2X, pole2Y, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Spindle fibers
+          ctx.strokeStyle = 'rgba(129, 140, 248, 0.2)';
+          ctx.lineWidth = 1;
+          for (let offset = -40; offset <= 40; offset += 20) {
+            ctx.beginPath();
+            ctx.moveTo(pole1X, pole1Y);
+            ctx.quadraticCurveTo(cx, cy + offset, pole2X, pole2Y);
+            ctx.stroke();
+          }
+
+          // Chromatids moving to poles
+          // Animating the distance over time slightly
+          const distance = 40 + 15 * Math.sin(t * 0.05);
+
+          // Moving left (to pole 1)
+          const leftX = cx - distance;
+          ctx.lineWidth = 3.5;
+
+          // V shape pointing left
+          ctx.strokeStyle = '#f43f5e';
+          ctx.beginPath();
+          ctx.moveTo(leftX + 10, cy - 35);
+          ctx.lineTo(leftX, cy - 25);
+          ctx.lineTo(leftX + 10, cy - 15);
+          ctx.stroke();
+
+          // L shape pointing left
+          ctx.strokeStyle = '#22d3ee';
+          ctx.beginPath();
+          ctx.moveTo(leftX + 12, cy + 10);
+          ctx.lineTo(leftX, cy + 20);
+          ctx.lineTo(leftX + 4, cy + 30);
+          ctx.stroke();
+
+          // Moving right (to pole 2)
+          const rightX = cx + distance;
+
+          // V shape pointing right
+          ctx.strokeStyle = '#f43f5e';
+          ctx.beginPath();
+          ctx.moveTo(rightX - 10, cy - 35);
+          ctx.lineTo(rightX, cy - 25);
+          ctx.lineTo(rightX - 10, cy - 15);
+          ctx.stroke();
+
+          // L shape pointing right
+          ctx.strokeStyle = '#22d3ee';
+          ctx.beginPath();
+          ctx.moveTo(rightX - 12, cy + 10);
+          ctx.lineTo(rightX, cy + 20);
+          ctx.lineTo(rightX - 4, cy + 30);
+          ctx.stroke();
+
+          // Centromeres
+          ctx.fillStyle = '#fff';
+          ctx.beginPath();
+          ctx.arc(leftX, cy - 25, 3, 0, Math.PI * 2);
+          ctx.arc(leftX, cy + 20, 3, 0, Math.PI * 2);
+          ctx.arc(rightX, cy - 25, 3, 0, Math.PI * 2);
+          ctx.arc(rightX, cy + 20, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      },
+      4: {
+        badge: "ধাপ ৪: টেলোফেজ (Telophase)",
+        desc: "১. ক্রোমোজোমগুলো বিপরীত মেরুতে এসে পৌঁছে ও পুনরায় জলযোজন করে সূক্ষ্ম সুতার আকার ধারণ করে।<br>২. নিউক্লিয়ার মেমব্রেন এবং নিউক্লিওলাসের পুনার্বিভাব ঘটে।<br>৩. মাঝখানে সাইটোপ্লাজমিক খাঁজ বা কোষ প্লেট সৃষ্টির মাধ্যমে দুটি পৃথক অপত্য কোষ গঠিত হতে শুরু করে।",
+        draw: (ctx, t, w, h) => {
+          const cx = w / 2;
+          const cy = h / 2;
+
+          // Cytokinesis furrow (indented cell boundary)
+          ctx.strokeStyle = 'var(--cyan)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          // Draw hourglass shape for cell cleavage
+          ctx.arc(85, cy, 60, -Math.PI * 0.4, Math.PI * 0.4, false);
+          ctx.arc(w - 85, cy, 60, Math.PI * 0.6, -Math.PI * 0.6, false);
+          // Furrow neck
+          ctx.moveTo(85 + 60 * Math.cos(-Math.PI * 0.4), cy + 60 * Math.sin(-Math.PI * 0.4));
+          ctx.quadraticCurveTo(cx, cy - 15, w - 85 + 60 * Math.cos(-Math.PI * 0.6), cy + 60 * Math.sin(-Math.PI * 0.6));
+          ctx.moveTo(85 + 60 * Math.cos(Math.PI * 0.4), cy + 60 * Math.sin(Math.PI * 0.4));
+          ctx.quadraticCurveTo(cx, cy + 15, w - 85 + 60 * Math.cos(Math.PI * 0.6), cy + 60 * Math.sin(Math.PI * 0.6));
+          ctx.stroke();
+
+          // Two new Nuclei membranes appearing
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.7)';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([3, 2]);
+          ctx.beginPath();
+          ctx.arc(85, cy, 32, 0, Math.PI * 2);
+          ctx.arc(w - 85, cy, 32, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Faint chromatin networks inside
+          ctx.strokeStyle = '#f43f5e';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          // Left chromatin
+          ctx.moveTo(70, cy - 10);
+          ctx.quadraticCurveTo(80, cy - 5, 85, cy - 15);
+          ctx.quadraticCurveTo(90, cy - 5, 95, cy - 10);
+          // Right chromatin
+          ctx.moveTo(w - 100, cy - 10);
+          ctx.quadraticCurveTo(w - 90, cy - 5, w - 85, cy - 15);
+          ctx.quadraticCurveTo(w - 80, cy - 5, w - 75, cy - 10);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#22d3ee';
+          ctx.beginPath();
+          // Left chromatin 2
+          ctx.moveTo(75, cy + 10);
+          ctx.quadraticCurveTo(82, cy + 15, 88, cy + 8);
+          ctx.quadraticCurveTo(92, cy + 12, 98, cy + 5);
+          // Right chromatin 2
+          ctx.moveTo(w - 95, cy + 10);
+          ctx.quadraticCurveTo(w - 88, cy + 15, w - 82, cy + 8);
+          ctx.quadraticCurveTo(w - 78, cy + 12, w - 72, cy + 5);
+          ctx.stroke();
+        }
+      }
+    };
+
+    function startMitosisAnimation() {
+      if (mitosisAnimId) cancelAnimationFrame(mitosisAnimId);
+
+      function run() {
+        mitosisTime += 1;
+        const phase = slider.value;
+        const spec = phaseSpecs[phase];
+
+        mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
+
+        // Update labels
+        document.getElementById('phaseBadge').innerText = spec.badge;
+        document.getElementById('phaseDesc').innerHTML = spec.desc;
+
+        // Draw phase specific graphics
+        spec.draw(mCtx, mitosisTime, mCanvas.width, mCanvas.height);
+
+        mitosisAnimId = requestAnimationFrame(run);
+      }
+
+      run();
+    }
+
+    slider.addEventListener('input', startMitosisAnimation);
+
+    // Initialize Page states
+    selectOrganelle('nucleus');
+    startMitosisAnimation();
+
+    // Theme & FontSize Script
+    function initSettings() {
+      const savedTheme = localStorage.getItem('ne_theme') || 'light';
+      const savedFontSize = localStorage.getItem('ne_font_size') || 'normal';
+      applyTheme(savedTheme, false);
+      applyFontSize(savedFontSize, false);
+
+      const tSel = document.getElementById('themeSelector');
+      const fSel = document.getElementById('fontSizeSelector');
+      if (tSel) tSel.value = savedTheme;
+      if (fSel) fSel.value = savedFontSize;
+    }
+
+    function applyTheme(theme, save = true) {
+      document.body.classList.remove('theme-light', 'theme-dark', 'theme-blue');
+      document.body.classList.add('theme-' + theme);
+      if (save) {
+        localStorage.setItem('ne_theme', theme);
+      }
+      document.querySelectorAll('.theme-selector-btn').forEach(sel => {
+        sel.value = theme;
+      });
+    }
+
+    function applyFontSize(size, save = true) {
+      document.body.classList.remove('font-normal', 'font-large', 'font-xl');
+      document.body.classList.add('font-' + size);
+      if (save) {
+        localStorage.setItem('ne_font_size', size);
+      }
+      document.querySelectorAll('.font-selector-btn').forEach(sel => {
+        sel.value = size;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initSettings);
+  </script>
+</body>
+
+</html>

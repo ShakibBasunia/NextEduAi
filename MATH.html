@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>গণিত ল্যাব (Math Lab) — NextEdu</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+    :root {
+      --font: 'Space Grotesk', 'Noto Sans Bengali', sans-serif;
+      --display: 'Syne', sans-serif;
+      --radius: 20px;
+    }
+
+    body.theme-light {
+      --bg: #FFFFFF;
+      --bg2: #F3F4F6;
+      --bg3: #E5E7EB;
+      --bg4: #FFFFFF;
+      --text: #111827;
+      --text1: #111827;
+      --text2: #6B7280;
+      --text3: #374151;
+      --muted: #9CA3AF;
+      --teal: #00A63E;
+      --teal2: #00B14F;
+      --cyan: #008F3A;
+      --purple: #1D4ED8;
+      --amber: #F59E0B;
+      --coral: #DC2626;
+      --emerald: #059669;
+      --pink: #DB2777;
+      --glass: rgba(243, 244, 246, 0.7);
+      --glass2: rgba(0, 166, 62, 0.04);
+      --glass3: rgba(0, 166, 62, 0.1);
+      --border: rgba(0, 0, 0, 0.08);
+      --border2: rgba(0, 166, 62, 0.25);
+      --border3: rgba(0, 166, 62, 0.45);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --hover: #E6F7ED;
+    }
+
+    body.theme-dark {
+      --bg: #050a14;
+      --bg2: #080e1c;
+      --bg3: #0d1525;
+      --bg4: #111d30;
+      --teal: #00d4aa;
+      --teal2: #00f5c8;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #818cf8;
+      --emerald: #10b981;
+      --pink: #f472b6;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass2: rgba(255, 255, 255, 0.055);
+      --glass3: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.065);
+      --border2: rgba(0, 212, 170, 0.25);
+      --border3: rgba(0, 212, 170, 0.45);
+      --text: #e8f0ff;
+      --text1: #e8f0ff;
+      --text2: #7a8fad;
+      --text3: #344661;
+      --muted: #7a8fad;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(0, 212, 170, 0.12);
+    }
+
+    body.theme-blue {
+      --bg: #0f172a;
+      --bg2: #1e293b;
+      --bg3: #334155;
+      --bg4: #475569;
+      --teal: #3b82f6;
+      --teal2: #60a5fa;
+      --cyan: #93c5fd;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #2563eb;
+      --emerald: #10b981;
+      --pink: #ec4899;
+      --glass: rgba(255, 255, 255, 0.02);
+      --glass2: rgba(255, 255, 255, 0.05);
+      --glass3: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(59, 130, 246, 0.25);
+      --border3: rgba(59, 130, 246, 0.45);
+      --text: #f8fafc;
+      --text1: #f8fafc;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --muted: #94a3b8;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(59, 130, 246, 0.12);
+    }
+
+    /* Font Sizing Controls */
+    body {
+      --font-scale: 1;
+    }
+
+    body.font-normal {
+      --font-scale: 1;
+    }
+
+    body.font-large {
+      --font-scale: 1.25;
+    }
+
+    body.font-xl {
+      --font-scale: 1.45;
+    }
+
+    body,
+    p,
+    span,
+    a,
+    li,
+    td,
+    th,
+    label,
+    input,
+    select,
+    textarea,
+    button,
+    .feat-desc,
+    .path-desc,
+    .sc-count,
+    .control-row label,
+    .math-box span {
+      font-size: calc(14px * var(--font-scale)) !important;
+    }
+
+    h1,
+    .hero-title {
+      font-size: calc(2.4rem * var(--font-scale)) !important;
+    }
+
+    h2,
+    .sec-title {
+      font-size: calc(1.8rem * var(--font-scale)) !important;
+    }
+
+    h3 {
+      font-size: calc(1.4rem * var(--font-scale)) !important;
+    }
+
+    /* Settings Controls Styling */
+    .settings-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-select {
+      background: var(--glass3);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .settings-select:hover {
+      background: var(--hover);
+      border-color: var(--teal);
+    }
+
+    .settings-select option {
+      background: var(--bg2);
+      color: var(--text);
+    }
+
+    body.theme-light .hero {
+      background: linear-gradient(135deg, #F3F4F6, #E6F7ED);
+      border: 1px solid rgba(0, 166, 62, 0.15);
+      color: #111827;
+    }
+
+    body.theme-light .hero-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 166, 62, 0.12);
+      color: #111827;
+    }
+
+    body.theme-light .hero p {
+      color: #4b5563 !important;
+    }
+
+    body.theme-light .hero-card p {
+      color: #4b5563 !important;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', "Noto Sans Bengali", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 30px 30px;
+      opacity: 0.35;
+      z-index: -2;
+    }
+
+    .container {
+      width: min(1440px, 95%);
+      margin: 0 auto;
+    }
+
+    .floating-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: 0.22;
+      z-index: -1;
+      animation: floatOrb 14s ease-in-out infinite;
+    }
+
+    .orb1 {
+      width: 250px;
+      height: 250px;
+      left: -80px;
+      top: 120px;
+      background: rgba(34, 211, 238, 0.14);
+    }
+
+    .orb2 {
+      width: 200px;
+      height: 200px;
+      right: -20px;
+      top: 280px;
+      background: rgba(245, 158, 11, 0.12);
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+
+      0%,
+      100% {
+        transform: translateY(0) translateX(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-20px) translateX(20px) scale(1.05);
+      }
+    }
+
+    header {
+      padding: 34px 0 18px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      padding: 40px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(8, 14, 28, 0.8), rgba(13, 21, 37, 0.8));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Syne', sans-serif;
+      margin-top: 0;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--text) 30%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      max-width: 62ch;
+      color: var(--text2);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(28px);
+      background: var(--bg);
+      opacity: 0.95;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--teal2);
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text2);
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      transition: all 0.22s;
+    }
+
+    .nav-links a:hover {
+      transform: translateY(-1px);
+      background: rgba(34, 211, 238, 0.08);
+      border-color: rgba(34, 211, 238, 0.28);
+      color: var(--cyan);
+    }
+
+    main {
+      padding: 28px 0 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border2);
+    }
+
+    .two-col {
+      grid-column: span 6;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .mini-tag {
+      background: rgba(34, 211, 238, 0.08);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.18);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Calculus simulator styles */
+    .calc-visualizer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 14px;
+    }
+
+    .plot-container {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    #plotCanvas {
+      width: 100%;
+      height: 340px;
+      background: transparent;
+    }
+
+    .calc-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .control-row {
+      background: var(--glass2);
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .control-row label {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text2);
+      margin-bottom: 8px;
+    }
+
+    .control-select {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      outline: none;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .control-select:focus {
+      border-color: var(--cyan);
+    }
+
+    .sum-options {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .sum-btn {
+      flex: 1;
+      background: var(--glass3);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .sum-btn.active {
+      background: rgba(34, 211, 238, 0.15);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .sum-btn:hover:not(.active) {
+      border-color: rgba(34, 211, 238, 0.4);
+      color: var(--text);
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .range-val {
+      font-weight: 700;
+      color: var(--cyan);
+      font-size: 18px;
+      min-width: 34px;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      flex-grow: 1;
+      accent-color: var(--cyan);
+      background: rgba(255, 255, 255, 0.05);
+      height: 6px;
+      border-radius: 3px;
+      outline: none;
+    }
+
+    /* Results dashboard styling */
+    .math-results {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .math-box {
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border);
+    }
+
+    .math-box.teal-box {
+      background: rgba(0, 212, 170, 0.03);
+      border-color: rgba(0, 212, 170, 0.12);
+    }
+
+    .math-box.cyan-box {
+      background: rgba(34, 211, 238, 0.03);
+      border-color: rgba(34, 211, 238, 0.12);
+    }
+
+    .math-val {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .teal-box .math-val {
+      color: var(--teal2);
+    }
+
+    .cyan-box .math-val {
+      color: var(--cyan);
+    }
+
+    .explain-box {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.03);
+      border-left: 4px solid var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.1);
+      border-left: 4px solid var(--cyan);
+      font-size: 14px;
+      color: var(--text2);
+    }
+
+    @media (max-width: 950px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+
+      .two-col {
+        grid-column: span 12;
+      }
+
+      .calc-visualizer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-orb orb1"></div>
+  <div class="floating-orb orb2"></div>
+
+  <header class="container">
+    <div class="hero">
+      <div>
+        <span class="badge">📐 গণিত • Interactive Math Lab</span>
+        <h1>ক্যালকুলাস ও রিমান সমষ্টি সিমুলেটর</h1>
+        <p>
+          যেকোনো ফাংশনের নির্দিষ্ট ইন্টিগ্রাল (Definite Integral) বা বক্ররেখার নিচের ক্ষেত্রফল কীভাবে ক্ষুদ্র
+          আয়তক্ষেত্রসমূহের যোগফলের সীমার সাহায্যে বের করা যায় তা ইন্টারেক্টিভ রিমান সাম (Riemann Sum) ভিজ্যুয়ালের
+          সাহায্যে শিখো।
+        </p>
+      </div>
+      <div class="hero-card">
+        <h3>রিমান সমষ্টি ও ইন্টিগ্রেশন</h3>
+        <p style="font-size: 13px; color: var(--text2); margin-top: 4px;">
+          নির্দিষ্ট ইন্টিগ্রেশন মূলত কোনো ফাংশনের গ্রাফ এবং X-অক্ষের মধ্যবর্তী এলাকার ক্ষেত্রফল নির্দেশ করে।
+          আয়তক্ষেত্রের সংখ্যা $n \to \infty$ হলে রিমান সমষ্টির মান নির্দিষ্ট ইন্টিগ্রালের সমান হয়।
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container nav-wrap">
+      <div class="brand" onclick="window.location.href='nextedu.html'" style="cursor:pointer;">Next<span>Edu</span> Lab
+      </div>
+      <div class="nav-links" style="display:flex; align-items:center; gap:8px;">
+        <a href="nextedu.html" style="border-color:var(--border2); color:var(--teal2);">← Dashboard</a>
+        <a href="#riemann-sum">রিমান সাম ভিজ্যুয়ালাইজার</a>
+
+        <div class="settings-controls" style="margin-left:12px;">
+          <select id="themeSelector" class="settings-select theme-selector-btn" onchange="applyTheme(this.value)">
+            <option value="light">☀️ Light</option>
+            <option value="dark">🌙 Dark</option>
+            <option value="blue">🔵 Blue</option>
+          </select>
+          <select id="fontSizeSelector" class="settings-select font-selector-btn" onchange="applyFontSize(this.value)">
+            <option value="normal">normal</option>
+            <option value="large">large</option>
+            <option value="xl">extra large</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="riemann-sum" class="card">
+      <div class="section-title">
+        <h2>রিমান সমষ্টির সাহায্যে নির্দিষ্ট ইন্টিগ্রাল নির্ণয়</h2>
+        <span class="mini-tag">Riemann Sum Visualizer</span>
+      </div>
+      <p style="color:var(--text2); font-size:14px; margin-top:-8px; margin-bottom: 20px;">
+        নিচের স্লাইডার নেড়ে ব্যবধি (N) বা আয়তক্ষেত্রের সংখ্যা পরিবর্তন করো এবং দেখো কীভাবে আয়তক্ষেত্রের সংখ্যা বাড়লে
+        বক্ররেখার নিচের ক্ষেত্রফল নিখুঁতভাবে পূরণ হয় ও ত্রুটি (Error) কমে যায়।
+      </p>
+
+      <div class="calc-visualizer">
+        <div class="plot-container">
+          <canvas id="plotCanvas" width="400" height="340"></canvas>
+        </div>
+
+        <div class="calc-controls">
+          <div class="control-row">
+            <label for="mathFunction"><strong>ফাংশন নির্বাচন করো:</strong></label>
+            <select class="control-select" id="mathFunction">
+              <option value="quad">f(x) = x² (দ্বিঘাত ফাংশন)</option>
+              <option value="sine">f(x) = sin(x) + 1.2 (সাইন তরঙ্গ)</option>
+              <option value="cubic">f(x) = 0.5x³ - x + 1.5 (ত্রিঘাত ফাংশন)</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <label><strong>আয়তক্ষেত্রের সংখ্যা (Intervals, N):</strong></label>
+            <div class="range-wrap">
+              <input type="range" id="intervalsSlider" min="2" max="100" value="10">
+              <span class="range-val" id="intervalsVal">১০</span>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <label><strong>রিমান সমষ্টির প্রকারভেদ (Riemann Sum Type):</strong></label>
+            <div class="sum-options">
+              <button class="sum-btn active" onclick="setSumType('left')">Left Sum</button>
+              <button class="sum-btn" onclick="setSumType('mid')">Midpoint Sum</button>
+              <button class="sum-btn" onclick="setSumType('right')">Right Sum</button>
+            </div>
+          </div>
+
+          <div class="math-results">
+            <div class="math-box teal-box">
+              <span style="font-size: 12px; color: var(--text2);">নিখুঁত ক্ষেত্রফল (Exact Integral)</span>
+              <div class="math-val" id="exactVal">২.৬৭</div>
+            </div>
+            <div class="math-box cyan-box">
+              <span style="font-size: 12px; color: var(--text2);">রিমান ক্ষেত্রফল (Riemann Sum)</span>
+              <div class="math-val" id="riemannVal">২.২৮</div>
+            </div>
+          </div>
+
+          <div class="explain-box" id="errorExplain">
+            আয়তক্ষেত্রের সংখ্যা N = ১০। রিমান ক্ষেত্রফল এবং আসল ক্ষেত্রফলের মধ্যে পার্থক্য (Error) মাত্র ০.৩৯। N এর মান
+            বৃদ্ধি করলে এটি শূন্যের কাছাকাছি চলে যাবে।
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('plotCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const slider = document.getElementById('intervalsSlider');
+    const sliderVal = document.getElementById('intervalsVal');
+    const funcSelect = document.getElementById('mathFunction');
+
+    let sumType = 'left'; // 'left', 'right', 'mid'
+    let n = 10;
+
+    // Limits of integration [a, b]
+    const a = 0;
+    const b = 2;
+
+    // Define function curves
+    const functions = {
+      quad: {
+        f: (x) => x * x,
+        exact: (x) => (x * x * x) / 3, // Antiderivative
+        label: "x²"
+      },
+      sine: {
+        f: (x) => Math.sin(x * Math.PI) + 1.2,
+        exact: (x) => -Math.cos(x * Math.PI) / Math.PI + 1.2 * x,
+        label: "sin(πx) + 1.2"
+      },
+      cubic: {
+        f: (x) => 0.5 * x * x * x - x + 1.5,
+        exact: (x) => 0.125 * x * x * x * x - 0.5 * x * x + 1.5 * x,
+        label: "0.5x³ - x + 1.5"
+      }
+    };
+
+    function setSumType(type) {
+      sumType = type;
+      document.querySelectorAll('.sum-btn').forEach(btn => {
+        if (btn.innerText.toLowerCase().includes(type)) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      drawPlot();
+    }
+
+    slider.addEventListener('input', () => {
+      n = parseInt(slider.value);
+      sliderVal.innerText = n.toLocaleString('bn');
+      drawPlot();
+    });
+
+    funcSelect.addEventListener('change', drawPlot);
+
+    function drawPlot() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const activeFunc = functions[funcSelect.value];
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Plot margins
+      const marginL = 40;
+      const marginB = 40;
+      const marginR = 20;
+      const marginT = 20;
+
+      const plotW = w - marginL - marginR;
+      const plotH = h - marginB - marginT;
+
+      // Coordinate Mapping functions
+      // x range [0, 2] -> plotW
+      // y range [0, 5] -> plotH (inverted coordinates)
+      const xMin = -0.2, xMax = 2.2;
+      const yMin = -0.5, yMax = 5.2;
+
+      function mapX(x) {
+        return marginL + ((x - xMin) / (xMax - xMin)) * plotW;
+      }
+      function mapY(y) {
+        return marginT + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
+      }
+
+      // Draw Grid lines
+      const isLight = document.body.classList.contains('theme-light');
+      ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.035)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= 2.2; x += 0.5) {
+        ctx.beginPath();
+        ctx.moveTo(mapX(x), mapY(-0.5));
+        ctx.lineTo(mapX(x), mapY(5.2));
+        ctx.stroke();
+      }
+      for (let y = 0; y <= 5.0; y += 1.0) {
+        ctx.beginPath();
+        ctx.moveTo(mapX(-0.2), mapY(y));
+        ctx.lineTo(mapX(2.2), mapY(y));
+        ctx.stroke();
+      }
+
+      // Draw Axes
+      ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, 0.25)' : 'rgba(255, 255, 255, 0.2)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      // X Axis
+      ctx.moveTo(mapX(xMin), mapY(0));
+      ctx.lineTo(mapX(xMax), mapY(0));
+      // Y Axis
+      ctx.moveTo(mapX(0), mapY(yMin));
+      ctx.lineTo(mapX(0), mapY(yMax));
+      ctx.stroke();
+
+      // Label integrations bounds
+      ctx.fillStyle = isLight ? '#6B7280' : '#7a8fad';
+      ctx.font = '10px Space Grotesk';
+      ctx.fillText("a=0", mapX(0) - 8, mapY(0) + 16);
+      ctx.fillText("b=2", mapX(2) - 8, mapY(0) + 16);
+
+      // Riemann Rectangles Calculation and Drawing
+      const dx = (b - a) / n;
+      let riemannSum = 0;
+
+      for (let i = 0; i < n; i++) {
+        const xL = a + i * dx;
+        const xR = xL + dx;
+        let xVal = xL;
+
+        if (sumType === 'right') {
+          xVal = xR;
+        } else if (sumType === 'mid') {
+          xVal = xL + dx / 2;
+        }
+
+        const yVal = activeFunc.f(xVal);
+        riemannSum += yVal * dx;
+
+        // Draw rectangle
+        const rectLeft = mapX(xL);
+        const rectWidth = mapX(xR) - mapX(xL);
+        const rectTop = mapY(yVal);
+        const rectHeight = mapY(0) - mapY(yVal);
+
+        ctx.fillStyle = isLight ? 'rgba(0, 166, 62, 0.12)' : 'rgba(34, 211, 238, 0.16)';
+        ctx.fillRect(rectLeft, rectTop, rectWidth, rectHeight);
+        ctx.strokeStyle = isLight ? 'rgba(0, 166, 62, 0.35)' : 'rgba(34, 211, 238, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(rectLeft, rectTop, rectWidth, rectHeight);
+      }
+
+      // Exact Integral value (Calculus)
+      const exactVal = activeFunc.exact(b) - activeFunc.exact(a);
+      const error = Math.abs(exactVal - riemannSum);
+
+      // Update values in HTML
+      document.getElementById('exactVal').innerText = exactVal.toFixed(3);
+      document.getElementById('riemannVal').innerText = riemannSum.toFixed(3);
+
+      const nBengali = n.toLocaleString('bn');
+      const errBengali = error.toFixed(3).toLocaleString('bn');
+      document.getElementById('errorExplain').innerHTML = `আয়তক্ষেত্রের সংখ্যা N = ${nBengali}। রিমান ক্ষেত্রফল এবং আসল ক্ষেত্রফলের মধ্যে পার্থক্য (Error) মাত্র ${errBengali}। N এর মান বৃদ্ধি করলে এটি শূন্যের কাছাকাছি চলে যাবে।`;
+
+      // Plot Continuous Curve f(x)
+      ctx.beginPath();
+      ctx.strokeStyle = isLight ? 'var(--teal)' : 'var(--cyan)';
+      ctx.shadowBlur = isLight ? 0 : 8;
+      ctx.shadowColor = 'var(--cyan)';
+      ctx.lineWidth = 2.5;
+
+      for (let x = a; x <= b; x += 0.02) {
+        const px = mapX(x);
+        const py = mapY(activeFunc.f(x));
+        if (x === a) {
+          ctx.moveTo(px, py);
+        } else {
+          ctx.lineTo(px, py);
+        }
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0; // Reset shadow
+    }
+
+    // Initial draw
+    drawPlot();
+
+    // Theme & FontSize Script
+    function initSettings() {
+      const savedTheme = localStorage.getItem('ne_theme') || 'light';
+      const savedFontSize = localStorage.getItem('ne_font_size') || 'normal';
+      applyTheme(savedTheme, false);
+      applyFontSize(savedFontSize, false);
+
+      const tSel = document.getElementById('themeSelector');
+      const fSel = document.getElementById('fontSizeSelector');
+      if (tSel) tSel.value = savedTheme;
+      if (fSel) fSel.value = savedFontSize;
+    }
+
+    function applyTheme(theme, save = true) {
+      document.body.classList.remove('theme-light', 'theme-dark', 'theme-blue');
+      document.body.classList.add('theme-' + theme);
+      if (save) {
+        localStorage.setItem('ne_theme', theme);
+      }
+      document.querySelectorAll('.theme-selector-btn').forEach(sel => {
+        sel.value = theme;
+      });
+      // Redraw plot with new colors
+      drawPlot();
+    }
+
+    function applyFontSize(size, save = true) {
+      document.body.classList.remove('font-normal', 'font-large', 'font-xl');
+      document.body.classList.add('font-' + size);
+      if (save) {
+        localStorage.setItem('ne_font_size', size);
+      }
+      document.querySelectorAll('.font-selector-btn').forEach(sel => {
+        sel.value = size;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initSettings);
+  </script>
+</body>
+
+</html>

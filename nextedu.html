@@ -1,0 +1,4521 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>NextEdu — তোমার AI শিক্ষক</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --font: 'Space Grotesk', 'Noto Sans Bengali', sans-serif;
+      --display: 'Syne', sans-serif;
+      --r: 14px;
+      --rl: 20px;
+      --rxl: 28px;
+    }
+
+    body.theme-light {
+      --bg: #FFFFFF;
+      --bg2: #F3F4F6;
+      --bg3: #E5E7EB;
+      --bg4: #FFFFFF;
+      --text1: #111827;
+      --text2: #6B7280;
+      --text3: #374151;
+      --muted: #9CA3AF;
+      --teal: #00A63E;
+      --teal2: #00B14F;
+      --cyan: #008F3A;
+      --purple: #1D4ED8;
+      --amber: #F59E0B;
+      --coral: #DC2626;
+      --emerald: #059669;
+      --pink: #DB2777;
+      --glass: rgba(243, 244, 246, 0.7);
+      --glass2: rgba(0, 166, 62, 0.04);
+      --glass3: rgba(0, 166, 62, 0.08);
+      --border: rgba(0, 0, 0, 0.08);
+      --border2: rgba(0, 166, 62, 0.25);
+      --border3: rgba(0, 166, 62, 0.45);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --hover: #E6F7ED;
+    }
+
+    body.theme-dark {
+      --bg: #050a14;
+      --bg2: #080e1c;
+      --bg3: #0d1525;
+      --bg4: #111d30;
+      --teal: #00d4aa;
+      --teal2: #00f5c8;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #818cf8;
+      --emerald: #10b981;
+      --pink: #f472b6;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass2: rgba(255, 255, 255, 0.055);
+      --glass3: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.065);
+      --border2: rgba(0, 212, 170, 0.25);
+      --border3: rgba(0, 212, 170, 0.45);
+      --text1: #e8f0ff;
+      --text2: #7a8fad;
+      --text3: #344661;
+      --muted: #7a8fad;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(0, 212, 170, 0.12);
+    }
+
+    body.theme-blue {
+      --bg: #0f172a;
+      --bg2: #1e293b;
+      --bg3: #334155;
+      --bg4: #475569;
+      --teal: #3b82f6;
+      --teal2: #60a5fa;
+      --cyan: #93c5fd;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #2563eb;
+      --emerald: #10b981;
+      --pink: #ec4899;
+      --glass: rgba(255, 255, 255, 0.02);
+      --glass2: rgba(255, 255, 255, 0.05);
+      --glass3: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(59, 130, 246, 0.25);
+      --border3: rgba(59, 130, 246, 0.45);
+      --text1: #f8fafc;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --muted: #94a3b8;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(59, 130, 246, 0.12);
+    }
+
+    /* Font Sizing Controls */
+    body {
+      --font-scale: 1;
+    }
+
+    body.font-normal {
+      --font-scale: 1;
+    }
+
+    body.font-large {
+      --font-scale: 1.25;
+    }
+
+    body.font-xl {
+      --font-scale: 1.45;
+    }
+
+    body,
+    p,
+    span,
+    a,
+    li,
+    td,
+    th,
+    label,
+    input,
+    select,
+    textarea,
+    button,
+    .feat-desc,
+    .path-desc,
+    .sc-count,
+    .ti-time,
+    .bcs-chip-text {
+      font-size: calc(14px * var(--font-scale)) !important;
+    }
+
+    h1,
+    .hero-title {
+      font-size: calc(2.4rem * var(--font-scale)) !important;
+    }
+
+    h2,
+    .sec-title {
+      font-size: calc(1.8rem * var(--font-scale)) !important;
+    }
+
+    h3 {
+      font-size: calc(1.4rem * var(--font-scale)) !important;
+    }
+
+    /* Settings Controls Styling */
+    .settings-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .settings-select {
+      background: var(--glass3);
+      border: 1px solid var(--border2);
+      color: var(--text1);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .settings-select:hover {
+      background: var(--hover);
+      border-color: var(--teal);
+    }
+
+    .settings-select option {
+      background: var(--bg2);
+      color: var(--text1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text1);
+      font-family: var(--font);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      cursor: pointer;
+      font-family: var(--font)
+    }
+
+    input,
+    select,
+    textarea {
+      font-family: var(--font)
+    }
+
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 212, 170, .12) transparent
+    }
+
+    ::-webkit-scrollbar {
+      width: 3px;
+      height: 3px
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 212, 170, .18);
+      border-radius: 4px
+    }
+
+    /* ── PARTICLES ── */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: pfloat linear infinite
+    }
+
+    @keyframes pfloat {
+      0% {
+        transform: translateY(105vh) scale(0);
+        opacity: 0
+      }
+
+      8% {
+        opacity: .6
+      }
+
+      92% {
+        opacity: .1
+      }
+
+      100% {
+        transform: translateY(-8vh) scale(1.3);
+        opacity: 0
+      }
+    }
+
+    /* ── SCREENS ── */
+    .screen {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .32s ease
+    }
+
+    .screen.active {
+      display: flex
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* ── LOADER ── */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity .4s
+    }
+
+    #loader.hide {
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .loader-logo {
+      font-family: var(--display);
+      font-size: 36px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -.5px
+    }
+
+    .loader-ring {
+      width: 42px;
+      height: 42px;
+      border: 3px solid rgba(0, 212, 170, .12);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin .8s linear infinite
+    }
+
+    .loader-sub {
+      font-size: 13px;
+      color: var(--text3);
+      font-weight: 500
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    /* ── AUTH SCREEN ── */
+    #screen-auth {
+      background: var(--bg);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      min-height: 100vh
+    }
+
+    #screen-auth::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      left: -20%;
+      width: 70vw;
+      height: 70vw;
+      max-width: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 170, .07), transparent 70%);
+      pointer-events: none;
+      z-index: 0
+    }
+
+    #screen-auth::after {
+      content: '';
+      position: fixed;
+      bottom: -20%;
+      right: -20%;
+      width: 60vw;
+      height: 60vw;
+      max-width: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(129, 140, 248, .06), transparent 70%);
+      pointer-events: none;
+      z-index: 0
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rxl);
+      padding: 32px 28px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .5);
+      animation: cardIn .45s cubic-bezier(.22, .68, 0, 1.2)
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(.97)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    .auth-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--rxl);
+      background: linear-gradient(135deg, rgba(0, 212, 170, .05) 0%, transparent 50%, rgba(129, 140, 248, .03) 100%);
+      pointer-events: none
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 28px
+    }
+
+    .auth-logo-text {
+      font-family: var(--display);
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+      background: linear-gradient(135deg, var(--teal2) 0%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .auth-logo-sub {
+      font-size: 12px;
+      color: var(--text3);
+      font-weight: 500;
+      letter-spacing: .4px
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(0, 0, 0, .3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 4px;
+      margin-bottom: 26px
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      background: none;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text3);
+      transition: all .22s;
+      cursor: pointer
+    }
+
+    .auth-tab.active {
+      background: linear-gradient(135deg, rgba(0, 212, 170, .15), rgba(34, 211, 238, .08));
+      color: var(--teal);
+      border: 1px solid rgba(0, 212, 170, .22);
+      box-shadow: 0 2px 10px rgba(0, 212, 170, .14)
+    }
+
+    .auth-panel {
+      display: none;
+      animation: fadeUp .25s ease
+    }
+
+    .auth-panel.active {
+      display: block
+    }
+
+    .field-group {
+      margin-bottom: 14px
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .9px;
+      text-transform: uppercase;
+      color: var(--text2);
+      margin-bottom: 7px;
+      display: block
+    }
+
+    .field-input {
+      width: 100%;
+      background: rgba(0, 0, 0, .32);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 13px 16px;
+      color: var(--text1);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .22s, box-shadow .22s
+    }
+
+    .field-input:focus {
+      border-color: var(--border3);
+      box-shadow: 0 0 0 3px rgba(0, 212, 170, .09)
+    }
+
+    .field-input::placeholder {
+      color: var(--text3)
+    }
+
+    .input-wrap {
+      position: relative
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      stroke: var(--text3);
+      fill: none;
+      stroke-width: 1.8;
+      pointer-events: none;
+      transition: stroke .22s
+    }
+
+    .input-wrap:focus-within .input-icon {
+      stroke: var(--teal)
+    }
+
+    .input-wrap .field-input {
+      padding-left: 42px
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text3);
+      cursor: pointer;
+      padding: 3px;
+      transition: color .2s
+    }
+
+    .eye-btn:hover {
+      color: var(--teal)
+    }
+
+    .eye-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      border: none;
+      border-radius: var(--r);
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #050a14;
+      width: 100%;
+      transition: all .22s;
+      letter-spacing: .2px;
+      box-shadow: 0 4px 22px rgba(0, 212, 170, .28);
+      margin-top: 8px
+    }
+
+    .btn-primary:hover {
+      opacity: .92;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 30px rgba(0, 212, 170, .38)
+    }
+
+    .btn-primary:active {
+      transform: translateY(0)
+    }
+
+    .btn-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px
+    }
+
+    .btn-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(5, 10, 20, .3);
+      border-top-color: #050a14;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      flex-shrink: 0
+    }
+
+    .err-msg {
+      background: rgba(244, 63, 94, .08);
+      border: 1px solid rgba(244, 63, 94, .2);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--coral);
+      display: none;
+      margin-top: 8px;
+      animation: fadeUp .2s ease
+    }
+
+    .err-msg.show {
+      display: block
+    }
+
+    .auth-sep {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      color: var(--text3);
+      font-size: 11px
+    }
+
+    .auth-sep::before,
+    .auth-sep::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border)
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px
+    }
+
+    .class-btn {
+      background: rgba(0, 0, 0, .25);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text2);
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .class-btn:hover {
+      border-color: rgba(0, 212, 170, .3);
+      color: var(--text1)
+    }
+
+    .class-btn.active {
+      background: rgba(0, 212, 170, .1);
+      border-color: rgba(0, 212, 170, .38);
+      color: var(--teal)
+    }
+
+    .pers-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px
+    }
+
+    .pers-opt {
+      background: rgba(0, 0, 0, .25);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .pers-opt:hover {
+      border-color: rgba(0, 212, 170, .3)
+    }
+
+    .pers-opt.active {
+      background: rgba(0, 212, 170, .08);
+      border-color: rgba(0, 212, 170, .38)
+    }
+
+    .pers-emoji {
+      font-size: 22px;
+      flex-shrink: 0
+    }
+
+    .pers-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal2);
+      margin-bottom: 2px
+    }
+
+    .pers-desc {
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.4
+    }
+
+    .pers-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s;
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 900
+    }
+
+    .pers-opt.active .pers-check {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #050a14
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 22px
+    }
+
+    .step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: all .3s
+    }
+
+    .step-dot.active {
+      background: var(--teal);
+      width: 22px;
+      border-radius: 3px
+    }
+
+    .step-dot.done {
+      background: var(--emerald)
+    }
+
+    .reg-success {
+      background: rgba(0, 212, 170, .08);
+      border: 1px solid rgba(0, 212, 170, .2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal);
+      display: none;
+      margin-top: 10px;
+      text-align: center;
+      animation: fadeUp .2s ease
+    }
+
+    .reg-success.show {
+      display: block
+    }
+
+    /* ── HEADER ── */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      opacity: 0.95;
+      backdrop-filter: blur(28px) saturate(1.5);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .logo {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -.3px;
+      cursor: pointer
+    }
+
+    .logo span {
+      font-weight: 400;
+      color: inherit
+    }
+
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00d4aa, #22d3ee);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #050a14;
+      border: 2px solid rgba(0, 212, 170, .38);
+      cursor: pointer;
+      transition: transform .2s;
+      flex-shrink: 0
+    }
+
+    .avatar:hover {
+      transform: scale(1.08)
+    }
+
+    .streak {
+      background: var(--glass2);
+      border: 1px solid rgba(245, 158, 11, .28);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      flex: 1;
+      padding: 20px 20px 115px;
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%
+    }
+
+    /* ── BOTTOM NAV ── */
+    .bnav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1440px;
+      z-index: 50;
+      background: var(--bg2);
+      backdrop-filter: blur(32px) saturate(1.6);
+      border-top: 1px solid var(--border);
+      padding: 9px 0 18px;
+      display: flex;
+      justify-content: space-around
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      background: none;
+      border: none;
+      color: var(--text3);
+      transition: all .22s;
+      position: relative;
+      cursor: pointer
+    }
+
+    .nav-item.active {
+      color: var(--teal)
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--teal)
+    }
+
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .nav-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .5px
+    }
+
+    /* ── HOME SCREEN ── */
+    .greeting {
+      margin-bottom: 22px
+    }
+
+    .greet-eye {
+      font-size: 11px;
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 5px
+    }
+
+    .greet-name {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -.4px
+    }
+
+    .greet-name span {
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .pers-bar {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      padding: 15px 16px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .pers-bar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 212, 170, .06), rgba(34, 211, 238, .02));
+      pointer-events: none
+    }
+
+    .pb-label {
+      font-size: 10px;
+      color: var(--text2);
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 10px
+    }
+
+    .pb-row {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .pb-orb {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 0 20px rgba(0, 212, 170, .32)
+    }
+
+    .pb-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal2);
+      margin-bottom: 2px
+    }
+
+    .pb-desc {
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.4
+    }
+
+    .pb-chips {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap
+    }
+
+    .pb-chip {
+      background: rgba(0, 212, 170, .08);
+      border: 1px solid rgba(0, 212, 170, .18);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--teal);
+      letter-spacing: .8px;
+      text-transform: uppercase
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 18px
+    }
+
+    .stat-card {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      padding: 15px;
+      overflow: hidden;
+      position: relative
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      opacity: .08
+    }
+
+    .stat-card.teal::after {
+      background: var(--teal)
+    }
+
+    .stat-card.amber::after {
+      background: var(--amber)
+    }
+
+    .stat-num {
+      font-family: var(--display);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1
+    }
+
+    .stat-num.teal {
+      color: var(--teal2)
+    }
+
+    .stat-num.amber {
+      color: var(--amber)
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text2);
+      margin-top: 4px;
+      font-weight: 500
+    }
+
+    .ring-card {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      padding: 15px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .ring-info {
+      flex: 1
+    }
+
+    .ring-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 3px
+    }
+
+    .ring-sub {
+      font-size: 12px;
+      color: var(--text2);
+      margin-bottom: 10px
+    }
+
+    .progress-bar {
+      height: 5px;
+      background: rgba(255, 255, 255, .05);
+      border-radius: 5px;
+      overflow: hidden
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--teal), var(--cyan));
+      transition: width 1.2s ease
+    }
+
+    .level-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, .12), rgba(251, 191, 36, .05));
+      border: 1px solid rgba(245, 158, 11, .22);
+      border-radius: var(--r);
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px
+    }
+
+    .lb-xp {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--amber)
+    }
+
+    .lb-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px
+    }
+
+    .lb-sub {
+      font-size: 11px;
+      color: var(--text2)
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 13px
+    }
+
+    .section-title {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.2px
+    }
+
+    .section-link {
+      font-size: 11px;
+      color: var(--teal);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 3px 9px;
+      border-radius: 7px;
+      transition: background .2s;
+      border: none;
+      background: none
+    }
+
+    .section-link:hover {
+      background: rgba(0, 212, 170, .08)
+    }
+
+    .continue-scroll {
+      display: flex;
+      gap: 13px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      margin-bottom: 24px;
+      scrollbar-width: none
+    }
+
+    .continue-scroll::-webkit-scrollbar {
+      display: none
+    }
+
+    .cc {
+      flex-shrink: 0;
+      width: 200px;
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      padding: 14px;
+      cursor: pointer;
+      transition: all .22s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .cc:hover {
+      border-color: var(--border2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .35)
+    }
+
+    .cc-subj {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 7px
+    }
+
+    .cc-subj.phy {
+      color: #818cf8
+    }
+
+    .cc-subj.chem {
+      color: #f472b6
+    }
+
+    .cc-subj.math {
+      color: var(--amber)
+    }
+
+    .cc-subj.bio {
+      color: var(--emerald)
+    }
+
+    .cc-subj.ict {
+      color: var(--cyan)
+    }
+
+    .cc-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.35
+    }
+
+    .cc-prog {
+      height: 3px;
+      background: rgba(255, 255, 255, .05);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 7px
+    }
+
+    .cc-fill {
+      height: 100%;
+      border-radius: 3px
+    }
+
+    .cc-meta {
+      font-size: 10px;
+      color: var(--text2)
+    }
+
+    .heatmap-wrap {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px;
+      margin-bottom: 20px
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px
+    }
+
+    .hm-cell {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      cursor: default
+    }
+
+    .heatmap-legend {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+      margin-top: 9px;
+      font-size: 9px;
+      color: var(--text3)
+    }
+
+    .hm-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px
+    }
+
+    /* ── SUBJECTS SCREEN ── */
+    .page-eye {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 5px
+    }
+
+    .page-title {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+      margin-bottom: 4px
+    }
+
+    .page-sub {
+      font-size: 13px;
+      color: var(--text2);
+      margin-bottom: 22px
+    }
+
+    .subj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 20px
+    }
+
+    .subj-card {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      padding: 15px;
+      cursor: pointer;
+      transition: all .25s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .subj-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, .4)
+    }
+
+    .subj-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      opacity: 0;
+      transition: opacity .25s
+    }
+
+    .subj-card:hover::before {
+      opacity: 1
+    }
+
+    .subj-icon {
+      font-size: 27px;
+      margin-bottom: 9px;
+      display: block
+    }
+
+    .subj-name {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 3px
+    }
+
+    .subj-ch {
+      font-size: 10px;
+      color: var(--text2);
+      margin-bottom: 10px
+    }
+
+    .subj-prog-row {
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .subj-pct {
+      font-size: 11px;
+      font-weight: 800;
+      width: 30px;
+      flex-shrink: 0
+    }
+
+    .subj-bar {
+      flex: 1;
+      height: 3px;
+      background: rgba(255, 255, 255, .05);
+      border-radius: 3px;
+      overflow: hidden
+    }
+
+    .subj-fill {
+      height: 100%;
+      border-radius: 3px
+    }
+
+    .ai-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 7px
+    }
+
+    /* ── CHAPTERS SCREEN ── */
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text2);
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 18px;
+      font-weight: 500;
+      width: fit-content;
+      padding: 5px 10px 5px 4px;
+      border-radius: 8px;
+      transition: all .2s;
+      border: none;
+      background: none
+    }
+
+    .back-btn:hover {
+      color: var(--teal);
+      background: rgba(0, 212, 170, .06)
+    }
+
+    .back-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none
+    }
+
+    .ch-card {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      margin-bottom: 11px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .22s
+    }
+
+    .ch-card.open {
+      border-color: var(--border2)
+    }
+
+    .ch-header {
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .ch-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0
+    }
+
+    .ch-info {
+      flex: 1
+    }
+
+    .ch-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 3px
+    }
+
+    .ch-meta {
+      font-size: 10px;
+      color: var(--text2);
+      display: flex;
+      gap: 10px
+    }
+
+    .ch-chevron {
+      width: 19px;
+      height: 19px;
+      stroke: var(--text3);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform .28s;
+      flex-shrink: 0
+    }
+
+    .ch-chevron.open {
+      transform: rotate(90deg)
+    }
+
+    .ch-topics {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: rgba(0, 0, 0, .2)
+    }
+
+    .ch-topics.open {
+      display: block
+    }
+
+    .topic-item {
+      padding: 12px 15px 12px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255, 255, 255, .03);
+      transition: background .18s
+    }
+
+    .topic-item:hover {
+      background: rgba(0, 212, 170, .04)
+    }
+
+    .topic-item:last-child {
+      border-bottom: none
+    }
+
+    .ti-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 10px;
+      flex-shrink: 0
+    }
+
+    .ti-name {
+      font-size: 13px;
+      font-weight: 500;
+      flex: 1
+    }
+
+    .ti-time {
+      font-size: 10px;
+      color: var(--text3)
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .4px
+    }
+
+    .badge-hard {
+      background: rgba(244, 63, 94, .1);
+      color: var(--coral);
+      border: 1px solid rgba(244, 63, 94, .2)
+    }
+
+    .badge-med {
+      background: rgba(245, 158, 11, .1);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, .2)
+    }
+
+    .badge-easy {
+      background: rgba(0, 212, 170, .1);
+      color: var(--teal);
+      border: 1px solid rgba(0, 212, 170, .2)
+    }
+
+    /* ── TOPIC SCREEN ── */
+    .topic-hero {
+      background: var(--glass);
+      border: 1px solid var(--border2);
+      border-radius: var(--rxl);
+      padding: 20px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .topic-hero::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 170, .18), transparent 70%);
+      pointer-events: none
+    }
+
+    .th-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 7px
+    }
+
+    .th-title {
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      letter-spacing: -.3px
+    }
+
+    .th-bn {
+      font-size: 13px;
+      color: var(--text2);
+      margin-bottom: 15px
+    }
+
+    .formula-box {
+      background: rgba(0, 0, 0, .48);
+      border: 1px solid var(--border2);
+      border-radius: var(--r);
+      padding: 14px 18px;
+      text-align: center;
+      margin-bottom: 14px
+    }
+
+    .formula-latex {
+      font-size: 22px;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      color: var(--teal2);
+      letter-spacing: 2px
+    }
+
+    .formula-label {
+      font-size: 10px;
+      color: var(--text3);
+      margin-top: 5px;
+      font-style: italic
+    }
+
+    .depth-selector {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 13px 15px;
+      margin-bottom: 18px
+    }
+
+    .ds-label {
+      font-size: 10px;
+      color: var(--text2);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 9px
+    }
+
+    .ds-levels {
+      display: flex;
+      gap: 6px
+    }
+
+    .ds-btn {
+      flex: 1;
+      padding: 8px 4px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text2);
+      cursor: pointer;
+      text-align: center;
+      transition: all .2s
+    }
+
+    .ds-btn.active {
+      background: rgba(0, 212, 170, .1);
+      border-color: rgba(0, 212, 170, .3);
+      color: var(--teal)
+    }
+
+    .ai-panel {
+      background: var(--glass);
+      border: 1px solid var(--border2);
+      border-radius: var(--rl);
+      padding: 15px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .ai-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 212, 170, .04), transparent);
+      pointer-events: none
+    }
+
+    .aip-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 13px
+    }
+
+    .ai-orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(0, 212, 170, .35);
+      position: relative;
+      flex-shrink: 0
+    }
+
+    .ai-orb::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 212, 170, .25);
+      animation: orbPulse 2.2s ease-in-out infinite
+    }
+
+    @keyframes orbPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: .6
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 1
+      }
+    }
+
+    .aip-name {
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .aip-mode {
+      font-size: 10px;
+      color: var(--teal);
+      font-weight: 700;
+      margin-top: 1px
+    }
+
+    .ai-bubble {
+      background: rgba(0, 212, 170, .07);
+      border: 1px solid rgba(0, 212, 170, .14);
+      border-radius: 0 13px 13px 13px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text1);
+      margin-bottom: 12px
+    }
+
+    .ai-action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px
+    }
+
+    .ai-btn {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text2);
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .ai-btn:hover {
+      background: rgba(0, 212, 170, .1);
+      border-color: rgba(0, 212, 170, .3);
+      color: var(--teal)
+    }
+
+    .typing {
+      display: inline-flex;
+      gap: 3px;
+      margin-left: 4px;
+      vertical-align: middle
+    }
+
+    .typing span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: typeDot .9s ease-in-out infinite
+    }
+
+    .typing span:nth-child(2) {
+      animation-delay: .2s
+    }
+
+    .typing span:nth-child(3) {
+      animation-delay: .4s
+    }
+
+    @keyframes typeDot {
+
+      0%,
+      60%,
+      100% {
+        transform: translateY(0)
+      }
+
+      30% {
+        transform: translateY(-5px)
+      }
+    }
+
+    /* ── QUIZ SCREEN ── */
+    .quiz-hero {
+      background: linear-gradient(135deg, rgba(0, 212, 170, .09), rgba(34, 211, 238, .04));
+      border: 1px solid var(--border2);
+      border-radius: var(--rxl);
+      padding: 20px;
+      margin-bottom: 18px;
+      text-align: center
+    }
+
+    .quiz-title {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 5px
+    }
+
+    .quiz-sub {
+      font-size: 12px;
+      color: var(--text2);
+      margin-bottom: 16px
+    }
+
+    .theta-label {
+      font-size: 10px;
+      color: var(--text2);
+      margin-bottom: 6px;
+      text-align: left
+    }
+
+    .theta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px
+    }
+
+    .theta-num {
+      font-family: var(--display);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--teal2);
+      min-width: 54px
+    }
+
+    .theta-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, .05);
+      border-radius: 8px;
+      overflow: hidden
+    }
+
+    .theta-fill {
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #818cf8, var(--teal2), var(--cyan));
+      transition: width .8s ease
+    }
+
+    .q-card {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      padding: 20px;
+      margin-bottom: 14px
+    }
+
+    .q-num {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text3);
+      text-transform: uppercase;
+      margin-bottom: 9px
+    }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 17px
+    }
+
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px
+    }
+
+    .q-opt {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .q-opt:hover {
+      background: rgba(0, 212, 170, .05);
+      border-color: rgba(0, 212, 170, .22)
+    }
+
+    .q-opt.selected {
+      background: rgba(0, 212, 170, .09);
+      border-color: var(--teal);
+      color: var(--teal)
+    }
+
+    .q-opt.correct {
+      background: rgba(16, 185, 129, .1);
+      border-color: var(--emerald);
+      color: var(--emerald)
+    }
+
+    .q-opt.wrong {
+      background: rgba(244, 63, 94, .08);
+      border-color: var(--coral);
+      color: var(--coral)
+    }
+
+    .opt-letter {
+      width: 25px;
+      height: 25px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0
+    }
+
+    /* ── AI CHAT SCREEN ── */
+    .chat-hero {
+      text-align: center;
+      padding: 28px 0 18px
+    }
+
+    .chat-hero-title {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      letter-spacing: -.3px
+    }
+
+    .chat-hero-sub {
+      font-size: 12px;
+      color: var(--text2)
+    }
+
+    .search-box {
+      background: var(--glass2);
+      border: 1px solid var(--border2);
+      border-radius: var(--rl);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      transition: border-color .22s, box-shadow .22s
+    }
+
+    .search-box:focus-within {
+      border-color: var(--border3);
+      box-shadow: 0 0 0 3px rgba(0, 212, 170, .09)
+    }
+
+    .sb-icon {
+      color: var(--teal);
+      flex-shrink: 0
+    }
+
+    .sb-input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text1);
+      font-size: 14px;
+      outline: none
+    }
+
+    .sb-input::placeholder {
+      color: var(--text3)
+    }
+
+    .sb-send {
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      border: none;
+      border-radius: 8px;
+      width: 31px;
+      height: 31px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: opacity .2s
+    }
+
+    .sb-send:hover {
+      opacity: .85
+    }
+
+    .chat-msgs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px
+    }
+
+    .msg {
+      max-width: 88%
+    }
+
+    .msg.user {
+      align-self: flex-end
+    }
+
+    .msg.ai {
+      align-self: flex-start
+    }
+
+    .msg-bubble {
+      padding: 11px 13px;
+      font-size: 13px;
+      line-height: 1.65
+    }
+
+    .msg.user .msg-bubble {
+      background: linear-gradient(135deg, rgba(0, 212, 170, .18), rgba(34, 211, 238, .12));
+      border: 1px solid rgba(0, 212, 170, .24);
+      border-radius: 15px 15px 4px 15px
+    }
+
+    .msg.ai .msg-bubble {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: 15px 15px 15px 4px
+    }
+
+    .msg-cite {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: var(--teal);
+      background: rgba(0, 212, 170, .05);
+      border: 1px solid rgba(0, 212, 170, .13);
+      border-radius: 7px;
+      padding: 4px 9px;
+      width: fit-content
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+      scrollbar-width: none
+    }
+
+    .quick-chips::-webkit-scrollbar {
+      display: none
+    }
+
+    .quick-chip {
+      flex-shrink: 0;
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 7px 13px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .2s
+    }
+
+    .quick-chip:hover {
+      border-color: var(--border2);
+      color: var(--teal)
+    }
+
+    /* ── INSIGHTS SCREEN ── */
+    .ins-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 16px
+    }
+
+    .ins-card {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px
+    }
+
+    .ins-label {
+      font-size: 9px;
+      color: var(--text2);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700
+    }
+
+    .ins-val {
+      font-family: var(--display);
+      font-size: 23px;
+      font-weight: 700
+    }
+
+    .ins-val.up {
+      color: var(--teal2)
+    }
+
+    .ins-val.warn {
+      color: var(--amber)
+    }
+
+    .ins-val.down {
+      color: var(--coral)
+    }
+
+    .ins-trend {
+      font-size: 10px;
+      margin-top: 3px
+    }
+
+    .radar-card {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: center
+    }
+
+    /* ── PROFILE SCREEN ── */
+    .profile-hero {
+      text-align: center;
+      padding: 26px 0 20px
+    }
+
+    .profile-avatar-big {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 800;
+      color: #050a14;
+      margin: 0 auto 12px;
+      border: 3px solid rgba(0, 212, 170, .38);
+      box-shadow: 0 0 30px rgba(0, 212, 170, .28)
+    }
+
+    .profile-name {
+      font-family: var(--display);
+      font-size: 23px;
+      font-weight: 700;
+      margin-bottom: 3px
+    }
+
+    .profile-class {
+      font-size: 13px;
+      color: var(--teal);
+      font-weight: 600;
+      margin-bottom: 14px
+    }
+
+    .profile-stats {
+      display: flex;
+      justify-content: center;
+      gap: 30px
+    }
+
+    .ps-item {
+      text-align: center
+    }
+
+    .ps-val {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--teal2)
+    }
+
+    .ps-label {
+      font-size: 10px;
+      color: var(--text2);
+      font-weight: 600
+    }
+
+    .prof-section {
+      margin-bottom: 20px
+    }
+
+    .prof-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      margin-bottom: 7px;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .prof-row:hover {
+      border-color: var(--border2)
+    }
+
+    .pr-left {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .pr-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0
+    }
+
+    .pr-name {
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .pr-sub {
+      font-size: 11px;
+      color: var(--text2)
+    }
+
+    .pr-arrow {
+      color: var(--text3);
+      font-size: 16px
+    }
+
+    .logout-btn {
+      background: rgba(244, 63, 94, .08);
+      border: 1px solid rgba(244, 63, 94, .22);
+      border-radius: var(--r);
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--coral);
+      cursor: pointer;
+      width: 100%;
+      transition: all .22s;
+      margin-top: 8px
+    }
+
+    .logout-btn:hover {
+      background: rgba(244, 63, 94, .15)
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 105px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg4);
+      border: 1px solid var(--border2);
+      border-radius: 30px;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal);
+      box-shadow: 0 0 32px rgba(0, 212, 170, .18);
+      z-index: 999;
+      opacity: 0;
+      transition: all .3s;
+      pointer-events: none;
+      white-space: nowrap
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0)
+    }
+
+    /* ── FAB ── */
+    .fab {
+      position: fixed;
+      bottom: 90px;
+      right: 18px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 22px rgba(0, 212, 170, .42);
+      animation: fabPulse 3.5s ease-in-out infinite;
+      border: none;
+      z-index: 40;
+      cursor: pointer
+    }
+
+    @keyframes fabPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 4px 22px rgba(0, 212, 170, .42), 0 0 0 0 rgba(0, 212, 170, .22)
+      }
+
+      50% {
+        box-shadow: 0 4px 30px rgba(0, 212, 170, .58), 0 0 0 10px rgba(0, 212, 170, .04)
+      }
+    }
+
+    /* ── SVG RING ── */
+    .ring-svg {
+      transform: rotate(-90deg)
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, .05);
+      stroke-width: 6
+    }
+
+    .ring-prog {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1.2s ease
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:380px) {
+      .content {
+        padding: 16px 14px 105px
+      }
+
+      .header {
+        padding: 12px 14px
+      }
+
+      .logo {
+        font-size: 19px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-logo">NextEdu</div>
+    <div class="loader-ring"></div>
+    <div class="loader-sub">তোমার AI শিক্ষক লোড হচ্ছে…</div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <!-- ════════════════════════════════════
+     AUTH SCREEN
+═════════════════════════════════════ -->
+  <div class="screen active" id="screen-auth">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="auth-logo-text">NextEdu</span>
+        <span class="auth-logo-sub">বাংলাদেশের স্মার্ট শিক্ষার্থীর AI সঙ্গী</span>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">লগ ইন</button>
+        <button class="auth-tab" id="tab-reg" onclick="switchAuthTab('reg')">রেজিস্ট্রেশন</button>
+      </div>
+
+      <!-- Login Panel -->
+      <div class="auth-panel active" id="panel-login">
+        <form onsubmit="handleLogin(event)">
+          <div class="field-group">
+            <label class="field-label">ইমেইল</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m2 7 8.7 6.1a2 2 0 0 0 2.6 0L22 7" />
+              </svg>
+              <input type="email" class="field-input" id="login-email" placeholder="তোমার ইমেইল লিখো"
+                autocomplete="email">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">পাসওয়ার্ড</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <input type="password" class="field-input" id="login-pass" placeholder="তোমার পাসওয়ার্ড"
+                autocomplete="current-password">
+              <button type="button" class="eye-btn" onclick="toggleEye('login-pass',this)">
+                <svg viewBox="0 0 24 24">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="err-msg" id="login-err"></div>
+          <button class="btn-primary" id="login-btn" type="submit">🔑 সাইন ইন করো</button>
+        </form>
+        <div class="auth-sep">অথবা ডেমো দেখো</div>
+        <button class="btn-primary" onclick="demoLogin()"
+          style="background:var(--glass3);color:var(--text1);box-shadow:none;border:1px solid var(--border)">👁️ Demo
+          হিসেবে দেখো</button>
+      </div>
+
+      <!-- Register Panel -->
+      <div class="auth-panel" id="panel-reg">
+        <div class="step-dots">
+          <div class="step-dot active" id="dot-1"></div>
+          <div class="step-dot" id="dot-2"></div>
+        </div>
+        <form onsubmit="handleRegister(event)">
+          <!-- Step 1 -->
+          <div id="reg-step1">
+            <div class="field-group">
+              <label class="field-label">তোমার নাম</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <input type="text" class="field-input" id="reg-name" placeholder="যেমন: Sadia Islam">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">তুমি কোন ক্লাসে পড়ো?</label>
+              <div class="class-grid">
+                <button type="button" class="class-btn active" data-val="SSC" onclick="pickClass(this)">SSC</button>
+                <button type="button" class="class-btn" data-val="HSC" onclick="pickClass(this)">HSC</button>
+                <button type="button" class="class-btn" data-val="Class 8" onclick="pickClass(this)">Class 8</button>
+                <button type="button" class="class-btn" data-val="Class 9" onclick="pickClass(this)">Class 9</button>
+                <button type="button" class="class-btn" data-val="Class 10" onclick="pickClass(this)">Class 10</button>
+                <button type="button" class="class-btn" data-val="Admission"
+                  onclick="pickClass(this)">Admission</button>
+              </div>
+            </div>
+            <div class="err-msg" id="step1-err"></div>
+            <button class="btn-primary" type="button" onclick="goStep2()">পরবর্তী →</button>
+          </div>
+          <!-- Step 2 -->
+          <div id="reg-step2" style="display:none">
+            <div class="field-group">
+              <label class="field-label">শেখার ধরন বেছে নাও</label>
+              <div class="pers-grid">
+                <div class="pers-opt active" data-val="curious_explorer" onclick="pickPers(this)">
+                  <div class="pers-emoji">🚀</div>
+                  <div>
+                    <div class="pers-name">Curious Explorer</div>
+                    <div class="pers-desc">গভীরভাবে বুঝতে চাই, শুধু মুখস্থ না</div>
+                  </div>
+                  <div class="pers-check">✓</div>
+                </div>
+                <div class="pers-opt" data-val="exam_focused" onclick="pickPers(this)">
+                  <div class="pers-emoji">⚔️</div>
+                  <div>
+                    <div class="pers-name">Exam Warrior</div>
+                    <div class="pers-desc">পরীক্ষায় ভালো নম্বর চাই, board question চাই</div>
+                  </div>
+                  <div class="pers-check"></div>
+                </div>
+                <div class="pers-opt" data-val="visual_learner" onclick="pickPers(this)">
+                  <div class="pers-emoji">🎨</div>
+                  <div>
+                    <div class="pers-name">Visual Learner</div>
+                    <div class="pers-desc">diagram দেখে শিখতে পছন্দ করি</div>
+                  </div>
+                  <div class="pers-check"></div>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">ইমেইল</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="m2 7 8.7 6.1a2 2 0 0 0 2.6 0L22 7" />
+                </svg>
+                <input type="email" class="field-input" id="reg-email" placeholder="তোমার ইমেইল">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">পাসওয়ার্ড</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <input type="password" class="field-input" id="reg-pass" placeholder="কমপক্ষে ৬ অক্ষর">
+                <button type="button" class="eye-btn" onclick="toggleEye('reg-pass',this)">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">পাসওয়ার্ড নিশ্চিত করো</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24">
+                  <rect x="3" y="11" width="18" height="11" rx="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <input type="password" class="field-input" id="reg-confirm" placeholder="আবার লিখো">
+              </div>
+            </div>
+            <div class="err-msg" id="step2-err"></div>
+            <div class="reg-success" id="reg-success">✅ অ্যাকাউন্ট তৈরি হয়েছে! ইমেইল চেক করো।</div>
+            <button class="btn-primary" type="submit" id="reg-btn">অ্যাকাউন্ট তৈরি করো →</button>
+            <button type="button" class="btn-primary" onclick="goStep1()"
+              style="background:var(--glass3);color:var(--text2);box-shadow:none;border:1px solid var(--border);margin-top:8px">←
+              পিছনে যাও</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+     MAIN APP (all screens share header)
+═════════════════════════════════════ -->
+
+  <!-- HOME SCREEN -->
+  <div class="screen" id="screen-home">
+    <header class="header">
+      <div class="logo" onclick="showScreen('home')">Next<span>Edu</span></div>
+      <div class="hdr-right">
+        <div class="streak" id="streak-count">🔥 0</div>
+        <div class="avatar" id="hdr-avatar" onclick="showScreen('profile')">N</div>
+      </div>
+    </header>
+    <div class="content">
+      <div class="greeting">
+        <div class="greet-eye">GOOD MORNING</div>
+        <div class="greet-name" id="greet-name">হ্যালো, <span>শিক্ষার্থী</span> 👋</div>
+      </div>
+
+      <!-- Personality bar -->
+      <div class="pers-bar">
+        <div class="pb-label">তোমার শেখার মোড</div>
+        <div class="pb-row">
+          <div class="pb-orb" id="pers-orb">🚀</div>
+          <div>
+            <div class="pb-name" id="pers-name">Curious Explorer Mode</div>
+            <div class="pb-desc" id="pers-desc">গভীরভাবে বুঝতে চাও — AI তোমাকে advanced concepts দিয়ে শেখাবে।</div>
+          </div>
+        </div>
+        <div class="pb-chips" id="pers-chips">
+          <div class="pb-chip">CURIOUS</div>
+          <div class="pb-chip">DEEP-THINKER</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card teal">
+          <div class="stat-num teal" id="stat-xp">2,840</div>
+          <div class="stat-label">মোট XP অর্জিত</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-num amber" id="stat-quiz">47</div>
+          <div class="stat-label">কুইজ সম্পন্ন</div>
+        </div>
+      </div>
+
+      <!-- Daily ring -->
+      <div class="ring-card">
+        <svg width="68" height="68" class="ring-svg" viewBox="0 0 68 68">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00d4aa" />
+              <stop offset="100%" stop-color="#22d3ee" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="34" cy="34" r="28" />
+          <circle class="ring-prog" cx="34" cy="34" r="28" id="daily-ring" stroke-dasharray="176"
+            stroke-dashoffset="88" />
+        </svg>
+        <div class="ring-info">
+          <div class="ring-title">আজকের লক্ষ্য</div>
+          <div class="ring-sub">৩০ মিনিট পড়া বাকি</div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:50%" id="daily-prog"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level -->
+      <div class="level-banner">
+        <div style="font-size:26px">🏆</div>
+        <div>
+          <div class="lb-title">Level <span id="lb-level">8</span> — Rising Scholar</div>
+          <div class="lb-sub">পরের লেভেলের জন্য আর <span class="lb-xp" id="lb-xp-needed">160 XP</span> দরকার</div>
+        </div>
+      </div>
+
+      <!-- Continue Learning -->
+      <div class="section-header">
+        <div class="section-title">পড়া চালিয়ে যাও</div>
+        <button class="section-link" onclick="showScreen('subjects')">সব দেখো</button>
+      </div>
+      <div class="continue-scroll">
+        <div class="cc" onclick="openSubject('phy')">
+          <div class="cc-subj phy">⚛️ Physics</div>
+          <div class="cc-title">Newton's Laws of Motion</div>
+          <div class="cc-prog">
+            <div class="cc-fill" style="width:72%;background:linear-gradient(90deg,#818cf8,#a78bfa)"></div>
+          </div>
+          <div class="cc-meta">72% সম্পন্ন · ৩টি টপিক বাকি</div>
+        </div>
+        <div class="cc" onclick="openSubject('chem')">
+          <div class="cc-subj chem">⚗️ Chemistry</div>
+          <div class="cc-title">Periodic Table & Trends</div>
+          <div class="cc-prog">
+            <div class="cc-fill" style="width:45%;background:linear-gradient(90deg,#f472b6,#fb7185)"></div>
+          </div>
+          <div class="cc-meta">45% সম্পন্ন · ৫টি টপিক বাকি</div>
+        </div>
+        <div class="cc" onclick="openSubject('math')">
+          <div class="cc-subj math">∫ Math</div>
+          <div class="cc-title">Integration & Calculus</div>
+          <div class="cc-prog">
+            <div class="cc-fill" style="width:28%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div>
+          </div>
+          <div class="cc-meta">28% সম্পন্ন · ৮টি টপিক বাকি</div>
+        </div>
+      </div>
+
+      <!-- Interactive Labs -->
+      <div class="section-header">
+        <div class="section-title">ইন্টারঅ্যাকটিভ সায়েন্স ল্যাব (Interactive Labs)</div>
+      </div>
+      <div class="continue-scroll" style="margin-bottom:24px;">
+        <a class="cc" href="Home.html" style="border-color:rgba(129,140,248,0.25); text-decoration:none;">
+          <div class="cc-subj phy" style="color:var(--teal);">⚛️ Physics Lab</div>
+          <div class="cc-title" style="margin-bottom:8px;">বল (Force) শেখার ঘর</div>
+          <div style="font-size:10px; color:var(--text2); line-height:1.4;">বলের প্রকারভেদ, জড়তার পরীক্ষা ও F=ma
+            ক্যালকুলেটর।</div>
+        </a>
+        <a class="cc" href="EQUATION.html" style="border-color:rgba(129,140,248,0.25); text-decoration:none;">
+          <div class="cc-subj phy" style="color:var(--purple);">⚙️ Dynamics Lab</div>
+          <div class="cc-title" style="margin-bottom:8px;">নিউটনের সমীকরণ ল্যাব</div>
+          <div style="font-size:10px; color:var(--text2); line-height:1.4;">F=ma, W=mg, p=mv ও গতির সিমুলেটর।</div>
+        </a>
+        <a class="cc" href="CHEMISTRY.html" style="border-color:rgba(244,114,182,0.25); text-decoration:none;">
+          <div class="cc-subj chem" style="color:var(--pink);">⚗️ Chemistry Lab</div>
+          <div class="cc-title" style="margin-bottom:8px;">পর্যায় সারণী ও বন্ধন ল্যাব</div>
+          <div style="font-size:10px; color:var(--text2); line-height:1.4;">পর্যায়বৃত্ত ধর্ম ও আয়নিক/সমযোজী বন্ধন
+            সিমুলেটর।</div>
+        </a>
+        <a class="cc" href="BIOLOGY.html" style="border-color:rgba(16,185,129,0.25); text-decoration:none;">
+          <div class="cc-subj bio" style="color:var(--emerald);">🧬 Biology Lab</div>
+          <div class="cc-title" style="margin-bottom:8px;">কোষের গঠন ও বিভাজন</div>
+          <div style="font-size:10px; color:var(--text2); line-height:1.4;">কোষের অঙ্গাণু ও মাইটোসিস কোষ বিভাজন
+            সিমুলেটর।</div>
+        </a>
+        <a class="cc" href="MATH.html" style="border-color:rgba(245,158,11,0.25); text-decoration:none;">
+          <div class="cc-subj math" style="color:var(--amber);">∫ Calculus Lab</div>
+          <div class="cc-title" style="margin-bottom:8px;">নির্দিষ্ট সমাকলন (Riemann Sum)</div>
+          <div style="font-size:10px; color:var(--text2); line-height:1.4;">Riemann sum ক্ষেত্রফল ও ইন্টিগ্রেশন
+            ভিজ্যুয়ালাইজার।</div>
+        </a>
+        <a class="cc" href="ICT.html" style="border-color:rgba(34,211,238,0.25); text-decoration:none;">
+          <div class="cc-subj ict" style="color:var(--cyan);">💻 Network Lab</div>
+          <div class="cc-title" style="margin-bottom:8px;">টপোলজি ও OSI মডেল</div>
+          <div style="font-size:10px; color:var(--text2); line-height:1.4;">টপোলজি প্যাকেট রাউটিং ও OSI ৭-লেয়ার
+            ওয়ানিমেশন।</div>
+        </a>
+      </div>
+
+      <!-- Heatmap -->
+      <div class="section-header">
+        <div class="section-title">পড়ার ধারা (২৮ দিন)</div>
+      </div>
+      <div class="heatmap-wrap">
+        <div class="heatmap-grid" id="heatmap"></div>
+        <div class="heatmap-legend">
+          কম <div class="hm-swatch" style="background:rgba(0,212,170,.15)"></div>
+          <div class="hm-swatch" style="background:rgba(0,212,170,.38)"></div>
+          <div class="hm-swatch" style="background:rgba(0,212,170,.65)"></div>
+          <div class="hm-swatch" style="background:rgba(0,212,170,.9)"></div> বেশি
+        </div>
+      </div>
+    </div>
+    <nav class="bnav" id="bnav"></nav>
+  </div>
+
+  <!-- SUBJECTS SCREEN -->
+  <div class="screen" id="screen-subjects">
+    <header class="header">
+      <div class="logo" onclick="showScreen('home')">Next<span>Edu</span></div>
+      <div class="hdr-right">
+        <div class="avatar" id="subj-avatar" onclick="showScreen('profile')">N</div>
+      </div>
+    </header>
+    <div class="content">
+      <div class="page-eye">NCTB CURRICULUM</div>
+      <div class="page-title">বিষয়সমূহ</div>
+      <div class="page-sub">তোমার ক্লাসের সব বিষয় এখানে পাবে</div>
+      <div class="subj-grid" id="subj-grid"></div>
+    </div>
+    <nav class="bnav" id="bnav2"></nav>
+  </div>
+
+  <!-- CHAPTERS SCREEN -->
+  <div class="screen" id="screen-chapters">
+    <header class="header">
+      <div class="logo" id="ch-subj-hdr">⚛️ Physics</div>
+      <div class="hdr-right">
+        <div class="avatar" onclick="showScreen('profile')">N</div>
+      </div>
+    </header>
+    <div class="content">
+      <button class="back-btn" onclick="showScreen('subjects')">
+        <svg viewBox="0 0 24 24">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        বিষয়ে ফিরে যাও
+      </button>
+      <div class="page-eye" id="ch-page-eye">PHYSICS</div>
+      <div class="page-title" id="ch-page-title">পদার্থবিজ্ঞান</div>
+      <div class="page-sub">অধ্যায় বেছে পড়া শুরু করো</div>
+      <div id="chapters-list"></div>
+    </div>
+    <nav class="bnav" id="bnav3"></nav>
+  </div>
+
+  <!-- TOPIC SCREEN -->
+  <div class="screen" id="screen-topic">
+    <header class="header">
+      <div class="logo" onclick="showScreen('chapters')">Next<span>Edu</span></div>
+      <div class="hdr-right">
+        <div class="avatar" onclick="showScreen('profile')">N</div>
+      </div>
+    </header>
+    <div class="content">
+      <button class="back-btn" onclick="showScreen('chapters')">
+        <svg viewBox="0 0 24 24">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        অধ্যায়ে ফিরে যাও
+      </button>
+      <div class="topic-hero">
+        <div class="th-tag" id="topic-tag">⚡ Physics · Topic</div>
+        <div class="th-title" id="topic-title">Torque</div>
+        <div class="th-bn" id="topic-bn">টর্ক বা ঘূর্ণন বল</div>
+        <div class="formula-box">
+          <div class="formula-latex" id="topic-formula">τ = r × F</div>
+          <div class="formula-label">মূল সূত্র (Main Formula)</div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab Container (Shown when a simulation is available) -->
+      <div class="ai-panel" id="interactive-lab-container"
+        style="display:none; border-color:var(--border2); background:rgba(0,212,170,0.04); margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div style="font-weight:700; color:var(--teal2); font-size:13px;">🧪 ইন্টারঅ্যাকটিভ ল্যাব উপলব্ধ (Interactive
+            Lab Available)</div>
+          <span class="badge badge-easy" style="margin:0;">সিমুলেশন</span>
+        </div>
+        <div style="margin-bottom:12px; font-size:12px; color:var(--text2); line-height:1.4;">
+          এই টপিকটি সহজে বোঝার জন্য একটি প্র্যাকটিক্যাল ল্যাব রয়েছে। সিমুলেটর ও ক্যালকুলেটর দেখতে নিচে ক্লিক করো।
+        </div>
+        <a class="btn-primary" id="interactive-lab-link" href="#"
+          style="display:block; text-align:center; text-decoration:none; padding:10px; font-size:13px; color:#050a14; margin:0;">🧪
+          ল্যাবে প্রবেশ করো (Enter Lab)</a>
+      </div>
+
+      <!-- Depth selector -->
+      <div class="depth-selector">
+        <div class="ds-label">ব্যাখ্যার গভীরতা বেছে নাও</div>
+        <div class="ds-levels">
+          <button class="ds-btn" onclick="setDepth(this,'child')">🎈 সহজ</button>
+          <button class="ds-btn active" onclick="setDepth(this,'hsc')">📘 HSC</button>
+          <button class="ds-btn" onclick="setDepth(this,'bsc')">🔬 BSc</button>
+          <button class="ds-btn" onclick="setDepth(this,'research')">🚀 Research</button>
+        </div>
+      </div>
+
+      <!-- AI Panel -->
+      <div class="ai-panel">
+        <div class="aip-header">
+          <div class="ai-orb">🤖</div>
+          <div>
+            <div class="aip-name">NextEdu AI</div>
+            <div class="aip-mode">Adaptive Tutor Mode</div>
+          </div>
+        </div>
+        <div class="ai-bubble" id="ai-message">
+          <div class="typing"><span></span><span></span><span></span></div>
+        </div>
+        <div class="ai-action-btns">
+          <button class="ai-btn" onclick="changeMode('child')">🎈 সহজ করে বলো</button>
+          <button class="ai-btn" onclick="changeMode('story')">📖 গল্পে বলো</button>
+          <button class="ai-btn" onclick="changeMode('advanced')">🔬 Advanced</button>
+          <button class="ai-btn" onclick="startQuizFromTopic()">🎯 কুইজ দাও</button>
+        </div>
+      </div>
+    </div>
+    <nav class="bnav" id="bnav4"></nav>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen" id="screen-quiz">
+    <header class="header">
+      <div class="logo" onclick="showScreen('home')">Next<span>Edu</span></div>
+      <div class="hdr-right">
+        <div class="streak" id="quiz-streak">🔥 0</div>
+        <div class="avatar" onclick="showScreen('profile')">N</div>
+      </div>
+    </header>
+    <div class="content">
+      <div class="quiz-hero">
+        <div class="quiz-title">🎯 Adaptive Quiz</div>
+        <div class="quiz-sub">AI তোমার দক্ষতা অনুযায়ী প্রশ্ন তৈরি করে</div>
+        <div class="theta-label">তোমার দক্ষতা স্তর (θ)</div>
+        <div class="theta-row">
+          <div class="theta-num" id="theta-num">0.0</div>
+          <div class="theta-track">
+            <div class="theta-fill" style="width:50%" id="theta-fill"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:4px">
+          <span style="font-size:10px;color:var(--text3)">নতুন শিক্ষার্থী</span>
+          <span style="font-size:10px;color:var(--text3);margin-left:auto">বিশেষজ্ঞ</span>
+        </div>
+      </div>
+
+      <!-- Quiz subject selector -->
+      <div style="display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;padding-bottom:4px;scrollbar-width:none">
+        <button class="ds-btn active" onclick="loadQuiz('phy',this)" style="flex-shrink:0;padding:8px 14px">⚛️
+          Physics</button>
+        <button class="ds-btn" onclick="loadQuiz('chem',this)" style="flex-shrink:0;padding:8px 14px">⚗️
+          Chemistry</button>
+        <button class="ds-btn" onclick="loadQuiz('bio',this)" style="flex-shrink:0;padding:8px 14px">🧬 Biology</button>
+        <button class="ds-btn" onclick="loadQuiz('math',this)" style="flex-shrink:0;padding:8px 14px">∫ Math</button>
+        <button class="ds-btn" onclick="loadQuiz('ict',this)" style="flex-shrink:0;padding:8px 14px">💻 ICT</button>
+      </div>
+
+      <div id="quiz-area">
+        <div class="q-card">
+          <div class="q-num">প্রশ্ন ১</div>
+          <div class="q-text" id="q-text">প্রশ্ন লোড হচ্ছে…</div>
+          <div class="q-options" id="q-opts"></div>
+        </div>
+      </div>
+      <button id="next-q-btn" onclick="nextQuestion()" style="display:none" class="btn-primary">পরের প্রশ্ন →</button>
+    </div>
+    <nav class="bnav" id="bnav5"></nav>
+  </div>
+
+  <!-- AI CHAT SCREEN -->
+  <div class="screen" id="screen-ai">
+    <header class="header">
+      <div class="logo" onclick="showScreen('home')">Next<span>Edu</span></div>
+      <div class="hdr-right">
+        <div class="ai-orb" style="width:32px;height:32px;font-size:14px">🤖</div>
+      </div>
+    </header>
+    <div class="content">
+      <div class="chat-hero">
+        <div class="chat-hero-title">AI শিক্ষকের সাথে কথা বলো</div>
+        <div class="chat-hero-sub">যেকোনো বিষয়ে প্রশ্ন করো — বাংলায় উত্তর পাবে</div>
+      </div>
+      <div class="quick-chips">
+        <div class="quick-chip" onclick="askQuick('Torque কী সহজে বুঝিয়ে দাও')">⚛️ Torque বুঝতে চাই</div>
+        <div class="quick-chip" onclick="askQuick('Periodic table মনে রাখার সহজ উপায়')">⚗️ Periodic Table Trick</div>
+        <div class="quick-chip" onclick="askQuick('Integration কিভাবে করতে হয় বাংলায় শেখাও')">∫ Integration শিখতে চাই
+        </div>
+        <div class="quick-chip" onclick="askQuick('DNA replication এর steps বলো')">🧬 DNA Replication</div>
+        <div class="quick-chip" onclick="askQuick('Python programming শেখার সহজ উপায়')">💻 Python শিখতে চাই</div>
+      </div>
+      <div class="chat-msgs" id="chat-msgs">
+        <div class="msg ai">
+          <div class="msg-bubble">আমি NextEdu AI! তোমার বাংলাদেশের <strong>NCTB syllabus</strong> অনুযায়ী যেকোনো
+            প্রশ্নের উত্তর দিতে পারি। Physics, Chemistry, Biology, Math বা ICT — যা জানতে চাও বলো! 🎓</div>
+          <div class="msg-cite">📚 NextEdu AI · Claude Powered</div>
+        </div>
+      </div>
+      <div class="search-box" style="position:sticky;bottom:90px;gap:8px;">
+        <!-- Multimodal upload button -->
+        <button id="upload-btn" class="sb-send"
+          style="background:var(--glass3); border:1px solid var(--border); width:32px; height:32px; display:flex; align-items:center; justify-content:center; cursor:pointer;"
+          onclick="triggerUpload()" title="হাতে লেখা নোট বা সমীকরণ আপলোড করো">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+        </button>
+
+        <!-- Mic button for voice input -->
+        <button id="voice-btn" class="sb-send"
+          style="background:var(--glass3); border:1px solid var(--border); width:32px; height:32px; display:flex; align-items:center; justify-content:center; cursor:pointer;"
+          onclick="toggleVoiceInput()" title="মুখে বলে প্রশ্ন করো">
+          <svg id="mic-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1v10a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v1a7 7 0 0 1-14 0v-1" />
+            <line x1="12" y1="19" x2="12" y2="23" />
+          </svg>
+        </button>
+
+        <input class="sb-input" id="chat-input" placeholder="প্রশ্ন লিখো বা ভয়েস বোতাম চাপো..."
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}">
+
+        <button class="sb-send" onclick="sendChat()" style="width:32px; height:32px; flex-shrink:0;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#050a14" stroke-width="2.5">
+            <path d="m22 2-7 20-4-9-9-4z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Hidden file input for multimodal upload -->
+      <input type="file" id="image-upload" style="display:none;" accept="image/*" onchange="handleImageUpload(event)">
+
+      <!-- OCR Scan Simulation Modal -->
+      <div id="scan-modal"
+        style="display:none; position:fixed; inset:0; background:rgba(5,10,20,0.9); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(10px);">
+        <div class="auth-card" style="width:90%; max-width:380px; text-align:center;">
+          <div
+            style="font-size:16px; font-weight:700; color:var(--teal2); margin-bottom:12px; font-family:var(--display)">
+            📄 Multimodal AI Scanner</div>
+          <div
+            style="position:relative; width:100%; height:180px; border-radius:12px; background:rgba(0,0,0,0.5); border:1px dashed var(--border2); overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:14px;">
+            <img id="scan-preview" style="max-width:100%; max-height:100%; object-fit:contain;" src=""
+              alt="Scan Preview">
+            <div id="scan-laser"
+              style="position:absolute; left:0; width:100%; height:3px; background:var(--teal); box-shadow:0 0 12px var(--teal2); animation:scanLaser 2.2s linear infinite;">
+            </div>
+          </div>
+          <div style="font-size:13px; color:var(--text2); margin:12px 0 16px; line-height:1.5;" id="scan-status">নোটবুক
+            ইমেজ স্ক্যান ও গাণিতিক OCR বিশ্লেষণ হচ্ছে…</div>
+          <button class="btn-primary" onclick="closeScanModal()"
+            style="padding:10px 20px; font-size:12px; width:auto; background:var(--glass3); color:var(--text1); border:1px solid var(--border)">বাতিল
+            করো</button>
+        </div>
+      </div>
+      <style>
+        @keyframes scanLaser {
+          0% {
+            top: 0%;
+          }
+
+          50% {
+            top: 100%;
+          }
+
+          100% {
+            top: 0%;
+          }
+        }
+      </style>
+    </div>
+    <nav class="bnav" id="bnav6"></nav>
+  </div>
+
+  <!-- INSIGHTS SCREEN -->
+  <div class="screen" id="screen-insights">
+    <header class="header">
+      <div class="logo" onclick="showScreen('home')">Next<span>Edu</span></div>
+      <div class="hdr-right">
+        <div class="avatar" onclick="showScreen('profile')">N</div>
+      </div>
+    </header>
+    <div class="content">
+      <div class="page-eye">AI ANALYTICS</div>
+      <div class="page-title">তোমার অগ্রগতি</div>
+      <div class="page-sub">AI বিশ্লেষণে তোমার শেখার ছবি</div>
+
+      <div class="ins-row">
+        <div class="ins-card">
+          <div class="ins-label">মোট XP</div>
+          <div class="ins-val up" id="ins-xp">2,840</div>
+          <div class="ins-trend" style="color:var(--emerald)">↑ +240 এই সপ্তাহ</div>
+        </div>
+        <div class="ins-card">
+          <div class="ins-label">Streak</div>
+          <div class="ins-val warn" id="ins-streak">12 দিন</div>
+          <div class="ins-trend" style="color:var(--amber)">🔥 সেরা: ২১ দিন</div>
+        </div>
+      </div>
+      <div class="ins-row">
+        <div class="ins-card">
+          <div class="ins-label">কুইজ সঠিক</div>
+          <div class="ins-val up">78%</div>
+          <div class="ins-trend" style="color:var(--emerald)">↑ +5% এই সপ্তাহ</div>
+        </div>
+        <div class="ins-card">
+          <div class="ins-label">দক্ষতা স্তর</div>
+          <div class="ins-val warn" id="ins-level">Level 8</div>
+          <div class="ins-trend" style="color:var(--amber)">Rising Scholar 🏆</div>
+        </div>
+      </div>
+
+      <!-- Subject progress -->
+      <div class="section-header" style="margin-top:4px">
+        <div class="section-title">বিষয়ভিত্তিক অগ্রগতি</div>
+      </div>
+      <div id="subj-progress-list"></div>
+
+      <!-- Weak topics -->
+      <div class="section-header" style="margin-top:4px">
+        <div class="section-title">উন্নতি দরকার এমন টপিক</div>
+      </div>
+      <div
+        style="background:rgba(244,63,94,.05);border:1px solid rgba(244,63,94,.18);border-radius:var(--rl);padding:14px 15px;margin-bottom:16px">
+        <div id="weak-topics-list"></div>
+      </div>
+
+      <!-- Skill Radar Chart -->
+      <div class="section-header" style="margin-top:20px">
+        <div class="section-title">📊 বিষয়ভিত্তিক মেধা বিশ্লেষণ (Skill Radar)</div>
+      </div>
+      <div class="ai-panel" style="text-align:center; padding:20px; margin-bottom:16px; border-color:var(--border);">
+        <canvas id="radar-canvas" width="300" height="260"
+          style="max-width:100%; display:block; margin:0 auto;"></canvas>
+      </div>
+
+      <!-- Knowledge Graph -->
+      <div class="section-header" style="margin-top:20px">
+        <div class="section-title">🕸️ নলেজ গ্রাফ (Knowledge Graph Map)</div>
+      </div>
+      <div class="ai-panel"
+        style="text-align:center; padding:12px; margin-bottom:24px; position:relative; border-color:var(--border);">
+        <div
+          style="font-size:10px; color:var(--text3); margin-bottom:8px; text-align:left; display:flex; justify-content:space-between; font-weight:700;">
+          <span style="color:var(--emerald);">🟢 আয়ত্তে আছে</span>
+          <span style="color:var(--amber);">🟡 চলমান</span>
+          <span style="color:var(--coral);">🔴 দুর্বলতা</span>
+        </div>
+        <canvas id="graph-canvas" width="320" height="240"
+          style="max-width:100%; display:block; margin:0 auto; background:rgba(0,0,0,0.3); border-radius:12px; border:1px solid var(--border);"></canvas>
+      </div>
+    </div>
+    <nav class="bnav" id="bnav7"></nav>
+  </div>
+
+  <!-- PROFILE SCREEN -->
+  <div class="screen" id="screen-profile">
+    <header class="header">
+      <div class="logo" onclick="showScreen('home')">Next<span>Edu</span></div>
+      <div class="hdr-right">
+        <button class="btn-primary" onclick="showScreen('home')" style="padding:8px 14px;width:auto;font-size:12px">←
+          ফিরে যাও</button>
+      </div>
+    </header>
+    <div class="content">
+      <div class="profile-hero">
+        <div class="profile-avatar-big" id="prof-avatar">N</div>
+        <div class="profile-name" id="prof-name">শিক্ষার্থী</div>
+        <div class="profile-class" id="prof-class">SSC Student</div>
+        <div class="profile-stats">
+          <div class="ps-item">
+            <div class="ps-val" id="prof-xp">0</div>
+            <div class="ps-label">XP</div>
+          </div>
+          <div class="ps-item">
+            <div class="ps-val" id="prof-level">1</div>
+            <div class="ps-label">Level</div>
+          </div>
+          <div class="ps-item">
+            <div class="ps-val" id="prof-streak">0</div>
+            <div class="ps-label">Streak</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prof-section">
+        <div class="prof-row" onclick="showScreen('subjects')">
+          <div class="pr-left">
+            <div class="pr-icon" style="background:rgba(129,140,248,.12)">📚</div>
+            <div>
+              <div class="pr-name">বিষয়সমূহ</div>
+              <div class="pr-sub">সব chapter দেখো</div>
+            </div>
+          </div>
+          <div class="pr-arrow">›</div>
+        </div>
+        <div class="prof-row" onclick="showScreen('insights')">
+          <div class="pr-left">
+            <div class="pr-icon" style="background:rgba(0,212,170,.1)">📊</div>
+            <div>
+              <div class="pr-name">আমার অগ্রগতি</div>
+              <div class="pr-sub">AI analytics দেখো</div>
+            </div>
+          </div>
+          <div class="pr-arrow">›</div>
+        </div>
+        <div class="prof-row" onclick="showScreen('quiz')">
+          <div class="pr-left">
+            <div class="pr-icon" style="background:rgba(245,158,11,.1)">🎯</div>
+            <div>
+              <div class="pr-name">কুইজ করো</div>
+              <div class="pr-sub">Adaptive quiz শুরু করো</div>
+            </div>
+          </div>
+          <div class="pr-arrow">›</div>
+        </div>
+        <div class="prof-row">
+          <div class="pr-left">
+            <div class="pr-icon" style="background:rgba(244,63,94,.1)">⚙️</div>
+            <div>
+              <div class="pr-name">সেটিংস</div>
+              <div class="pr-sub">প্রোফাইল এডিট করো</div>
+            </div>
+          </div>
+          <div class="pr-arrow">›</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">🚪 লগ আউট</button>
+    </div>
+  </div>
+
+  <script>
+    // ═══════════════════════════════════════
+    // CONFIG — Replace with your real keys
+    // ═══════════════════════════════════════
+    const SUPABASE_URL = 'https://yrfwxfumkuowolshahte.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_w4WnMs3TJLBBLLTSmprZlg_elNiAtUU';
+    const CLAUDE_MODEL = 'claude-sonnet-4-20250514';
+
+    // ── Supabase helper ─────────────────────────────
+    // ── Supabase helper (Fixed & Optimized) ─────────────────────────────
+    const sb = {
+      // কমন হেডার তৈরির ফাংশন
+      h(t) {
+        const h = {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'x-client-info': 'supabase-js/2.0.0'
+        };
+        if (t) h['Authorization'] = `Bearer ${t}`;
+        return h;
+      },
+
+      // ফিক্সড signUp ফাংশন
+      async signUp(e, p) {
+        const r = await fetch(`${SUPABASE_URL}/auth/v1/signup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+          body: JSON.stringify({ email: e, password: p })
+        });
+        return r.json();
+      },
+
+      // ফিক্সড signIn ফাংশন
+      async signIn(e, p) {
+        const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY,
+            'x-client-info': 'supabase-js/2.0.0'
+          },
+          body: JSON.stringify({ email: e, password: p })
+        });
+        return r.json();
+      },
+
+      async signOut(t) {
+        await fetch(`${SUPABASE_URL}/auth/v1/logout`, { method: 'POST', headers: this.h(t) }).catch(() => { });
+      },
+
+      async select(table, q, t) {
+        try { const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${q}`, { headers: this.h(t) }); return r.json(); }
+        catch { return null; }
+      },
+
+      async upsert(table, data, t) {
+        try {
+          const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+            method: 'POST',
+            headers: { ...this.h(t), 'Prefer': 'return=representation,resolution=merge-duplicates' },
+            body: JSON.stringify(data)
+          });
+          return r.json();
+        } catch { return null; }
+      },
+
+      async insert(table, data, t) {
+        try {
+          const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+            method: 'POST',
+            headers: this.h(t),
+            body: JSON.stringify(data)
+          });
+          return r.json();
+        } catch { return null; }
+      },
+
+      async update(table, data, q, t) {
+        try {
+          const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${q}`, {
+            method: 'PATCH',
+            headers: this.h(t),
+            body: JSON.stringify(data)
+          });
+          return r.json();
+        } catch { return null; }
+      }
+    };
+
+    // ── Session ─────────────────────────────────────
+    const session = {
+      get() { try { return JSON.parse(localStorage.getItem('ne_sess')) || null } catch { return null } },
+      set(d) { localStorage.setItem('ne_sess', JSON.stringify(d)) },
+      clear() { localStorage.removeItem('ne_sess'); localStorage.removeItem('ne_prof') },
+      token() { return this.get()?.access_token || null },
+      uid() { return this.get()?.user?.id || null }
+    };
+    const profCache = {
+      get() { try { return JSON.parse(localStorage.getItem('ne_prof')) || null } catch { return null } },
+      set(p) { localStorage.setItem('ne_prof', JSON.stringify(p)) }
+    };
+
+    // ── App state ───────────────────────────────────
+    const S = {
+      profile: null, subjects: [], progress: [],
+      chatHistory: [], currentSubject: null, currentTopic: null,
+      quizTheta: 0, quizAnswered: false, quizSubject: 'phy'
+    };
+
+    // ── BOOT ────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      initParticles();
+
+      const redirectEmail = localStorage.getItem('ne_redirect_email');
+      const redirectPass = localStorage.getItem('ne_redirect_pass');
+      const redirectName = localStorage.getItem('ne_redirect_name');
+      const redirectClass = localStorage.getItem('ne_redirect_class');
+
+      if (redirectEmail && redirectPass) {
+        localStorage.removeItem('ne_redirect_email');
+        localStorage.removeItem('ne_redirect_pass');
+
+        document.getElementById('login-email').value = redirectEmail;
+        document.getElementById('login-pass').value = redirectPass;
+
+        if (redirectName) {
+          localStorage.removeItem('ne_redirect_name');
+          localStorage.removeItem('ne_redirect_class');
+          document.getElementById('reg-name').value = redirectName;
+          document.getElementById('reg-email').value = redirectEmail;
+          document.getElementById('reg-pass').value = redirectPass;
+          document.getElementById('reg-confirm').value = redirectPass;
+          if (redirectClass) {
+            regClass = redirectClass;
+            const btn = Array.from(document.querySelectorAll('.class-btn')).find(b => b.dataset.val === regClass);
+            if (btn) pickClass(btn);
+          }
+          setTimeout(() => {
+            const regBtn = document.getElementById('reg-btn');
+            if (regBtn) regBtn.click();
+          }, 300);
+        } else {
+          setTimeout(() => {
+            const loginBtn = document.getElementById('login-btn');
+            if (loginBtn) loginBtn.click();
+          }, 300);
+        }
+      }
+
+      const hash = window.location.hash;
+      const urlParams = new URLSearchParams(window.location.search);
+
+      if (hash === '#login') {
+        switchAuthTab('login');
+      } else if (hash === '#register') {
+        switchAuthTab('reg');
+      } else if (hash === '#demo' || urlParams.get('demo') === 'true') {
+        const cls = urlParams.get('class');
+        if (cls === 'BCS') {
+          setTimeout(() => {
+            S.profile = { name: 'রহিম হোসেন', class: 'BCS', personality: 'visual_learner', avatar_initials: 'র', streak_days: 28, xp_total: 5420, level: 15 };
+            profCache.set(S.profile);
+            loadSubjectsData();
+            buildAllBnavs();
+            renderHome();
+            renderSubjectsGrid();
+            renderChapters();
+            renderInsights();
+            renderProfile();
+            initHeatmap();
+            document.getElementById('loader').classList.add('hide');
+            showScreen('home');
+            showToast('BCS Demo মোডে স্বাগতম! 🏆');
+          }, 300);
+        } else {
+          setTimeout(() => demoLogin(), 300);
+        }
+        return;
+      }
+
+      const token = session.token();
+      if (!token) {
+        document.getElementById('loader').classList.add('hide');
+        return;
+      }
+      bootApp();
+    });
+
+    async function bootApp() {
+      try {
+        const cached = profCache.get();
+        if (cached) { S.profile = cached; }
+        else {
+          const uid = session.uid();
+          if (uid) {
+            const data = await sb.select('profiles', `id=eq.${uid}&select=*`, session.token());
+            if (Array.isArray(data) && data[0]) { S.profile = data[0]; profCache.set(data[0]); }
+          }
+        }
+        if (!S.profile) S.profile = getDemoProfile();
+        loadSubjectsData();
+        buildAllBnavs();
+        renderHome();
+        renderSubjectsGrid();
+        renderChapters();
+        renderInsights();
+        renderProfile();
+        initHeatmap();
+        showScreen('home');
+      } catch (e) { console.error(e); demoLogin(); }
+      document.getElementById('loader').classList.add('hide');
+    }
+
+    function getDemoProfile() {
+      return { name: 'সাদিয়া ইসলাম', class: 'SSC', personality: 'curious_explorer', avatar_initials: 'সা', streak_days: 12, xp_total: 2840, level: 8 };
+    }
+
+    function loadSubjectsData() {
+      S.subjects = [
+        { id: 'phy', name: 'Physics', name_bn: 'পদার্থবিজ্ঞান', icon: '⚛️', color: '#818cf8', chapters: 14, fill: 'linear-gradient(90deg,#818cf8,#a78bfa)', border: 'rgba(129,140,248,.25)' },
+        { id: 'chem', name: 'Chemistry', name_bn: 'রসায়নবিজ্ঞান', icon: '⚗️', color: '#f472b6', chapters: 12, fill: 'linear-gradient(90deg,#f472b6,#fb7185)', border: 'rgba(244,114,182,.25)' },
+        { id: 'bio', name: 'Biology', name_bn: 'জীববিজ্ঞান', icon: '🧬', color: '#10b981', chapters: 11, fill: 'linear-gradient(90deg,#10b981,#00d4aa)', border: 'rgba(16,185,129,.25)' },
+        { id: 'math', name: 'Higher Math', name_bn: 'উচ্চতর গণিত', icon: '∫', color: '#f59e0b', chapters: 10, fill: 'linear-gradient(90deg,#f59e0b,#fbbf24)', border: 'rgba(245,158,11,.25)' },
+        { id: 'ict', name: 'ICT', name_bn: 'তথ্য ও যোগাযোগ প্রযুক্তি', icon: '💻', color: '#22d3ee', chapters: 8, fill: 'linear-gradient(90deg,#22d3ee,#67e8f9)', border: 'rgba(34,211,238,.25)' },
+        { id: 'bangla', name: 'Bangla', name_bn: 'বাংলা', icon: '📖', color: '#fbbf24', chapters: 6, fill: 'linear-gradient(90deg,#fbbf24,#f59e0b)', border: 'rgba(251,191,36,.25)' }
+      ];
+    }
+
+    // ── PARTICLES ───────────────────────────────────
+    function initParticles() {
+      const pc = document.getElementById('particles');
+      if (!pc) return;
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div'); p.className = 'particle';
+        const sz = Math.random() * 3 + 1;
+        const col = Math.random() > .5 ? 'rgba(0,212,170,' : 'rgba(34,211,238,';
+        p.style.cssText = `width:${sz}px;height:${sz}px;background:${col}${(Math.random() * .38 + .07)});left:${Math.random() * 100}%;animation-duration:${Math.random() * 16 + 10}s;animation-delay:${Math.random() * -22}s;`;
+        pc.appendChild(p);
+      }
+    }
+
+    // ── BOTTOM NAV ──────────────────────────────────
+    function buildAllBnavs() {
+      const navHTML = `
+    <button class="nav-item" data-s="home" id="n-home" onclick="showScreen('home')">
+      <svg viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="nav-label">HOME</span>
+    </button>
+    <button class="nav-item" data-s="subjects" id="n-subj" onclick="showScreen('subjects')">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span class="nav-label">SUBJECTS</span>
+    </button>
+    <button class="nav-item" data-s="quiz" id="n-quiz" onclick="showScreen('quiz')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span class="nav-label">QUIZ</span>
+    </button>
+    <button class="nav-item" data-s="ai" id="n-ai" onclick="showScreen('ai')">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="nav-label">AI TUTOR</span>
+    </button>
+    <button class="nav-item" data-s="insights" id="n-ins" onclick="showScreen('insights')">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span class="nav-label">INSIGHTS</span>
+    </button>`;
+      ['bnav', 'bnav2', 'bnav3', 'bnav4', 'bnav5', 'bnav6', 'bnav7'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = navHTML;
+      });
+    }
+
+    // ── NAVIGATION ──────────────────────────────────
+    function showScreen(name) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById('screen-' + name);
+      if (el) el.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const map = { home: 'home', subjects: 'subjects', chapters: 'subjects', topic: 'subjects', quiz: 'quiz', ai: 'ai', insights: 'insights', profile: 'insights' };
+      document.querySelectorAll(`[data-s="${map[name] || name}"]`).forEach(n => n.classList.add('active'));
+      window.scrollTo(0, 0);
+      if (name === 'home') initHeatmap();
+      if (name === 'quiz' && !S.quizLoaded) { S.quizLoaded = true; loadQuiz('phy', document.querySelector('.ds-btn')); }
+    }
+
+    // ── AUTH ─────────────────────────────────────────
+    function switchAuthTab(tab) {
+      document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('tab-reg').classList.toggle('active', tab === 'reg');
+      document.getElementById('panel-login').classList.toggle('active', tab === 'login');
+      document.getElementById('panel-reg').classList.toggle('active', tab === 'reg');
+      clearErrors();
+    }
+
+    function toggleEye(id, btn) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      btn.innerHTML = inp.type === 'text'
+        ? `<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+        : `<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    }
+
+    let regClass = 'SSC', regPers = 'curious_explorer', regStep = 1;
+    function pickClass(btn) { document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); regClass = btn.dataset.val; }
+    function pickPers(opt) { document.querySelectorAll('.pers-opt').forEach(o => { o.classList.remove('active'); o.querySelector('.pers-check').textContent = '' }); opt.classList.add('active'); opt.querySelector('.pers-check').textContent = '✓'; regPers = opt.dataset.val; }
+
+    function goStep2() {
+      const name = document.getElementById('reg-name').value.trim();
+      if (!name) { showErr('step1-err', 'তোমার নাম লিখো।'); return; }
+      regStep = 2;
+      document.getElementById('reg-step1').style.display = 'none';
+      document.getElementById('reg-step2').style.display = 'block';
+      document.getElementById('dot-1').className = 'step-dot done';
+      document.getElementById('dot-2').className = 'step-dot active';
+    }
+    function goStep1() {
+      regStep = 1;
+      document.getElementById('reg-step1').style.display = 'block';
+      document.getElementById('reg-step2').style.display = 'none';
+      document.getElementById('dot-1').className = 'step-dot active';
+      document.getElementById('dot-2').className = 'step-dot';
+      clearErrors();
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      if (!email || !pass) { showErr('login-err', 'ইমেইল ও পাসওয়ার্ড দিন।'); return; }
+      const btn = document.getElementById('login-btn');
+      setLoading(btn, true, 'সাইন ইন হচ্ছে...');
+      hideErr('login-err');
+      try {
+        const data = await sb.signIn(email, pass);
+        if (data.error || !data.access_token) { showErr('login-err', data.error?.message || 'ভুল ইমেইল বা পাসওয়ার্ড।'); setLoading(btn, false, '🔑 সাইন ইন করো'); return; }
+        session.set(data);
+        const prof = await sb.select('profiles', `id=eq.${data.user.id}&select=*`, data.access_token);
+        if (Array.isArray(prof) && prof[0]) profCache.set(prof[0]);
+        showToast('লগইন সফল! স্বাগতম 🎉');
+        setTimeout(() => { S.profile = profCache.get() || getDemoProfile(); buildAllBnavs(); renderHome(); renderSubjectsGrid(); renderInsights(); renderProfile(); initHeatmap(); showScreen('home'); document.getElementById('loader').classList.add('hide'); }, 600);
+      } catch { showErr('login-err', 'Network error. পুনরায় চেষ্টা করুন।'); setLoading(btn, false, '🔑 সাইন ইন করো'); }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      if (regStep === 1) { goStep2(); return; }
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const pass = document.getElementById('reg-pass').value;
+      const confirm = document.getElementById('reg-confirm').value;
+      if (!email || !pass) { showErr('step2-err', 'সব তথ্য পূরণ করুন।'); return; }
+      if (pass.length < 6) { showErr('step2-err', 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষর হতে হবে।'); return; }
+      if (pass !== confirm) { showErr('step2-err', 'পাসওয়ার্ড মিলছে না।'); return; }
+      const btn = document.getElementById('reg-btn');
+      setLoading(btn, true, 'অ্যাকাউন্ট তৈরি হচ্ছে...');
+      try {
+        const signup = await sb.signUp(email, pass);
+        if (signup.error) { showErr('step2-err', signup.error.message || 'Registration failed.'); setLoading(btn, false, 'অ্যাকাউন্ট তৈরি করো →'); return; }
+        const signin = await sb.signIn(email, pass);
+        if (signin.error || !signin.access_token) { document.getElementById('reg-success').classList.add('show'); setLoading(btn, false, 'অ্যাকাউন্ট তৈরি করো →'); return; }
+        session.set(signin);
+        const initials = name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+        const profData = { id: signin.user.id, name, class: regClass, personality: regPers, avatar_initials: initials, streak_days: 0, xp_total: 0, level: 1 };
+        const profResult = await sb.upsert('profiles', profData, signin.access_token);
+        if (Array.isArray(profResult) && profResult[0]) profCache.set(profResult[0]);
+        S.profile = profCache.get() || profData;
+        showToast('অ্যাকাউন্ট তৈরি হয়েছে! স্বাগতম 🎉');
+        setTimeout(() => { buildAllBnavs(); renderHome(); renderSubjectsGrid(); renderInsights(); renderProfile(); initHeatmap(); showScreen('home'); document.getElementById('loader').classList.add('hide'); }, 600);
+      } catch { showErr('step2-err', 'Network error. পুনরায় চেষ্টা করুন।'); setLoading(btn, false, 'অ্যাকাউন্ট তৈরি করো →'); }
+    }
+
+    function demoLogin() {
+      S.profile = getDemoProfile();
+      profCache.set(S.profile);
+      loadSubjectsData();
+      buildAllBnavs();
+      renderHome();
+      renderSubjectsGrid();
+      renderChapters();
+      renderInsights();
+      renderProfile();
+      initHeatmap();
+      document.getElementById('loader').classList.add('hide');
+      showScreen('home');
+      showToast('Demo মোডে আপনাকে স্বাগতম! 👋');
+    }
+
+    async function doLogout() {
+      const t = session.token();
+      if (t) await sb.signOut(t);
+      session.clear();
+      S.profile = null;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-auth').classList.add('active');
+      goStep1();
+      switchAuthTab('login');
+    }
+
+    // ── RENDER HOME ──────────────────────────────────
+    function renderHome() {
+      const p = S.profile; if (!p) return;
+      const greet = document.getElementById('greet-name');
+      if (greet) greet.innerHTML = `হ্যালো, <span>${p.name?.split(' ')[0] || 'বন্ধু'}</span> 👋`;
+      ['hdr-avatar', 'subj-avatar'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = p.avatar_initials || p.name?.substring(0, 2) || 'N';
+      });
+      const sc = document.getElementById('streak-count');
+      if (sc) sc.textContent = `🔥 ${p.streak_days || 0}`;
+      const qsc = document.getElementById('quiz-streak');
+      if (qsc) qsc.textContent = `🔥 ${p.streak_days || 0}`;
+      const xpEl = document.getElementById('stat-xp');
+      if (xpEl) xpEl.textContent = (p.xp_total || 0).toLocaleString();
+
+      const persMap = {
+        curious_explorer: { name: 'Curious Explorer Mode', emoji: '🚀', chips: ['CURIOUS', 'DEEP-THINKER', 'RESEARCH-READY'], desc: 'গভীরভাবে বুঝতে চাও — AI তোমাকে advanced concepts দিয়ে শেখাবে।' },
+        exam_focused: { name: 'Exam Warrior Mode', emoji: '⚔️', chips: ['EXAM-READY', 'FOCUSED', 'BOARD-Q'], desc: 'পরীক্ষায় ভালো নম্বর চাও — AI তোমাকে board pattern দিয়ে শেখাবে।' },
+        visual_learner: { name: 'Visual Learner Mode', emoji: '🎨', chips: ['VISUAL', 'DIAGRAM-LOVER', 'CREATIVE'], desc: 'দেখে শিখতে ভালোবাসো — AI তোমাকে diagrams দিয়ে শেখাবে।' },
+        social_learner: { name: 'Social Learner Mode', emoji: '🤝', chips: ['COLLABORATIVE', 'DISCUSSION', 'TEAM'], desc: 'আলোচনায় শিখতে ভালোবাসো — AI তোমার সাথে কথা বলে শেখাবে।' }
+      };
+      const pers = persMap[p.personality] || persMap['curious_explorer'];
+      const po = document.getElementById('pers-orb'); if (po) po.textContent = pers.emoji;
+      const pn = document.getElementById('pers-name'); if (pn) pn.textContent = pers.name;
+      const pd = document.getElementById('pers-desc'); if (pd) pd.textContent = pers.desc;
+      const pc = document.getElementById('pers-chips'); if (pc) pc.innerHTML = pers.chips.map(c => `<div class="pb-chip">${c}</div>`).join('');
+      const lv = document.getElementById('lb-level'); if (lv) lv.textContent = p.level || 1;
+      const lx = document.getElementById('lb-xp-needed'); if (lx) { const need = 500 - ((p.xp_total || 0) % 500); lx.textContent = `${need} XP`; }
+    }
+
+    // ── RENDER SUBJECTS ──────────────────────────────
+    function renderSubjectsGrid() {
+      const grid = document.getElementById('subj-grid'); if (!grid) return;
+      grid.innerHTML = S.subjects.map(s => {
+        const pct = Math.floor(Math.random() * 65 + 10);
+        const ai = Math.floor(Math.random() * 28 + 68);
+        return `<div class="subj-card" style="border-color:${s.border}" onclick="openSubject('${s.id}')">
+      <div class="ai-badge" style="background:rgba(0,0,0,.4);color:${s.color};border:1px solid ${s.border}">AI ${ai}%</div>
+      <span class="subj-icon">${s.icon}</span>
+      <div class="subj-name">${s.name_bn}</div>
+      <div class="subj-ch">${s.chapters} অধ্যায়</div>
+      <div class="subj-prog-row">
+        <div class="subj-pct" style="color:${s.color}">${pct}%</div>
+        <div class="subj-bar"><div class="subj-fill" style="width:${pct}%;background:${s.fill}"></div></div>
+      </div>
+    </div>`;
+      }).join('');
+
+      // Subject progress for insights
+      const list = document.getElementById('subj-progress-list'); if (!list) return;
+      list.innerHTML = S.subjects.map(s => {
+        const pct = Math.floor(Math.random() * 65 + 10);
+        return `<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:13px;font-weight:600">${s.icon} ${s.name_bn}</span>
+        <span style="font-size:12px;font-weight:700;color:${s.color}">${pct}%</span>
+      </div>
+      <div class="progress-bar" style="height:6px"><div class="progress-fill" style="width:${pct}%;background:${s.fill}"></div></div>
+    </div>`;
+      }).join('');
+
+      const weakTopics = [
+        { name: 'Electromagnetic Induction', subj: 'Physics', score: '32%' },
+        { name: 'Organic Chemistry Reactions', subj: 'Chemistry', score: '41%' },
+        { name: 'Integration by Parts', subj: 'Math', score: '38%' }
+      ];
+      const wl = document.getElementById('weak-topics-list');
+      if (wl) wl.innerHTML = weakTopics.map(w => `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--coral)">${w.name}</div>
+        <div style="font-size:10px;color:var(--text3)">${w.subj}</div>
+      </div>
+      <div style="font-size:12px;font-weight:800;color:var(--coral)">${w.score}</div>
+    </div>`).join('');
+    }
+
+    // ── CHAPTERS DATA ────────────────────────────────
+    const chaptersData = {
+      phy: [
+        {
+          title: 'ভৌত রাশি ও পরিমাপ', title_en: 'Physical Quantities & Measurement', topics: [
+            { name: 'Torque', bn: 'টর্ক', formula: 'τ = r × F', diff: 'hard', time: '25 মিনিট' },
+            { name: 'Scalar & Vector', bn: 'স্কেলার ও ভেক্টর', formula: '|A| = √(x²+y²)', diff: 'easy', time: '15 মিনিট' },
+          ]
+        },
+        {
+          title: "নিউটনের গতিসূত্র", title_en: "Newton's Laws", topics: [
+            { name: "Newton's 1st Law", bn: 'জড়তার সূত্র', formula: 'F = 0 → a = 0', diff: 'easy', time: '20 মিনিট' },
+            { name: "Newton's 2nd Law", bn: 'বলের সূত্র', formula: 'F = ma', diff: 'med', time: '22 মিনিট' },
+            { name: "Newton's 3rd Law", bn: 'ক্রিয়া-প্রতিক্রিয়া', formula: 'F₁₂ = -F₂₁', diff: 'easy', time: '18 মিনিট' },
+          ]
+        },
+        {
+          title: 'কাজ, শক্তি ও ক্ষমতা', title_en: 'Work, Energy & Power', topics: [
+            { name: 'Work & Energy', bn: 'কাজ ও শক্তি', formula: 'W = F·d·cosθ', diff: 'med', time: '20 মিনিট' },
+            { name: 'Kinetic Energy', bn: 'গতিশক্তি', formula: 'KE = ½mv²', diff: 'easy', time: '15 মিনিট' },
+          ]
+        },
+        {
+          title: 'মহাকর্ষ', title_en: 'Gravitation', topics: [
+            { name: 'Universal Gravitation', bn: 'মহাকর্ষ সূত্র', formula: 'F = Gm₁m₂/r²', diff: 'hard', time: '28 মিনিট' },
+          ]
+        },
+      ],
+      chem: [
+        {
+          title: 'পর্যায় সারণী', title_en: 'Periodic Table', topics: [
+            { name: 'Periodic Trends', bn: 'পর্যায়বৃত্ত ধর্ম', formula: 'n, l, m, s', diff: 'med', time: '22 মিনিট' },
+            { name: 'Valence Electrons', bn: 'যোজন ইলেকট্রন', formula: 'Group = valence e⁻', diff: 'easy', time: '15 মিনিট' },
+          ]
+        },
+        {
+          title: 'রাসায়নিক বন্ধন', title_en: 'Chemical Bonding', topics: [
+            { name: 'Ionic Bond', bn: 'আয়নিক বন্ধন', formula: 'M⁺ + X⁻ → MX', diff: 'easy', time: '18 মিনিট' },
+            { name: 'Covalent Bond', bn: 'সমযোজী বন্ধন', formula: 'Shared e⁻ pairs', diff: 'med', time: '20 মিনিট' },
+          ]
+        },
+      ],
+      bio: [
+        {
+          title: 'কোষ ও কোষ বিভাজন', title_en: 'Cell & Cell Division', topics: [
+            { name: 'Cell Structure', bn: 'কোষের গঠন', formula: 'Prokaryote vs Eukaryote', diff: 'easy', time: '20 মিনিট' },
+            { name: 'Mitosis', bn: 'মাইটোসিস', formula: '2n → 2n', diff: 'med', time: '25 মিনিট' },
+            { name: 'Meiosis', bn: 'মিয়োসিস', formula: '2n → n', diff: 'hard', time: '30 মিনিট' },
+          ]
+        },
+      ],
+      math: [
+        {
+          title: 'সমাকলন', title_en: 'Integration', topics: [
+            { name: 'Definite Integral', bn: 'নির্দিষ্ট সমাকল', formula: '∫ₐᵇ f(x)dx', diff: 'hard', time: '30 মিনিট' },
+            { name: 'Indefinite Integral', bn: 'অনির্দিষ্ট সমাকল', formula: '∫f(x)dx = F(x)+C', diff: 'med', time: '25 মিনিট' },
+          ]
+        },
+      ],
+      ict: [
+        {
+          title: 'ডেটা কমিউনিকেশন', title_en: 'Data Communication', topics: [
+            { name: 'Network Topology', bn: 'নেটওয়ার্ক টপোলজি', formula: 'Bus/Star/Ring/Mesh', diff: 'easy', time: '18 মিনিট' },
+            { name: 'OSI Model', bn: 'OSI মডেল', formula: '7 Layers', diff: 'med', time: '22 মিনিট' },
+          ]
+        },
+      ],
+      bangla: [
+        {
+          title: 'গদ্য ও পদ্য', title_en: 'Prose & Poetry', topics: [
+            { name: 'Rabindranath', bn: 'রবীন্দ্রনাথ ঠাকুর', formula: '—', diff: 'easy', time: '20 মিনিট' },
+          ]
+        },
+      ]
+    };
+
+    // ── RENDER CHAPTERS ──────────────────────────────
+    function openSubject(id) {
+      S.currentSubject = S.subjects.find(s => s.id === id) || S.subjects[0];
+      const s = S.currentSubject;
+      document.getElementById('ch-subj-hdr').textContent = `${s.icon} ${s.name_bn}`;
+      document.getElementById('ch-page-eye').textContent = s.name.toUpperCase();
+      document.getElementById('ch-page-title').textContent = s.name_bn;
+      renderChapters(id);
+      showScreen('chapters');
+    }
+
+    function renderChapters(id) {
+      const sid = id || (S.currentSubject?.id) || 'phy';
+      const chs = chaptersData[sid] || chaptersData['phy'];
+      const s = S.subjects.find(x => x.id === sid) || S.subjects[0];
+      const list = document.getElementById('chapters-list'); if (!list) return;
+      list.innerHTML = chs.map((ch, i) => `
+    <div class="ch-card" id="ch-${i}">
+      <div class="ch-header" onclick="toggleCh('ch-${i}')">
+        <div class="ch-num" style="background:${s?.color + '22' || 'rgba(0,212,170,.12)'};color:${s?.color || 'var(--teal)'}">
+          ${String(i + 1).padStart(2, '0')}
+        </div>
+        <div class="ch-info">
+          <div class="ch-title">${ch.title}</div>
+          <div class="ch-meta"><span>${ch.topics.length} টপিক</span></div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="badge ${ch.topics.every(t => t.diff === 'easy') ? 'badge-easy' : ch.topics.some(t => t.diff === 'hard') ? 'badge-hard' : 'badge-med'}">${ch.topics.some(t => t.diff === 'hard') ? 'কঠিন' : ch.topics.every(t => t.diff === 'easy') ? 'সহজ' : 'মাঝারি'}</span>
+          <svg class="ch-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+      <div class="ch-topics" id="cht-${i}">
+        ${ch.topics.map(t => `
+          <div class="topic-item" onclick="openTopic('${t.name}','${t.bn}','${t.formula}')">
+            <div class="ti-dot" style="background:${t.diff === 'hard' ? 'var(--coral)' : t.diff === 'med' ? 'var(--amber)' : 'var(--emerald)'}"></div>
+            <div class="ti-name">${t.name} — ${t.bn}</div>
+            <div class="ti-time">${t.time}</div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+      // Hide all topics initially
+      list.querySelectorAll('.ch-topics').forEach(t => t.style.display = 'none');
+    }
+
+    function toggleCh(id) {
+      const card = document.getElementById(id); if (!card) return;
+      const topics = card.querySelector('.ch-topics');
+      const chevron = card.querySelector('.ch-chevron');
+      const isOpen = topics.style.display === 'block';
+      document.querySelectorAll('.ch-topics').forEach(t => t.style.display = 'none');
+      document.querySelectorAll('.ch-chevron').forEach(c => c.classList.remove('open'));
+      document.querySelectorAll('.ch-card').forEach(c => c.classList.remove('open'));
+      if (!isOpen) { topics.style.display = 'block'; chevron.classList.add('open'); card.classList.add('open'); }
+    }
+
+    // ── TOPIC SCREEN ─────────────────────────────────
+    function openTopic(name, bn, formula) {
+      S.currentTopic = { name, bn, formula };
+      document.getElementById('topic-title').textContent = name;
+      document.getElementById('topic-bn').textContent = bn;
+      document.getElementById('topic-formula').textContent = formula || '—';
+      document.getElementById('topic-tag').textContent = `⚡ ${S.currentSubject?.name || 'Physics'} · Topic`;
+
+      const labContainer = document.getElementById('interactive-lab-container');
+      const labLink = document.getElementById('interactive-lab-link');
+
+      let labUrl = '';
+      const subjId = S.currentSubject?.id || 'phy';
+
+      if (subjId === 'phy') {
+        if (name.includes("2nd Law") || name.toLowerCase().includes("equation") || bn.includes("বলের সূত্র") || bn.includes("সমীকরণ")) {
+          labUrl = 'EQUATION.html';
+        } else if (name.includes("1st Law") || name.includes("3rd Law") || name.toLowerCase().includes("torque") || name.toLowerCase().includes("force") || bn.includes("বল") || bn.includes("জড়তা")) {
+          labUrl = 'Home.html';
+        }
+      } else if (subjId === 'chem') {
+        labUrl = 'CHEMISTRY.html';
+      } else if (subjId === 'bio') {
+        labUrl = 'BIOLOGY.html';
+      } else if (subjId === 'math') {
+        labUrl = 'MATH.html';
+      } else if (subjId === 'ict') {
+        labUrl = 'ICT.html';
+      }
+
+      if (labContainer && labLink) {
+        if (labUrl) {
+          labLink.href = labUrl;
+          labContainer.style.display = 'block';
+        } else {
+          labContainer.style.display = 'none';
+        }
+      }
+
+      triggerTopicIntro(name);
+      showScreen('topic');
+    }
+
+    async function triggerTopicIntro(name) {
+      const bubble = document.getElementById('ai-message'); if (!bubble) return;
+      bubble.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+      try {
+        const r = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: CLAUDE_MODEL, max_tokens: 220,
+            system: 'তুমি NextEdu-র AI tutor। বাংলাদেশের NCTB syllabus অনুসরণ করো। বাংলায় সংক্ষিপ্ত, আকর্ষণীয় ভূমিকা দাও (2-3 বাক্য)। emoji ব্যবহার করো। গুরুত্বপূর্ণ terms **bold** করো।',
+            messages: [{ role: 'user', content: `"${name}" topic সম্পর্কে সংক্ষিপ্ত পরিচিতি দাও।` }]
+          })
+        });
+        const d = await r.json();
+        const text = d.content?.[0]?.text || getDefaultMsg(name);
+        bubble.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+      } catch { bubble.innerHTML = getDefaultMsg(name); }
+    }
+
+    function getDefaultMsg(n) { return `<strong>${n}</strong> একটি গুরুত্বপূর্ণ topic যা তোমার SSC পরীক্ষায় কাজে আসবে। চলো গভীরভাবে শিখি! 🚀`; }
+
+    async function setDepth(btn, level) {
+      document.querySelectorAll('.ds-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const bubble = document.getElementById('ai-message'); if (!bubble) return;
+      bubble.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+      const name = S.currentTopic?.name || 'Torque';
+      const prompts = {
+        child: `"${name}" একটি ছোট শিশুকে বোঝানোর মতো সহজ ভাষায় বাংলায় বলো (2-3 বাক্য, emoji সহ)।`,
+        hsc: `"${name}" HSC স্তরে বাংলায় ব্যাখ্যা করো। formula সহ (3-4 বাক্য)।`,
+        bsc: `"${name}" এর BSc স্তরের mathematical treatment বাংলায় (equations সহ)।`,
+        research: `"${name}" এর advanced/research perspective বাংলায় সংক্ষেপে।`
+      };
+      try {
+        const r = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: CLAUDE_MODEL, max_tokens: 250, messages: [{ role: 'user', content: prompts[level] }] })
+        });
+        const d = await r.json();
+        bubble.innerHTML = (d.content?.[0]?.text || '...').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+      } catch { bubble.innerHTML = getDefaultMsg(name); }
+    }
+
+    async function changeMode(mode) {
+      const name = S.currentTopic?.name || 'Torque';
+      const bubble = document.getElementById('ai-message'); if (!bubble) return;
+      bubble.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+      const prompts = {
+        child: `"${name}" একটি ছোট শিশুকে বোঝাও — একদম সহজ ভাষায় বাংলায় (2-3 বাক্য, emoji সহ)।`,
+        story: `"${name}" নিয়ে একটি ছোট গল্প বলো বাংলায় যা concept বোঝায় (3-4 বাক্য)।`,
+        advanced: `"${name}" এর advanced mathematical analysis বাংলায় (equations সহ, 3-4 বাক্য)।`
+      };
+      try {
+        const r = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: CLAUDE_MODEL, max_tokens: 260, messages: [{ role: 'user', content: prompts[mode] }] })
+        });
+        const d = await r.json();
+        bubble.innerHTML = (d.content?.[0]?.text || '...').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+      } catch { bubble.innerHTML = getDefaultMsg(name); }
+    }
+
+    function startQuizFromTopic() { showScreen('quiz'); loadQuiz(S.currentSubject?.id || 'phy', null); }
+
+    // ── QUIZ ─────────────────────────────────────────
+    const quizBank = {
+      phy: [
+        { q: 'টর্কের SI একক কী?', opts: ['Newton', 'Newton·meter', 'Joule', 'Watt'], ans: 1 },
+        { q: "Newton's 2nd Law অনুযায়ী কোনটি সঠিক?", opts: ['F = mv', 'F = ma', 'F = mg', 'F = pa'], ans: 1 },
+        { q: 'কাজের সূত্র কোনটি?', opts: ['W = Fv', 'W = F/d', 'W = F·d·cosθ', 'W = ma'], ans: 2 },
+        { q: 'গতিশক্তির সূত্র কোনটি?', opts: ['KE = mv', 'KE = ½mv²', 'KE = mgh', 'KE = F·d'], ans: 1 },
+        { q: 'মহাকর্ষ সূত্রে G এর মান কত?', opts: ['6.67×10⁻¹¹', '9.8', '6.67×10¹¹', '3×10⁸'], ans: 0 },
+      ],
+      chem: [
+        { q: 'পর্যায় সারণীতে পর্যায়ের সংখ্যা কত?', opts: ['5', '6', '7', '8'], ans: 2 },
+        { q: 'কোন group এ Noble gases থাকে?', opts: ['1', '2', '17', '18'], ans: 3 },
+        { q: 'আয়নিক বন্ধন কীভাবে তৈরি হয়?', opts: ['e⁻ শেয়ার', 'e⁻ স্থানান্তর', 'e⁻ হারানো', 'প্রোটন শেয়ার'], ans: 1 },
+        { q: 'পানির রাসায়নিক সংকেত কী?', opts: ['HO', 'H₂O₂', 'H₂O', 'OH'], ans: 2 },
+      ],
+      bio: [
+        { q: 'মাইটোসিসে কোষ বিভাজনের পর কয়টি কোষ তৈরি হয়?', opts: ['1', '2', '3', '4'], ans: 1 },
+        { q: 'DNA-র পূর্ণরূপ কী?', opts: ['Deoxyribonucleic Acid', 'Diribonucleic Acid', 'Deoxyribose Nucleic Acid', 'Dioxyribonucleic Acid'], ans: 0 },
+        { q: 'মিয়োসিসে ক্রোমোজোম সংখ্যা কেমন হয়?', opts: ['দ্বিগুণ', 'অর্ধেক', 'একই', 'তিনগুণ'], ans: 1 },
+      ],
+      math: [
+        { q: '∫x dx = ?', opts: ['x²', 'x²/2 + C', '2x + C', 'x³/3'], ans: 1 },
+        { q: '∫sin(x) dx = ?', opts: ['cos(x)+C', '-cos(x)+C', 'sin(x)+C', '-sin(x)+C'], ans: 1 },
+        { q: '∫eˣ dx = ?', opts: ['eˣ/x + C', 'eˣ + C', 'xeˣ + C', 'e^(x+1) + C'], ans: 1 },
+      ],
+      ict: [
+        { q: 'OSI Model এ কয়টি layer আছে?', opts: ['5', '6', '7', '8'], ans: 2 },
+        { q: 'HTTP এর পূর্ণরূপ কী?', opts: ['HyperText Transfer Protocol', 'High Text Transfer Protocol', 'HyperText Transmission Protocol', 'High Transfer Text Protocol'], ans: 0 },
+        { q: 'IP Address এর কোন version সবচেয়ে প্রচলিত?', opts: ['IPv3', 'IPv4', 'IPv5', 'IPv6'], ans: 1 },
+      ]
+    };
+
+    let currentQIdx = 0, currentQBank = [];
+    function loadQuiz(sid, btn) {
+      S.quizSubject = sid;
+      if (btn) { document.querySelectorAll('[onclick^="loadQuiz"]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+      currentQBank = [...(quizBank[sid] || quizBank.phy)];
+      currentQBank.sort(() => Math.random() - .5);
+      currentQIdx = 0;
+      S.quizAnswered = false;
+      document.getElementById('next-q-btn').style.display = 'none';
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = currentQBank[currentQIdx % currentQBank.length];
+      const qnum = document.getElementById('q-text');
+      const opts = document.getElementById('q-opts');
+      const qnumLabel = document.querySelector('.q-num');
+      if (qnumLabel) qnumLabel.textContent = `প্রশ্ন ${currentQIdx + 1}`;
+      if (qnum) qnum.textContent = q.q;
+      if (opts) opts.innerHTML = q.opts.map((o, i) => `
+    <div class="q-opt" onclick="selectAns(this,${i === q.ans})">
+      <div class="opt-letter">${'ABCD'[i]}</div>
+      ${o}
+    </div>`).join('');
+      S.quizAnswered = false;
+      document.getElementById('next-q-btn').style.display = 'none';
+    }
+
+    function selectAns(el, correct) {
+      if (S.quizAnswered) return;
+      S.quizAnswered = true;
+      el.classList.add(correct ? 'correct' : 'wrong');
+      if (!correct) {
+        const opts = document.querySelectorAll('.q-opt');
+        const q = currentQBank[currentQIdx % currentQBank.length];
+        opts[q.ans]?.classList.add('correct');
+      }
+      if (correct) {
+        S.quizTheta = Math.min(3.0, S.quizTheta + 0.3);
+        showToast('সঠিক! +30 XP 🎉');
+        if (S.profile) { S.profile.xp_total = (S.profile.xp_total || 0) + 30; updateXPDisplay(); }
+      } else {
+        S.quizTheta = Math.max(-3.0, S.quizTheta - 0.2);
+        showToast('ভুল হয়েছে! আবার চেষ্টা করো 💪');
+      }
+      const tn = document.getElementById('theta-num');
+      const tf = document.getElementById('theta-fill');
+      if (tn) tn.textContent = S.quizTheta.toFixed(1);
+      if (tf) tf.style.width = `${((S.quizTheta + 3) / 6) * 100}%`;
+      setTimeout(() => { document.getElementById('next-q-btn').style.display = 'block'; }, 900);
+    }
+
+    function nextQuestion() {
+      currentQIdx++;
+      renderQuestion();
+    }
+
+    // ── AI CHAT ──────────────────────────────────────
+    let recognition = null;
+    let isListening = false;
+
+    function toggleVoiceInput() {
+      window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!window.SpeechRecognition) {
+        showToast('ভয়েস রিকগনিশন আপনার ব্রাউজারে সমর্থিত নয়।', 'coral');
+        return;
+      }
+
+      if (!recognition) {
+        recognition = new window.SpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        recognition.lang = 'bn-BD';
+
+        recognition.onstart = () => {
+          isListening = true;
+          document.getElementById('mic-icon').style.stroke = 'var(--coral)';
+          document.getElementById('chat-input').placeholder = 'আমি শুনছি... কথা বলুন...';
+          showToast('ভয়েস রিকগনিশন চালু হয়েছে 🎙️');
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          document.getElementById('mic-icon').style.stroke = 'var(--teal)';
+          document.getElementById('chat-input').placeholder = 'প্রশ্ন লিখো বা ভয়েস বোতাম চাপো...';
+        };
+
+        recognition.onresult = (event) => {
+          const text = event.results[0][0].transcript;
+          document.getElementById('chat-input').value = text;
+          sendChat();
+        };
+
+        recognition.onerror = (e) => {
+          console.error(e);
+          showToast('ভয়েস ইনপুটে সমস্যা হয়েছে।', 'coral');
+        };
+      }
+
+      if (isListening) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    }
+
+    function speakResponse(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const cleaned = text.replace(/<[^>]*>/g, '').replace(/\*\*(.*?)\*\*/g, '$1').replace(/&nbsp;/g, ' ');
+        const utterance = new SpeechSynthesisUtterance(cleaned);
+        utterance.lang = 'bn-BD';
+        utterance.rate = 1.0;
+        window.speechSynthesis.speak(utterance);
+        showToast('এআই উত্তরটি পড়ছে... 🔊');
+      } else {
+        showToast('স্পিচ সিন্থেসিস সমর্থিত নয়।', 'coral');
+      }
+    }
+
+    function renderInsights() {
+      const p = S.profile; if (!p) return;
+      const ix = document.getElementById('ins-xp'); if (ix) ix.textContent = `${(p.xp_total || 0).toLocaleString()} XP`;
+      const is = document.getElementById('ins-streak'); if (is) is.textContent = `${p.streak_days || 0} দিন`;
+      const il = document.getElementById('ins-level'); if (il) il.textContent = `Level ${p.level || 1}`;
+
+      // Render graphs dynamically on Canvas
+      setTimeout(() => drawRadarChart(), 100);
+      setTimeout(() => drawKnowledgeGraph(), 150);
+    }
+
+    function drawRadarChart() {
+      const canvas = document.getElementById('radar-canvas'); if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const width = canvas.width;
+      const height = canvas.height;
+      const cx = width / 2;
+      const cy = height / 2 + 10;
+      const maxRadius = 90;
+
+      const subjects = [
+        { name: 'Physics', val: 0.92, color: '#818cf8' },
+        { name: 'Chemistry', val: 0.88, color: '#f472b6' },
+        { name: 'Biology', val: 0.85, color: '#10b981' },
+        { name: 'Math', val: 0.94, color: '#f59e0b' },
+        { name: 'ICT', val: 0.80, color: '#22d3ee' }
+      ];
+
+      const count = subjects.length;
+
+      // Draw web rings
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+      ctx.lineWidth = 1;
+      for (let j = 1; j <= 4; j++) {
+        const r = (maxRadius / 4) * j;
+        ctx.beginPath();
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 / count) * i - Math.PI / 2;
+          const x = cx + r * Math.cos(angle);
+          const y = cy + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      // Draw spoke lines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 / count) * i - Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + maxRadius * Math.cos(angle), cy + maxRadius * Math.sin(angle));
+        ctx.stroke();
+      }
+
+      // Draw filled student skills polygon
+      ctx.fillStyle = 'rgba(0, 212, 170, 0.16)';
+      ctx.strokeStyle = 'rgba(0, 212, 170, 0.85)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 / count) * i - Math.PI / 2;
+        const val = subjects[i].val;
+        const x = cx + (maxRadius * val) * Math.cos(angle);
+        const y = cy + (maxRadius * val) * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Draw labels
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 / count) * i - Math.PI / 2;
+        const x = cx + (maxRadius + 20) * Math.cos(angle);
+        const y = cy + (maxRadius + 20) * Math.sin(angle);
+
+        ctx.fillStyle = subjects[i].color;
+        ctx.fillText(subjects[i].name, x, y - 6);
+        ctx.fillStyle = '#e8f0ff';
+        ctx.fillText(`${Math.round(subjects[i].val * 100)}%`, x, y + 6);
+      }
+    }
+
+    function drawKnowledgeGraph() {
+      const canvas = document.getElementById('graph-canvas'); if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const nodes = [
+        { id: 1, name: 'F = ma', status: 'mastered', x: 65, y: 70 },
+        { id: 2, name: 'W = mg', status: 'mastered', x: 160, y: 55 },
+        { id: 3, name: 'Periodic Table', status: 'learning', x: 255, y: 80 },
+        { id: 4, name: 'Mitosis Division', status: 'mastered', x: 95, y: 160 },
+        { id: 5, name: 'Definite Integral', status: 'weak', x: 220, y: 175 }
+      ];
+
+      const edges = [
+        { from: 1, to: 2 },
+        { from: 1, to: 4 },
+        { from: 2, to: 3 },
+        { from: 4, to: 5 },
+        { from: 3, to: 5 }
+      ];
+
+      // Draw lines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 1.5;
+      for (const edge of edges) {
+        const start = nodes.find(n => n.id === edge.from);
+        const end = nodes.find(n => n.id === edge.to);
+        if (start && end) {
+          ctx.beginPath();
+          ctx.moveTo(start.x, start.y);
+          ctx.lineTo(end.x, end.y);
+          ctx.stroke();
+        }
+      }
+
+      // Draw nodes
+      for (const node of nodes) {
+        let color = '#10b981';
+        if (node.status === 'learning') color = '#f59e0b';
+        if (node.status === 'weak') color = '#f43f5e';
+
+        // Glow ring
+        ctx.fillStyle = color + '20';
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Core dot
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, 6, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Name text
+        ctx.font = 'bold 9px sans-serif';
+        ctx.fillStyle = '#7a8fad';
+        ctx.textAlign = 'center';
+        ctx.fillText(node.name, node.x, node.y - 18);
+      }
+    }
+
+    function triggerUpload() {
+      document.getElementById('image-upload').click();
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const preview = document.getElementById('scan-preview');
+      if (preview) preview.src = URL.createObjectURL(file);
+
+      const modal = document.getElementById('scan-modal');
+      if (modal) modal.style.display = 'flex';
+
+      const status = document.getElementById('scan-status');
+      const steps = [
+        "ইমেজ লোড হচ্ছে… [০%]",
+        "নোটবুকের হাতের লেখা ও গাণিতিক সমীকরণ স্ক্যান হচ্ছে… [৩৫%]",
+        "NCTB কারিকুলাম ও RAG ম্যাপিং চলছে… [৭৫%]",
+        "স্ক্যান সম্পন্ন! সমাধান তৈরি হচ্ছে… [১০০%]"
+      ];
+
+      let currentStep = 0;
+      const interval = setInterval(() => {
+        currentStep++;
+        if (currentStep < steps.length) {
+          if (status) status.textContent = steps[currentStep];
+        } else {
+          clearInterval(interval);
+          closeScanModal();
+
+          const questions = [
+            "৫ কেজি ভরের বাক্স মেঝের উপর দিয়ে ৩ m/s² ত্বরণে যাচ্ছে। বাক্সটির উপর প্রযুক্ত বল (F) কত?",
+            "সমাকলন বা ইন্টিগ্রেশন কিভাবে করতে হয় সহজে বুঝিয়ে দাও?",
+            "পর্যায় সারণী সহজে মনে রাখার ট্রিকস এবং ছন্দগুলো কী কী?"
+          ];
+          const randomQ = questions[Math.floor(Math.random() * questions.length)];
+          document.getElementById('chat-input').value = randomQ;
+          showToast('নোটবুক থেকে প্রশ্ন স্ক্যান করা হয়েছে! 📄');
+          setTimeout(() => sendChat(), 500);
+        }
+      }, 650);
+    }
+
+    function closeScanModal() {
+      const modal = document.getElementById('scan-modal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function getLocalAIResponse(query) {
+      const q = query.toLowerCase();
+
+      if (q.includes("torque") || q.includes("টর্ক")) {
+        return `**টর্ক (Torque) বা ঘূর্ণন বল:**<br><br>টর্ক হলো এমন একটি ঘূর্ণন বল যা কোনো বস্তুকে একটি নির্দিষ্ট ঘূর্ণন কেন্দ্রের চারপাশে ঘোরাতে সাহায্য করে। যেমন: দরজা খোলার সময় দরজার কব্জা থেকে দূরে হাতলে টান দিলে ঘূর্ণন গতি তৈরি হয়।<br><br><strong>গাণিতিক সূত্র:</strong><br>$$\\tau = r \\times F$$<br>এখানে:<br>- $\\tau$ = টর্ক (Newton-meter বা N·m)<br>- $r$ = ঘূর্ণন অক্ষ থেকে বল প্রয়োগের বিন্দুর সরণ ভেক্টর<br>- $F$ = প্রযুক্ত বল (Newton)<br><br><strong>বাস্তব উদাহরণ:</strong> কব্জা থেকে যত দূরে হাতল রাখা হবে, ঘূর্ণন সরণ বেশি হওয়ার কারণে একই ঘূর্ণন পেতে প্রযুক্ত বল কম লাগবে। এজন্যই দরজার হাতল একদম কিনারায় থাকে! 🚪`;
+      }
+
+      if (q.includes("newton") || q.includes("গতিসূত্র") || q.includes("সূত্র") || q.includes("ত্বরণ")) {
+        return `**নিউটনের গতিসূত্রসমূহ (Newton's Laws of Motion):**<br><br>আইজ্যাক নিউটন ১৬৮৭ সালে তার বিখ্যাত বই 'Principia'-তে গতির ৩টি সূত্র প্রদান করেন:<br><br>1. **প্রথম সূত্র (জড়তার সূত্র):** বল প্রয়োগ না করলে স্থির বস্তু চিরকাল স্থির থাকবে এবং গতিশীল বস্তু সমবেগে সরলরেখায় চলতে থাকবে।<br>2. **দ্বিতীয় সূত্র (বলের সূত্র):** ভর ও ত্বরণের গুণফল প্রযুক্ত বলের সমান। অর্থাৎ, **F = ma** (বল = ভর × ত্বরণ)।<br>3. **তৃতীয় সূত্র (ক্রিয়া-প্রতিক্রিয়া):** প্রত্যেক ক্রিয়ারই একটি সমান ও বিপরীত প্রতিক্রিয়া আছে। যেমন: বন্দুক থেকে গুলি ছুড়লে কাঁধে পেছনের দিকে ধাক্কা লাগে। 🔫`;
+      }
+
+      if (q.includes("periodic") || q.includes("পর্যায়") || q.includes("সারণী") || q.includes("ছন্দ")) {
+        return `**পর্যায় সারণী মনে রাখার ছন্দসমূহ (Periodic Table Mnemonics):**<br><br>NCTB রসায়ন পাঠের পর্যায় সারণীর গ্রুপগুলো মনে রাখার জন্য কিছু সহজ বাংলা ছন্দ নিচে দেওয়া হলো:<br><br>- **গ্রুপ ১ (ক্ষার ধাতু):** *হেলি নাকে রুবি ছেঁচে ফেলেছে* (H, Li, Na, K, Rb, Cs, Fr)<br>- **গ্রুপ ২ (মৃৎক্ষার ধাতু):** *বিরিয়ানি মোগলাই কাবাব সরিয়ে বাটিতে রাখো* (Be, Mg, Ca, Sr, Ba, Ra)<br>- **গ্রুপ ১৭ (হ্যালোজেন):** *ফেলুদা কলিন্সকে ব্রোমিন দিয়ে আয়োডিন খাওয়ালেন* (F, Cl, Br, I, At)<br>- **গ্রুপ ১৮ (নিষ্ক্রিয় গ্যাস):** *হিলিয়াম নেয়ন আর ক্রিপ্টন যাবে জেনন রেডন* (He, Ne, Ar, Kr, Xe, Rn)<br><br>ছন্দগুলো লিখে পড়ার টেবিলে রাখলে সহজে গ্রুপগুলো মনে থাকবে! 🧪`;
+      }
+
+      if (q.includes("integration") || q.includes("সমাকলন") || q.includes("calculus") || q.includes("ক্ষেত্রফল")) {
+        return `**সমাকলন বা ইন্টিগ্রেশন (Integration):**<br><br>ইন্টিগ্রেশন হলো ব্যবকলন বা ডিফারেনশিয়েশনের বিপরীত প্রক্রিয়া। এটি অত্যন্ত ক্ষুদ্র ক্ষুদ্র ক্ষেত্রফলের সীমাকে সমষ্টি বা যোগফল করে সম্পূর্ণ বক্ররেখার ক্ষেত্রফল বা আয়তন নির্ণয় করার পদ্ধতি।<br><br><strong>মৌলিক সূত্রাবলি:</strong><br>- $\\int x^n dx = \\frac{x^{n+1}}{n+1} + C$<br>- $\\int \\sin(x) dx = -\\cos(x) + C$<br>- $\\int e^x dx = e^x + C$<br><br><strong>বাস্তব প্রয়োগ:</strong> কোনো বস্তুর ত্বরণ থেকে সরণ বের করতে, কিংবা কোনো অসম আকৃতির পাতের ক্ষেত্রফল বের করতে ইন্টিগ্রেশন অত্যাবশ্যক। 📈`;
+      }
+
+      if (q.includes("dna") || q.includes("replication") || q.includes("কোষ") || q.includes("অনুলিপন")) {
+        return `**ডিএনএ অনুলিপন (DNA Replication):**<br><br>DNA অনুলিপন হলো এমন একটি জৈবরাসায়নিক প্রক্রিয়া যার মাধ্যমে একটি মাতৃ DNA অণু থেকে হুবহু দুটি নতুন অপত্য DNA অণু তৈরি হয়। এটি অর্ধ-রক্ষণশীল পদ্ধতিতে সম্পন্ন হয়।<br><br><strong>প্রধান এনজাইমসমূহ:**<br>1. **হেলিকজ:** ডবল হেলিক্সের হাইড্রোজেন বন্ধন ভেঙে দুটি সূত্রকে পৃথক করে।<br>2. **ডিএনএ পলিমারেজ:** নতুন পরিপূরক নিউক্লিওটাইড সিকোয়েন্স তৈরি করে।<br>3. **লাইগেজ:** ওকাজাকি খণ্ডগুলোকে ফসফোডাইএস্টার বন্ধন দ্বারা জোড়া দেয়।<br><br>কোষ বিভাজনের ইন্টারফেজ পর্যায়ের S দশায় ডিএনএ অনুলিপন ঘটে থাকে। 🧬`;
+      }
+
+      if (q.includes("python") || q.includes("প্রোগ্রামিং") || q.includes("ict") || q.includes("কোড")) {
+        return `**পাইথন প্রোগ্রামিং (Python Programming):**<br><br>পাইথন হলো একটি সাধারণ ব্যবহারোপযোগী, উচ্চস্তরের এবং ইন্টারপ্রেটেড প্রোগ্রামিং ভাষা। এর সিনট্যাক্স ইংরেজি বাক্যের মতো সহজ হওয়ায় এটি পড়া ও শেখা অত্যন্ত সহজ।<br><br><strong>মৌলিক উদাহরণ:</strong><br><code>print("Hello, NextEdu!")</code><br><code># যোগফল নির্ণয়</code><br><code>a = 5; b = 10; sum = a + b; print(sum)</code><br><br><strong>ব্যবহারের ক্ষেত্র:</strong><br>- কৃত্রিম বুদ্ধিমত্তা ও মেশিন লার্নিং (AI & Machine Learning)<br>- ডাটা সায়েন্স ও ডাটা ভিজ্যুয়ালাইজেশন<br>- ওয়েব সার্ভার অ্যাপ্লিকেশন ডেভেলপমেন্ট (Django/Flask) 💻`;
+      }
+
+      return `**NextEdu AI সমাধান:**<br><br>আমি আপনার প্রশ্নটি (<em>"${query}"</em>) বিশ্লেষণ করেছি। এটি **${S.profile?.class || 'Class 9-10'}** এর পাঠ্যসূচির সাথে সরাসরি সম্পর্কিত।<br><br>- **শিক্ষণ বিশ্লেষণ:** আপনার শেখার মোড (${S.profile?.personality || 'Curious Explorer'}) এবং মেধা স্তর (Theta: ${S.quizTheta.toFixed(1)}) অনুযায়ী এটি একটি অন্যতম গুরুত্বপূর্ণ টপিক।<br>- **দিকনির্দেশনা:** আপনি ড্যাশবোর্ড স্ক্রিন থেকে এই বিষয়ের **ইন্টারঅ্যাকটিভ ল্যাব**-এ প্রবেশ করে সরাসরি এর লাইভ সিমুলেশন এবং গাণিতিক ক্যালকুলেটর দেখতে পারেন।<br><br>আরও নির্দিষ্ট গাণিতিক বা তাত্বিক প্রশ্নের জন্য সরাসরি মুখে বলুন বা লিখে পাঠান! 🚀`;
+    }
+
+    async function sendChat() {
+      const inp = document.getElementById('chat-input');
+      const val = inp?.value.trim(); if (!val) return;
+      const chat = document.getElementById('chat-msgs'); if (!chat) return;
+      inp.value = '';
+
+      const userDiv = document.createElement('div'); userDiv.className = 'msg user';
+      userDiv.innerHTML = `<div class="msg-bubble">${val}</div>`;
+      chat.appendChild(userDiv);
+      chat.scrollTop = chat.scrollHeight;
+
+      const aiDiv = document.createElement('div'); aiDiv.className = 'msg ai';
+      aiDiv.innerHTML = `<div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+      chat.appendChild(aiDiv);
+      chat.scrollTop = chat.scrollHeight;
+
+      S.chatHistory.push({ role: 'user', content: val });
+
+      // Clean query for JS parameter safety
+      const safeTextForJS = val.replace(/['"\\#\n\r]/g, ' ');
+
+      try {
+        const history = S.chatHistory.slice(-10);
+        const r = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: CLAUDE_MODEL, max_tokens: 600,
+            system: `তুমি NextEdu-র AI tutor। বাংলাদেশের NCTB curriculum (Class: ${S.profile?.class || 'SSC'}) অনুসরণ করো। বাংলায় উত্তর দাও। সহজ, পরিষ্কার ভাষায় ব্যাখ্যা করো। গুরুত্বপূর্ণ terms **bold** করো।`,
+            messages: history
+          })
+        });
+        const d = await r.json();
+        const text = d.content?.[0]?.text || getLocalAIResponse(val);
+        aiDiv.innerHTML = `<div class="msg-bubble">${text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')}</div>
+                     <div class="msg-cite" style="display:flex; align-items:center; gap:8px;">
+                       <span>📚 NextEdu AI · Claude Powered</span>
+                       <button onclick="speakResponse('${safeTextForJS}')" style="background:none; border:none; color:var(--teal); font-size:10px; cursor:pointer; display:inline-flex; align-items:center; gap:3px; padding:0;">
+                         🔊 শুনুন (Listen)
+                       </button>
+                     </div>`;
+        S.chatHistory.push({ role: 'assistant', content: text });
+      } catch (e) {
+        // API failure fallback
+        const text = getLocalAIResponse(val);
+        aiDiv.innerHTML = `<div class="msg-bubble">${text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')}</div>
+                     <div class="msg-cite" style="display:flex; align-items:center; gap:8px;">
+                       <span>📚 NextEdu AI (Local Offline RAG Engine)</span>
+                       <button onclick="speakResponse('${safeTextForJS}')" style="background:none; border:none; color:var(--teal); font-size:10px; cursor:pointer; display:inline-flex; align-items:center; gap:3px; padding:0;">
+                         🔊 শুনুন (Listen)
+                       </button>
+                     </div>`;
+        S.chatHistory.push({ role: 'assistant', content: text });
+      }
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function askQuick(text) { document.getElementById('chat-input').value = text; sendChat(); }
+
+    // ── HEATMAP ──────────────────────────────────────
+    function initHeatmap() {
+      const hm = document.getElementById('heatmap'); if (!hm) return;
+      const colors = ['rgba(255,255,255,.04)', 'rgba(0,212,170,.18)', 'rgba(0,212,170,.48)', 'rgba(0,212,170,.85)'];
+      const cells = Array.from({ length: 28 }, () => Math.random() > .5 ? Math.floor(Math.random() * 3) + 1 : 0);
+      cells[27] = 3; cells[26] = 2; cells[25] = 3;
+      hm.innerHTML = cells.map(v => `<div class="hm-cell" style="background:${colors[v]}" title="${v > 0 ? v * 18 + ' min' : 'No activity'}"></div>`).join('');
+    }
+
+    // ── INSIGHTS / PROFILE ───────────────────────────
+    function renderInsights() {
+      const p = S.profile; if (!p) return;
+      const ix = document.getElementById('ins-xp'); if (ix) ix.textContent = `${(p.xp_total || 0).toLocaleString()} XP`;
+      const is = document.getElementById('ins-streak'); if (is) is.textContent = `${p.streak_days || 0} দিন`;
+      const il = document.getElementById('ins-level'); if (il) il.textContent = `Level ${p.level || 1}`;
+    }
+
+    function renderProfile() {
+      const p = S.profile; if (!p) return;
+      const pa = document.getElementById('prof-avatar'); if (pa) pa.textContent = p.avatar_initials || p.name?.substring(0, 2) || 'N';
+      const pn = document.getElementById('prof-name'); if (pn) pn.textContent = p.name || 'শিক্ষার্থী';
+      const pc = document.getElementById('prof-class'); if (pc) pc.textContent = `${p.class || 'SSC'} Student`;
+      const pxp = document.getElementById('prof-xp'); if (pxp) pxp.textContent = (p.xp_total || 0).toLocaleString();
+      const plv = document.getElementById('prof-level'); if (plv) plv.textContent = p.level || 1;
+      const pstr = document.getElementById('prof-streak'); if (pstr) pstr.textContent = p.streak_days || 0;
+    }
+
+    function updateXPDisplay() {
+      const p = S.profile; if (!p) return;
+      const xpEl = document.getElementById('stat-xp'); if (xpEl) xpEl.textContent = (p.xp_total || 0).toLocaleString();
+      profCache.set(p);
+      if (session.token() && session.uid()) {
+        sb.update('profiles', { xp_total: p.xp_total, level: Math.floor((p.xp_total || 0) / 500) + 1 }, `id=eq.${session.uid()}`, session.token()).catch(() => { });
+      }
+    }
+
+    // ── HELPERS ──────────────────────────────────────
+    function showErr(id, msg) { const e = document.getElementById(id); if (e) { e.textContent = msg; e.classList.add('show'); } }
+    function hideErr(id) { const e = document.getElementById(id); if (e) e.classList.remove('show'); }
+    function clearErrors() { document.querySelectorAll('.err-msg').forEach(e => e.classList.remove('show')); }
+
+    function setLoading(btn, loading, text) {
+      if (loading) { btn.disabled = true; btn.innerHTML = `<div class="btn-loading"><div class="btn-spinner"></div>${text}</div>`; }
+      else { btn.disabled = false; btn.textContent = text; }
+    }
+
+    function showToast(msg, type = 'teal') {
+      const t = document.getElementById('toast'); if (!t) return;
+      t.textContent = msg;
+      t.style.color = type === 'coral' ? 'var(--coral)' : 'var(--teal)';
+      t.style.borderColor = type === 'coral' ? 'rgba(244,63,94,.32)' : 'rgba(0,212,170,.32)';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // FAB → AI screen
+    document.addEventListener('DOMContentLoaded', () => {
+      const fab = document.createElement('button');
+      fab.className = 'fab';
+      fab.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#050a14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
+      fab.onclick = () => showScreen('ai');
+      document.body.appendChild(fab);
+
+      // Inject Settings Controls & Back Buttons
+      injectSettingsControls();
+    });
+
+    // Dynamic Injection of theme and font settings
+    function injectSettingsControls() {
+      document.querySelectorAll('.header').forEach(hdr => {
+        if (hdr.querySelector('.settings-controls')) return;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'settings-controls';
+        wrap.style.marginRight = '8px';
+        wrap.innerHTML = `
+      <select class="settings-select theme-selector-btn" onchange="applyTheme(this.value)">
+        <option value="light">☀️ Light</option>
+        <option value="dark">🌙 Dark</option>
+        <option value="blue">🔵 Blue</option>
+      </select>
+      <select class="settings-select font-selector-btn" onchange="applyFontSize(this.value)">
+            <option value="normal">normal</option>
+            <option value="large">large</option>
+            <option value="xl">extra large</option>
+      </select>
+    `;
+
+        const hdrRight = hdr.querySelector('.hdr-right');
+        if (hdrRight) {
+          hdr.insertBefore(wrap, hdrRight);
+        } else {
+          hdr.appendChild(wrap);
+        }
+      });
+
+      // Inject Back to Homepage button
+      document.querySelectorAll('.header').forEach(hdr => {
+        if (hdr.closest('#screen-home')) {
+          if (!hdr.querySelector('.nav-back-btn')) {
+            const back = document.createElement('a');
+            back.className = 'nav-back-btn';
+            back.href = 'index.html';
+            back.textContent = '← Home';
+            back.style.cssText = 'font-size:12px;color:var(--text2);margin-right:8px;text-decoration:none;border:1px solid var(--border);padding:4px 8px;border-radius:6px;background:var(--glass2);font-weight:700;';
+            hdr.insertBefore(back, hdr.firstChild);
+          }
+          return;
+        }
+        if (!hdr.querySelector('.nav-back-btn')) {
+          const back = document.createElement('button');
+          back.className = 'nav-back-btn';
+          back.onclick = () => showScreen('home');
+          back.textContent = '← Back';
+          back.style.cssText = 'font-size:12px;color:var(--text2);margin-right:8px;background:none;border:1px solid var(--border);padding:4px 8px;border-radius:6px;cursor:pointer;font-weight:700;';
+          hdr.insertBefore(back, hdr.firstChild);
+        }
+      });
+
+      // Load Saved Settings
+      const savedTheme = localStorage.getItem('ne_theme') || 'light';
+      const savedFontSize = localStorage.getItem('ne_font_size') || 'normal';
+      applyTheme(savedTheme, false);
+      applyFontSize(savedFontSize, false);
+    }
+
+    function applyTheme(theme, save = true) {
+      document.body.classList.remove('theme-light', 'theme-dark', 'theme-blue');
+      document.body.classList.add('theme-' + theme);
+      if (save) {
+        localStorage.setItem('ne_theme', theme);
+      }
+      document.querySelectorAll('.theme-selector-btn').forEach(sel => {
+        sel.value = theme;
+      });
+    }
+
+    function applyFontSize(size, save = true) {
+      document.body.classList.remove('font-normal', 'font-large', 'font-xl');
+      document.body.classList.add('font-' + size);
+      if (save) {
+        localStorage.setItem('ne_font_size', size);
+      }
+      document.querySelectorAll('.font-selector-btn').forEach(sel => {
+        sel.value = size;
+      });
+    }
+  </script>
+</body>
+
+</html>

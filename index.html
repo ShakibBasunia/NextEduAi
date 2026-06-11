@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>NextEdu — তোমার AI শিক্ষক</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --font: 'Space Grotesk', 'Noto Sans Bengali', sans-serif;
+      --display: 'Syne', sans-serif;
+      --r: 12px;
+      --rl: 18px;
+    }
+
+    body.theme-light {
+      --bg: #FFFFFF;
+      --bg2: #F3F4F6;
+      --bg3: #E5E7EB;
+      --bg4: #FFFFFF;
+      --text1: #111827;
+      --text2: #6B7280;
+      --text3: #9CA3AF;
+      --teal: #00A63E;
+      --teal2: #00B14F;
+      --cyan: #008F3A;
+      --purple: #1D4ED8;
+      --amber: #F59E0B;
+      --coral: #DC2626;
+      --emerald: #059669;
+      --pink: #DB2777;
+      --glass: rgba(243, 244, 246, 0.7);
+      --glass2: rgba(0, 166, 62, 0.04);
+      --glass3: rgba(0, 166, 62, 0.08);
+      --border: rgba(0, 0, 0, 0.08);
+      --border2: rgba(0, 166, 62, 0.25);
+      --border3: rgba(0, 166, 62, 0.45);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --hover: #E6F7ED;
+    }
+
+    body.theme-dark {
+      --bg: #050a14;
+      --bg2: #080e1c;
+      --bg3: #0d1525;
+      --bg4: #111d30;
+      --teal: #00d4aa;
+      --teal2: #00f5c8;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #818cf8;
+      --emerald: #10b981;
+      --pink: #f472b6;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass2: rgba(255, 255, 255, 0.055);
+      --glass3: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.065);
+      --border2: rgba(0, 212, 170, 0.25);
+      --border3: rgba(0, 212, 170, 0.45);
+      --text1: #e8f0ff;
+      --text2: #7a8fad;
+      --text3: #344661;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(0, 212, 170, 0.12);
+    }
+
+    body.theme-blue {
+      --bg: #0f172a;
+      --bg2: #1e293b;
+      --bg3: #334155;
+      --bg4: #475569;
+      --teal: #3b82f6;
+      --teal2: #60a5fa;
+      --cyan: #93c5fd;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #2563eb;
+      --emerald: #10b981;
+      --pink: #ec4899;
+      --glass: rgba(255, 255, 255, 0.02);
+      --glass2: rgba(255, 255, 255, 0.05);
+      --glass3: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(59, 130, 246, 0.25);
+      --border3: rgba(59, 130, 246, 0.45);
+      --text1: #f8fafc;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(59, 130, 246, 0.12);
+    }
+
+    body {
+      --font-scale: 1;
+    }
+
+    body.font-large {
+      --font-scale: 1.2;
+    }
+
+    body.font-xl {
+      --font-scale: 1.4;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text1);
+      font-family: var(--font);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-size: calc(14px * var(--font-scale));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      cursor: pointer;
+      font-family: var(--font)
+    }
+
+    input,
+    select,
+    textarea {
+      font-family: var(--font)
+    }
+
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 212, 170, .12) transparent
+    }
+
+    ::-webkit-scrollbar {
+      width: 3px
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 212, 170, .18);
+      border-radius: 4px
+    }
+
+    /* PARTICLES */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: pfloat linear infinite
+    }
+
+    @keyframes pfloat {
+      0% {
+        transform: translateY(105vh) scale(0);
+        opacity: 0
+      }
+
+      8% {
+        opacity: .6
+      }
+
+      92% {
+        opacity: .1
+      }
+
+      100% {
+        transform: translateY(-8vh) scale(1.3);
+        opacity: 0
+      }
+    }
+
+    /* LOADER */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity .4s
+    }
+
+    #loader.hide {
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .loader-logo {
+      font-family: var(--display);
+      font-size: 36px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .loader-ring {
+      width: 42px;
+      height: 42px;
+      border: 3px solid rgba(0, 212, 170, .12);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin .8s linear infinite
+    }
+
+    .loader-sub {
+      font-size: 13px;
+      color: var(--text2);
+      font-weight: 500
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    /* SCREENS */
+    .screen {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .32s ease
+    }
+
+    .screen.active {
+      display: flex
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 105px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg4);
+      border: 1px solid var(--border2);
+      border-radius: 30px;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal);
+      box-shadow: 0 0 32px rgba(0, 212, 170, .18);
+      z-index: 999;
+      opacity: 0;
+      transition: all .3s;
+      pointer-events: none;
+      white-space: nowrap
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0)
+    }
+
+    /* NAV */
+    .lp-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      opacity: .97;
+      backdrop-filter: blur(28px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .lp-logo {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .settings-select {
+      background: var(--glass3);
+      border: 1px solid var(--border2);
+      color: var(--text1);
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .settings-select option {
+      background: var(--bg2);
+      color: var(--text1)
+    }
+
+    .nav-login-btn {
+      background: rgba(0, 166, 62, .1);
+      border: 1px solid var(--border2);
+      border-radius: 9px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal);
+      transition: all .2s
+    }
+
+    .nav-login-btn:hover {
+      background: var(--hover)
+    }
+
+    /* HERO — compact */
+    .hero {
+      padding: 28px 20px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 170, .08), transparent 70%);
+      pointer-events: none
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 212, 170, .09);
+      border: 1px solid rgba(0, 212, 170, .22);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 12px
+    }
+
+    .hero-title {
+      font-family: var(--display);
+      font-size: calc(32px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 8px
+    }
+
+    .hero-title .hi {
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .hero-sub {
+      font-size: calc(13px * var(--font-scale));
+      color: var(--text2);
+      line-height: 1.6;
+      margin-bottom: 18px;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      border: none;
+      border-radius: 11px;
+      padding: 11px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #050a14;
+      transition: all .22s;
+      box-shadow: 0 4px 20px rgba(0, 212, 170, .25)
+    }
+
+    .btn-primary:hover {
+      opacity: .9;
+      transform: translateY(-1px)
+    }
+
+    .btn-ghost {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text1);
+      transition: all .22s
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border2);
+      color: var(--teal)
+    }
+
+    /* STATS BAND */
+    .stats-band {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      margin: 16px 20px 0;
+      overflow: hidden;
+      background: var(--bg3)
+    }
+
+    .stat-item {
+      padding: 14px 10px;
+      text-align: center;
+      border-right: 1px solid var(--border)
+    }
+
+    .stat-item:last-child {
+      border-right: none
+    }
+
+    .stat-big {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--teal2);
+      display: block
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      color: var(--text2);
+      font-weight: 600
+    }
+
+    /* SECTION WRAPPER */
+    .lp-section {
+      padding: 0 20px;
+      margin: 28px auto 0;
+      max-width: 1440px
+    }
+
+    .sec-hdr {
+      margin-bottom: 14px
+    }
+
+    .sec-eye {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 4px
+    }
+
+    .sec-title {
+      font-family: var(--display);
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: -.3px;
+      margin-bottom: 3px
+    }
+
+    .sec-sub {
+      font-size: calc(12px * var(--font-scale));
+      color: var(--text2);
+      line-height: 1.6
+    }
+
+    /* ══════════════════════
+       INTERACTIVE LEARNING PATH STEPPER
+    ══════════════════════ */
+    .stepper {
+      display: flex;
+      flex-direction: column;
+      gap: 0
+    }
+
+    .step {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      padding-bottom: 4px
+    }
+
+    .step-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 38px;
+      flex-shrink: 0
+    }
+
+    .step-orb {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      border: 1.5px solid;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform .2s;
+      position: relative;
+      z-index: 1
+    }
+
+    .step-orb:hover {
+      transform: scale(1.1)
+    }
+
+    .step-line {
+      flex: 1;
+      width: 2px;
+      margin-top: 4px;
+      margin-bottom: 4px;
+      border-radius: 2px;
+      min-height: 12px;
+      transition: background .3s
+    }
+
+    .step-body {
+      flex: 1;
+      margin-bottom: 8px
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 10px 13px;
+      cursor: pointer;
+      transition: all .22s;
+      user-select: none
+    }
+
+    .step-header:hover,
+    .step-header.open {
+      border-color: var(--border2);
+      background: var(--hover)
+    }
+
+    .step-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .step-tag {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px
+    }
+
+    .step-name {
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .step-chevron {
+      font-size: 12px;
+      color: var(--text2);
+      transition: transform .25s
+    }
+
+    .step-chevron.open {
+      transform: rotate(180deg)
+    }
+
+    .step-content {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height .3s ease, padding .3s ease
+    }
+
+    .step-content.open {
+      max-height: 300px
+    }
+
+    .step-inner {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--r) var(--r);
+      padding: 12px 13px
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: var(--text2);
+      line-height: 1.6;
+      margin-bottom: 8px
+    }
+
+    .step-chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 8px
+    }
+
+    .s-chip {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--glass3);
+      border: 1px solid var(--border);
+      color: var(--text2)
+    }
+
+    .step-link {
+      font-size: 10px;
+      color: var(--teal);
+      font-weight: 700;
+      line-height: 1.5
+    }
+
+    .step-link strong {
+      color: var(--teal)
+    }
+
+    /* ══════════════════════
+       TABBED INFOGRAPHICS
+    ══════════════════════ */
+    .tab-nav {
+      display: flex;
+      gap: 4px;
+      background: rgba(0, 0, 0, .2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      margin-bottom: 0
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px 6px;
+      background: none;
+      border: none;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text2);
+      cursor: pointer;
+      transition: all .22s;
+      white-space: nowrap
+    }
+
+    .tab-btn.active {
+      background: rgba(0, 212, 170, .12);
+      color: var(--teal);
+      border: 1px solid rgba(0, 212, 170, .2)
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 14px;
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--r) var(--r)
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeUp .2s ease
+    }
+
+    .tab-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden
+    }
+
+    .tab-nav {
+      border-radius: var(--r) var(--r) 0 0;
+      border-bottom: none
+    }
+
+    /* IRT flow */
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 10px
+    }
+
+    .flow-node {
+      flex: 1;
+      text-align: center;
+      background: rgba(0, 0, 0, .2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 3px;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.3
+    }
+
+    .flow-arrow {
+      font-size: 11px;
+      color: var(--teal);
+      padding: 0 2px;
+      flex-shrink: 0
+    }
+
+    .theta-track {
+      height: 8px;
+      background: rgba(255, 255, 255, .04);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      margin-top: 8px
+    }
+
+    .theta-fill {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(129, 140, 248, .4), rgba(0, 212, 170, .6), rgba(34, 211, 238, .8))
+    }
+
+    .theta-dot {
+      position: absolute;
+      top: -1px;
+      width: 12px;
+      height: 10px;
+      background: white;
+      border-radius: 50%;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: left .6s ease
+    }
+
+    .theta-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: var(--text3);
+      margin-top: 4px
+    }
+
+    /* Bar chart */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 7px
+    }
+
+    .bc-row {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .bc-lbl {
+      font-size: 10px;
+      color: var(--text2);
+      width: 65px;
+      flex-shrink: 0;
+      text-align: right
+    }
+
+    .bc-track {
+      flex: 1;
+      height: 13px;
+      background: rgba(255, 255, 255, .04);
+      border-radius: 4px;
+      overflow: hidden
+    }
+
+    .bc-fill {
+      height: 100%;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 5px
+    }
+
+    .bc-val {
+      font-size: 9px;
+      font-weight: 800;
+      color: #050a14
+    }
+
+    /* Donut readiness */
+    .donut-row {
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .donut-legend {
+      flex: 1
+    }
+
+    .donut-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px
+    }
+
+    .donut-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    .donut-lbl {
+      font-size: 11px;
+      color: var(--text2);
+      flex: 1
+    }
+
+    .donut-pct {
+      font-size: 11px;
+      font-weight: 700
+    }
+
+    /* ══════════════════════
+       SUBJECT STRIP (horizontal scroll)
+    ══════════════════════ */
+    .subj-strip-wrap {
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory
+    }
+
+    .subj-strip-wrap::-webkit-scrollbar {
+      height: 3px
+    }
+
+    .subj-strip {
+      display: flex;
+      gap: 10px;
+      width: max-content
+    }
+
+    .sc-card {
+      scroll-snap-align: start;
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 12px 13px;
+      width: 140px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .sc-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-2px)
+    }
+
+    .sc-icon {
+      font-size: 22px;
+      margin-bottom: 6px
+    }
+
+    .sc-name {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 2px
+    }
+
+    .sc-count {
+      font-size: 10px;
+      color: var(--text2);
+      margin-bottom: 7px
+    }
+
+    .sc-bar-wrap {
+      height: 3px;
+      background: rgba(255, 255, 255, .05);
+      border-radius: 3px;
+      overflow: hidden
+    }
+
+    .sc-bar {
+      height: 100%;
+      border-radius: 3px
+    }
+
+    .strip-hint {
+      font-size: 10px;
+      color: var(--text3);
+      margin-top: 6px;
+      text-align: center
+    }
+
+    /* ══════════════════════
+       FEATURE ACCORDION
+    ══════════════════════ */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: border-color .2s
+    }
+
+    .acc-item.open {
+      border-color: var(--border2)
+    }
+
+    .acc-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 13px;
+      cursor: pointer;
+      background: var(--glass2);
+      transition: background .2s;
+      user-select: none
+    }
+
+    .acc-head:hover {
+      background: var(--hover)
+    }
+
+    .acc-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--glass3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .acc-title {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .acc-arr {
+      font-size: 12px;
+      color: var(--text2);
+      transition: transform .25s
+    }
+
+    .acc-arr.open {
+      transform: rotate(180deg)
+    }
+
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .3s ease
+    }
+
+    .acc-body.open {
+      max-height: 200px
+    }
+
+    .acc-inner {
+      padding: 12px 13px;
+      font-size: 12px;
+      color: var(--text2);
+      line-height: 1.65;
+      border-top: 1px solid var(--border)
+    }
+
+    /* ══════════════════════
+       BCS TOGGLE CARD
+    ══════════════════════ */
+    .bcs-card {
+      background: linear-gradient(135deg, rgba(129, 140, 248, .1), rgba(0, 212, 170, .06));
+      border: 1px solid rgba(129, 140, 248, .25);
+      border-radius: var(--rl);
+      overflow: hidden
+    }
+
+    .bcs-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      cursor: pointer;
+      user-select: none
+    }
+
+    .bcs-card-left {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .bcs-badge {
+      background: rgba(129, 140, 248, .12);
+      border: 1px solid rgba(129, 140, 248, .28);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--purple)
+    }
+
+    .bcs-card-title {
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .bcs-toggle-arr {
+      font-size: 12px;
+      color: var(--text2);
+      transition: transform .25s
+    }
+
+    .bcs-toggle-arr.open {
+      transform: rotate(180deg)
+    }
+
+    .bcs-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease
+    }
+
+    .bcs-body.open {
+      max-height: 300px
+    }
+
+    .bcs-inner {
+      padding: 0 16px 14px
+    }
+
+    .bcs-sub {
+      font-size: 12px;
+      color: var(--text2);
+      line-height: 1.6;
+      margin-bottom: 10px
+    }
+
+    .bcs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px
+    }
+
+    .bcs-chip {
+      background: rgba(0, 0, 0, .25);
+      border: 1px solid rgba(129, 140, 248, .18);
+      border-radius: 9px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center
+    }
+
+    .bcs-chip-icon {
+      font-size: 14px
+    }
+
+    .bcs-chip-text {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text1)
+    }
+
+    .bcs-chip-sub {
+      font-size: 9px;
+      color: var(--text2)
+    }
+
+    /* ══════════════════════
+       HOW IT WORKS — compact inline
+    ══════════════════════ */
+    .how-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    .how-card {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 12px;
+      transition: border-color .2s
+    }
+
+    .how-card:hover {
+      border-color: var(--border2)
+    }
+
+    .how-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(0, 212, 170, .1);
+      border: 1px solid rgba(0, 212, 170, .3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 7px
+    }
+
+    .how-title {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 3px
+    }
+
+    .how-desc {
+      font-size: 10px;
+      color: var(--text2);
+      line-height: 1.5
+    }
+
+    /* ══════════════════════
+       AUTH
+    ══════════════════════ */
+    .auth-section {
+      padding: 0 20px;
+      margin: 28px auto 0
+    }
+
+    .auth-card {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      padding: 20px 18px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .auth-card::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 170, .08), transparent 70%);
+      pointer-events: none
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(0, 0, 0, .25);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      margin-bottom: 16px
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 8px;
+      background: none;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text2);
+      transition: all .22s;
+      cursor: pointer
+    }
+
+    .auth-tab.active {
+      background: rgba(0, 212, 170, .12);
+      color: var(--teal);
+      border: 1px solid rgba(0, 212, 170, .2)
+    }
+
+    .auth-panel {
+      display: none
+    }
+
+    .auth-panel.active {
+      display: block;
+      animation: fadeUp .25s ease
+    }
+
+    .field-group {
+      margin-bottom: 10px
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: var(--text2);
+      margin-bottom: 5px;
+      display: block
+    }
+
+    .field-input {
+      width: 100%;
+      background: rgba(0, 0, 0, .25);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      color: var(--text1);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .22s
+    }
+
+    .field-input:focus {
+      border-color: var(--border3)
+    }
+
+    .field-input::placeholder {
+      color: var(--text2);
+      opacity: .5
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 5px
+    }
+
+    .class-btn {
+      background: rgba(0, 0, 0, .2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text2);
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .class-btn.active {
+      background: rgba(0, 212, 170, .1);
+      border-color: rgba(0, 212, 170, .38);
+      color: var(--teal)
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      border: none;
+      border-radius: 11px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #050a14;
+      width: 100%;
+      margin-top: 5px;
+      transition: all .22s;
+      box-shadow: 0 4px 20px rgba(0, 212, 170, .22)
+    }
+
+    .btn-submit:hover {
+      opacity: .9;
+      transform: translateY(-1px)
+    }
+
+    .demo-sep {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      color: var(--text2);
+      font-size: 11px
+    }
+
+    .demo-sep::before,
+    .demo-sep::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border)
+    }
+
+    .btn-demo {
+      background: var(--glass3);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text2);
+      width: 100%;
+      transition: all .22s
+    }
+
+    .btn-demo:hover {
+      border-color: var(--border2);
+      color: var(--text1)
+    }
+
+    .btn-demo-ghost {
+      background: transparent;
+      border: 1px solid rgba(129, 140, 248, .25);
+      border-radius: 11px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--purple);
+      width: 100%;
+      margin-top: 7px;
+      transition: all .22s
+    }
+
+    .btn-demo-ghost:hover {
+      background: rgba(129, 140, 248, .08)
+    }
+
+    .err-msg {
+      background: rgba(244, 63, 94, .08);
+      border: 1px solid rgba(244, 63, 94, .2);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--coral);
+      display: none;
+      margin-top: 7px
+    }
+
+    .err-msg.show {
+      display: block;
+      animation: fadeUp .2s ease
+    }
+
+    /* FOOTER */
+    .lp-footer {
+      background: var(--bg3);
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      margin-top: 28px
+    }
+
+    .footer-logo {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px
+    }
+
+    .footer-sub {
+      font-size: 11px;
+      color: var(--text2);
+      margin-bottom: 12px;
+      line-height: 1.6
+    }
+
+    .footer-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 12px
+    }
+
+    .fc {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3px 9px;
+      font-size: 10px;
+      color: var(--text2)
+    }
+
+    .footer-copy {
+      font-size: 10px;
+      color: var(--text2);
+      opacity: .6
+    }
+
+    /* DASHBOARD */
+    #screen-dashboard {
+      background: var(--bg)
+    }
+
+    .dash-header {
+      background: rgba(5, 10, 20, .9);
+      backdrop-filter: blur(28px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50
+    }
+
+    .dh-logo {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .dh-right {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .dh-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #050a14;
+      border: 2px solid rgba(0, 212, 170, .35)
+    }
+
+    .dh-streak {
+      background: var(--glass2);
+      border: 1px solid rgba(245, 158, 11, .28);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber)
+    }
+
+    .dash-content {
+      padding: 20px 20px 100px;
+      max-width: 500px;
+      margin: 0 auto
+    }
+
+    .dash-greeting {
+      margin-bottom: 18px
+    }
+
+    .dg-eye {
+      font-size: 10px;
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 4px
+    }
+
+    .dg-name {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -.3px
+    }
+
+    .dg-name span {
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .dash-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px
+    }
+
+    .ds-card {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      padding: 14px
+    }
+
+    .ds-num {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1
+    }
+
+    .ds-num.teal {
+      color: var(--teal2)
+    }
+
+    .ds-num.amber {
+      color: var(--amber)
+    }
+
+    .ds-lbl {
+      font-size: 11px;
+      color: var(--text2);
+      margin-top: 4px
+    }
+
+    .class-banner {
+      background: linear-gradient(135deg, rgba(0, 212, 170, .1), rgba(34, 211, 238, .05));
+      border: 1px solid rgba(0, 212, 170, .2);
+      border-radius: var(--rl);
+      padding: 13px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .cb-icon {
+      font-size: 26px;
+      flex-shrink: 0
+    }
+
+    .cb-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px
+    }
+
+    .cb-sub {
+      font-size: 11px;
+      color: var(--text2)
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px
+    }
+
+    .qa-btn {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--rl);
+      padding: 13px;
+      text-align: left;
+      transition: all .22s
+    }
+
+    .qa-btn:hover {
+      border-color: var(--border2);
+      transform: translateY(-2px)
+    }
+
+    .qa-icon {
+      font-size: 20px;
+      margin-bottom: 6px;
+      display: block
+    }
+
+    .qa-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px
+    }
+
+    .qa-sub {
+      font-size: 10px;
+      color: var(--text2)
+    }
+
+    .path-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px
+    }
+
+    .pml-item {
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .pml-item:hover {
+      border-color: var(--border2)
+    }
+
+    .pml-orb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0
+    }
+
+    .pml-name {
+      font-size: 12px;
+      font-weight: 700;
+      flex: 1
+    }
+
+    .pml-pct {
+      font-size: 11px;
+      font-weight: 800
+    }
+
+    .dash-section-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px
+    }
+
+    .dsh-title {
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700
+    }
+
+    .logout-link {
+      background: rgba(244, 63, 94, .07);
+      border: 1px solid rgba(244, 63, 94, .18);
+      border-radius: 11px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--coral);
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+      transition: all .22s
+    }
+
+    .logout-link:hover {
+      background: rgba(244, 63, 94, .14)
+    }
+
+    /* BNAV */
+    .bnav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 500px;
+      z-index: 50;
+      background: rgba(5, 10, 20, .97);
+      backdrop-filter: blur(32px);
+      border-top: 1px solid var(--border);
+      padding: 9px 0 18px;
+      display: flex;
+      justify-content: space-around
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      background: none;
+      border: none;
+      color: var(--text2);
+      transition: all .22s;
+      cursor: pointer;
+      position: relative
+    }
+
+    .nav-item.active {
+      color: var(--teal)
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--teal)
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .nav-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .4px
+    }
+
+    @media(max-width:380px) {
+      .hero-title {
+        font-size: 26px
+      }
+
+      .lp-section,
+      .auth-section {
+        padding: 0 14px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="particles" id="particles"></div>
+  <div id="loader">
+    <div class="loader-logo">NextEdu</div>
+    <div class="loader-ring"></div>
+    <div class="loader-sub">লোড হচ্ছে…</div>
+  </div>
+  <div id="toast"></div>
+
+  <!-- ══════════════════ LANDING ══════════════════ -->
+  <div class="screen active" id="screen-landing">
+
+    <nav class="lp-nav">
+      <div class="lp-logo">NextEdu</div>
+      <div class="nav-right">
+        <select id="themeSelector" class="settings-select" onchange="applyTheme(this.value)">
+          <option value="light">☀️</option>
+          <option value="dark">🌙</option>
+          <option value="blue">🔵</option>
+        </select>
+        <select id="fontSizeSelector" class="settings-select" onchange="applyFontSize(this.value)">
+          <option value="normal">normal</option>
+          <option value="large">large</option>
+          <option value="xl">extra large</option>
+        </select>
+        <button class="nav-login-btn" onclick="scrollToAuth()">লগ ইন</button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-eyebrow">🇧🇩 NCTB · Bangla-first · AI Powered</div>
+      <h1 class="hero-title">পড়াশোনা এখন<br><span class="hi">AI-এর সাথে</span></h1>
+      <p class="hero-sub">Bangladesh-এর প্রথম adaptive AI tutor — Class ৮ থেকে BCS পর্যন্ত। Bangla ভাষায়, offline-ও।
+      </p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollToAuth()">বিনামূল্যে শুরু করো</button>
+        <button class="btn-ghost" onclick="runDemo()">👁️ Demo</button>
+      </div>
+    </section>
+
+    <div class="stats-band">
+      <div class="stat-item"><span class="stat-big">10K+</span><span class="stat-lbl">শিক্ষার্থী</span></div>
+      <div class="stat-item"><span class="stat-big">500+</span><span class="stat-lbl">টপিক</span></div>
+      <div class="stat-item"><span class="stat-big">98%</span><span class="stat-lbl">Offline-ready</span></div>
+    </div>
+
+    <!-- ── 1. LEARNING PATH STEPPER ── -->
+    <section class="lp-section">
+      <div class="sec-hdr">
+        <div class="sec-eye">শেখার ধাপ</div>
+        <h2 class="sec-title">Class ৮ থেকে BCS — সব এক জায়গায়</h2>
+        <p class="sec-sub">ক্লিক করো, প্রতিটি স্তরের বিস্তারিত দেখো।</p>
+      </div>
+      <div class="stepper" id="stepper"></div>
+    </section>
+
+    <!-- ── 2. TABBED INFOGRAPHICS ── -->
+    <section class="lp-section">
+      <div class="sec-hdr">
+        <div class="sec-eye">তথ্যচিত্র</div>
+        <h2 class="sec-title">AI কিভাবে তোমাকে সাহায্য করে</h2>
+      </div>
+      <div class="tab-wrap">
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchTab(this,'t-irt')">🎯 IRT Quiz</button>
+          <button class="tab-btn" onclick="switchTab(this,'t-cov')">📊 Coverage</button>
+          <button class="tab-btn" onclick="switchTab(this,'t-ready')">🧮 Readiness</button>
+        </div>
+        <!-- IRT Panel -->
+        <div class="tab-panel active" id="t-irt">
+          <div style="font-size:11px;font-weight:700;margin-bottom:8px;color:var(--text2)">Adaptive Quiz — IRT 2PL Model
+          </div>
+          <div class="flow-row">
+            <div class="flow-node" style="color:var(--teal2)">প্রশ্ন</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node" style="color:var(--amber)">উত্তর</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node" style="color:var(--purple)">θ update</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node" style="color:var(--cyan)">নতুন প্রশ্ন</div>
+          </div>
+          <div class="theta-track">
+            <div class="theta-fill"></div>
+            <div class="theta-dot" id="theta-dot"></div>
+          </div>
+          <div class="theta-labels"><span>−3 নতুন</span><span>0 মাঝারি</span><span>+3 বিশেষজ্ঞ</span></div>
+        </div>
+        <!-- Coverage Panel -->
+        <div class="tab-panel" id="t-cov">
+          <div style="font-size:11px;font-weight:700;margin-bottom:10px;color:var(--text2)">Class 9-10 বিষয়ভিত্তিক
+            কভারেজ</div>
+          <div class="bar-chart">
+            <div class="bc-row">
+              <div class="bc-lbl">Math</div>
+              <div class="bc-track">
+                <div class="bc-fill" style="width:94%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"><span
+                    class="bc-val">94%</span></div>
+              </div>
+            </div>
+            <div class="bc-row">
+              <div class="bc-lbl">Physics</div>
+              <div class="bc-track">
+                <div class="bc-fill" style="width:92%;background:linear-gradient(90deg,#818cf8,#a78bfa)"><span
+                    class="bc-val">92%</span></div>
+              </div>
+            </div>
+            <div class="bc-row">
+              <div class="bc-lbl">Chemistry</div>
+              <div class="bc-track">
+                <div class="bc-fill" style="width:88%;background:linear-gradient(90deg,#f472b6,#fb7185)"><span
+                    class="bc-val">88%</span></div>
+              </div>
+            </div>
+            <div class="bc-row">
+              <div class="bc-lbl">Biology</div>
+              <div class="bc-track">
+                <div class="bc-fill" style="width:85%;background:linear-gradient(90deg,#10b981,#00d4aa)"><span
+                    class="bc-val">85%</span></div>
+              </div>
+            </div>
+            <div class="bc-row">
+              <div class="bc-lbl">ICT</div>
+              <div class="bc-track">
+                <div class="bc-fill" style="width:80%;background:linear-gradient(90deg,#22d3ee,#67e8f9)"><span
+                    class="bc-val">80%</span></div>
+              </div>
+            </div>
+            <div class="bc-row">
+              <div class="bc-lbl">Bangla</div>
+              <div class="bc-track">
+                <div class="bc-fill" style="width:75%;background:linear-gradient(90deg,#fbbf24,#f59e0b)"><span
+                    class="bc-val">75%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Readiness Panel -->
+        <div class="tab-panel" id="t-ready">
+          <div style="font-size:11px;font-weight:700;margin-bottom:10px;color:var(--text2)">XGBoost Exam Readiness
+            Predictor</div>
+          <div class="donut-row">
+            <div class="donut-legend">
+              <div class="donut-item">
+                <div class="donut-dot" style="background:#818cf8"></div>
+                <div class="donut-lbl">Quiz performance</div>
+                <div class="donut-pct" style="color:#818cf8">35%</div>
+              </div>
+              <div class="donut-item">
+                <div class="donut-dot" style="background:var(--teal)"></div>
+                <div class="donut-lbl">Theta progression</div>
+                <div class="donut-pct" style="color:var(--teal)">25%</div>
+              </div>
+              <div class="donut-item">
+                <div class="donut-dot" style="background:var(--amber)"></div>
+                <div class="donut-lbl">Streak consistency</div>
+                <div class="donut-pct" style="color:var(--amber)">20%</div>
+              </div>
+              <div class="donut-item">
+                <div class="donut-dot" style="background:var(--pink)"></div>
+                <div class="donut-lbl">Topic coverage</div>
+                <div class="donut-pct" style="color:var(--pink)">20%</div>
+              </div>
+            </div>
+            <div style="text-align:center;flex-shrink:0">
+              <svg width="76" height="76" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="10" />
+                <circle cx="40" cy="40" r="32" fill="none" stroke="url(#dg2)" stroke-width="10" stroke-dasharray="201"
+                  stroke-dashoffset="50" stroke-linecap="round" transform="rotate(-90 40 40)" />
+                <defs>
+                  <linearGradient id="dg2" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#818cf8" />
+                    <stop offset="100%" stop-color="#00d4aa" />
+                  </linearGradient>
+                </defs>
+                <text x="40" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#00f5c8"
+                  font-family="'Space Grotesk',sans-serif">75%</text>
+                <text x="40" y="52" text-anchor="middle" font-size="9" fill="#7a8fad"
+                  font-family="'Space Grotesk',sans-serif">Ready</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3. SUBJECTS (horizontal scroll strip) ── -->
+    <section class="lp-section">
+      <div class="sec-hdr">
+        <div class="sec-eye">বিষয়সমূহ</div>
+        <h2 class="sec-title">সব বিষয় এক প্ল্যাটফর্মে</h2>
+      </div>
+      <div class="subj-strip-wrap">
+        <div class="subj-strip">
+          <div class="sc-card" onclick="window.location.href='Home.html'">
+            <div class="sc-icon">⚛️</div>
+            <div class="sc-name">Physics Lab</div>
+            <div class="sc-count">14 অধ্যায় · 80+ topic</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-bar" style="width:92%;background:linear-gradient(90deg,#818cf8,#a78bfa)"></div>
+            </div>
+          </div>
+          <div class="sc-card" onclick="window.location.href='CHEMISTRY.html'">
+            <div class="sc-icon">⚗️</div>
+            <div class="sc-name">Chemistry Lab</div>
+            <div class="sc-count">12 অধ্যায় · 65+ topic</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-bar" style="width:88%;background:linear-gradient(90deg,#f472b6,#fb7185)"></div>
+            </div>
+          </div>
+          <div class="sc-card" onclick="window.location.href='BIOLOGY.html'">
+            <div class="sc-icon">🧬</div>
+            <div class="sc-name">Biology Lab</div>
+            <div class="sc-count">11 অধ্যায় · 70+ topic</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-bar" style="width:85%;background:linear-gradient(90deg,#10b981,#00d4aa)"></div>
+            </div>
+          </div>
+          <div class="sc-card" onclick="window.location.href='MATH.html'">
+            <div class="sc-icon">∫</div>
+            <div class="sc-name">Higher Math</div>
+            <div class="sc-count">10 অধ্যায় · 55+ topic</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-bar" style="width:94%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div>
+            </div>
+          </div>
+          <div class="sc-card" onclick="window.location.href='ICT.html'">
+            <div class="sc-icon">💻</div>
+            <div class="sc-name">ICT Lab</div>
+            <div class="sc-count">8 অধ্যায় · 45+ topic</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-bar" style="width:80%;background:linear-gradient(90deg,#22d3ee,#67e8f9)"></div>
+            </div>
+          </div>
+          <div class="sc-card" onclick="window.location.href='nextedu.html'">
+            <div class="sc-icon">📖</div>
+            <div class="sc-name">বাংলা</div>
+            <div class="sc-count">6 অধ্যায় · 30+ topic</div>
+            <div class="sc-bar-wrap">
+              <div class="sc-bar" style="width:75%;background:linear-gradient(90deg,#fbbf24,#f59e0b)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="strip-hint">← →</div>
+    </section>
+
+
+
+    <!-- ── 4. FEATURE ACCORDION ── -->
+    <section class="lp-section">
+      <div class="sec-hdr">
+        <div class="sec-eye">6 AI চ্যালেঞ্জ</div>
+        <h2 class="sec-title">কেন NextEdu আলাদা?</h2>
+        <p class="sec-sub">নিচে ক্লিক করে প্রতিটি ফিচার সম্পর্কে জানো।</p>
+      </div>
+      <div class="accordion" id="accordion"></div>
+    </section>
+
+    <!-- ── 5. BCS TOGGLE ── -->
+    <section class="lp-section">
+      <div class="bcs-card">
+        <div class="bcs-card-head" onclick="toggleBcs()">
+          <div class="bcs-card-left">
+            <div class="bcs-badge">BCS PREP</div>
+            <div class="bcs-card-title">🏆 BCS Cadre হওয়ার স্বপ্ন?</div>
+          </div>
+          <div class="bcs-toggle-arr" id="bcs-arr">▼</div>
+        </div>
+        <div class="bcs-body" id="bcs-body">
+          <div class="bcs-inner">
+            <p class="bcs-sub">SSC Physics → BCS Science 15 marks। SSC Math → BCS Math 15 marks। Class 9-10 ভালোভাবে
+              পড়লে BCS Preliminary-তে অনেকটাই cover হয়ে যায়।</p>
+            <div class="bcs-grid">
+              <div class="bcs-chip">
+                <div class="bcs-chip-icon">📝</div>
+                <div class="bcs-chip-text">Preliminary</div>
+                <div class="bcs-chip-sub">200 marks MCQ</div>
+              </div>
+              <div class="bcs-chip">
+                <div class="bcs-chip-icon">✍️</div>
+                <div class="bcs-chip-text">Written</div>
+                <div class="bcs-chip-sub">900 marks</div>
+              </div>
+              <div class="bcs-chip">
+                <div class="bcs-chip-icon">🎤</div>
+                <div class="bcs-chip-text">Viva</div>
+                <div class="bcs-chip-sub">100 marks</div>
+              </div>
+              <div class="bcs-chip">
+                <div class="bcs-chip-icon">🌍</div>
+                <div class="bcs-chip-text">Int'l Affairs</div>
+                <div class="bcs-chip-sub">20 marks</div>
+              </div>
+              <div class="bcs-chip">
+                <div class="bcs-chip-icon">🇧🇩</div>
+                <div class="bcs-chip-text">Bangladesh</div>
+                <div class="bcs-chip-sub">30 marks</div>
+              </div>
+              <div class="bcs-chip">
+                <div class="bcs-chip-icon">🔬</div>
+                <div class="bcs-chip-text">Science & Tech</div>
+                <div class="bcs-chip-sub">15 marks</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 6. HOW IT WORKS — 2×2 grid ── -->
+    <section class="lp-section" id="how-section">
+      <div class="sec-hdr">
+        <div class="sec-eye">প্রক্রিয়া</div>
+        <h2 class="sec-title">মাত্র ৪ ধাপে দক্ষতা যাচাই করো</h2>
+      </div>
+      <div class="how-row">
+        <div class="how-card">
+          <div class="how-num">১</div>
+          <div class="how-title">রেজিস্ট্রেশন করো</div>
+          <div class="how-desc">ক্লাস বেছে নাও, AI তোমার জন্য personalize হবে।</div>
+        </div>
+        <div class="how-card">
+          <div class="how-num">২</div>
+          <div class="how-title">Diagnostic Quiz</div>
+          <div class="how-desc">IRT model তোমার theta score হিসাব করে দুর্বলতা বের করে।</div>
+        </div>
+        <div class="how-card">
+          <div class="how-num">৩</div>
+          <div class="how-title">AI Tutor প্রশ্ন করো</div>
+          <div class="how-desc">NCTB থেকে Bangla-তে grounded উত্তর পাবে।</div>
+        </div>
+        <div class="how-card">
+          <div class="how-num">৪</div>
+          <div class="how-title">Exam Readiness</div>
+          <div class="how-desc">Dashboard-এ theta, subject score ও XGBoost prediction।</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTH -->
+    <section class="auth-section" id="auth-section">
+      <div class="sec-hdr">
+        <div class="sec-eye">Student Panel</div>
+        <h2 class="sec-title">এখনই শুরু করো</h2>
+      </div>
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">লগ ইন</button>
+          <button class="auth-tab" id="tab-reg" onclick="switchAuthTab('reg')">রেজিস্ট্রেশন</button>
+        </div>
+        <div class="auth-panel active" id="panel-login">
+          <div class="field-group"><label class="field-label">ইমেইল</label><input type="email" class="field-input"
+              id="li-email" placeholder="তোমার ইমেইল"></div>
+          <div class="field-group"><label class="field-label">পাসওয়ার্ড</label><input type="password"
+              class="field-input" id="li-pass" placeholder="পাসওয়ার্ড" onkeydown="if(event.key==='Enter')doLogin()">
+          </div>
+          <div class="err-msg" id="li-err"></div>
+          <button class="btn-submit" onclick="doLogin()">🔑 সাইন ইন করো</button>
+          <div class="demo-sep">অথবা</div>
+          <button class="btn-demo" onclick="runDemo()">Demo Student হিসেবে দেখো</button>
+          <button class="btn-demo-ghost" onclick="runBcsDemo()">🏆 BCS Demo দেখো</button>
+        </div>
+        <div class="auth-panel" id="panel-reg">
+          <div class="field-group"><label class="field-label">তোমার নাম</label><input type="text" class="field-input"
+              id="su-name" placeholder="যেমন: Rahim Hossain"></div>
+          <div class="field-group">
+            <label class="field-label">ক্লাস বেছে নাও</label>
+            <div class="class-grid" id="cls-grid">
+              <button type="button" class="class-btn" onclick="pickCls(this,'Class 8')">Class 8</button>
+              <button type="button" class="class-btn active" onclick="pickCls(this,'Class 9-10')">9-10 ⭐</button>
+              <button type="button" class="class-btn" onclick="pickCls(this,'SSC')">SSC</button>
+              <button type="button" class="class-btn" onclick="pickCls(this,'HSC')">HSC</button>
+              <button type="button" class="class-btn" onclick="pickCls(this,'Admission')">Admission</button>
+              <button type="button" class="class-btn" onclick="pickCls(this,'BCS')">BCS 🏆</button>
+            </div>
+          </div>
+          <div class="field-group"><label class="field-label">ইমেইল</label><input type="email" class="field-input"
+              id="su-email" placeholder="তোমার ইমেইল"></div>
+          <div class="field-group"><label class="field-label">পাসওয়ার্ড</label><input type="password"
+              class="field-input" id="su-pass" placeholder="কমপক্ষে ৬ অক্ষর"></div>
+          <div class="err-msg" id="su-err"></div>
+          <button class="btn-submit" onclick="doRegister()">✅ অ্যাকাউন্ট তৈরি করো</button>
+          <div class="demo-sep">অথবা</div>
+          <button class="btn-demo" onclick="runDemo()">Demo হিসেবে দেখো</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lp-footer">
+      <div class="footer-logo">NextEdu</div>
+      <div class="footer-sub">বাংলাদেশের প্রতিটি শিক্ষার্থীর জন্য।</div>
+      <div class="footer-chips">
+        <span class="fc">NCTB Curriculum</span><span class="fc">Bangla-first AI</span>
+        <span class="fc">Offline PWA</span><span class="fc">IRT Adaptive Quiz</span>
+        <span class="fc">Claude Sonnet</span><span class="fc">Open Access</span>
+      </div>
+      <div class="footer-copy">© 2025 NextEdu · Team Ensemble</div>
+    </footer>
+  </div>
+
+  <!-- ══════════════════ DASHBOARD ══════════════════ -->
+  <div class="screen" id="screen-dashboard">
+    <div class="dash-header">
+      <div class="dh-logo">NextEdu</div>
+      <div class="dh-right">
+        <div class="dh-streak" id="dh-streak">🔥 12</div>
+        <div class="dh-avatar" id="dh-avatar">RA</div>
+      </div>
+    </div>
+    <div class="dash-content">
+      <div class="dash-greeting">
+        <div class="dg-eye" id="dg-time">GOOD MORNING</div>
+        <div class="dg-name">হ্যালো, <span id="dg-name-span">বন্ধু</span> 👋</div>
+      </div>
+      <div class="class-banner">
+        <div class="cb-icon" id="cb-icon">📘</div>
+        <div>
+          <div class="cb-title" id="cb-title">Class 9-10 Student</div>
+          <div class="cb-sub" id="cb-sub">SSC 2026 · Adaptive Learning Mode</div>
+        </div>
+      </div>
+      <div class="dash-stats">
+        <div class="ds-card">
+          <div class="ds-num teal" id="ds-xp">2,840</div>
+          <div class="ds-lbl">মোট XP অর্জিত</div>
+        </div>
+        <div class="ds-card">
+          <div class="ds-num amber" id="ds-quiz">47</div>
+          <div class="ds-lbl">কুইজ সম্পন্ন</div>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button class="qa-btn"><span class="qa-icon">🎯</span>
+          <div class="qa-title">Adaptive Quiz</div>
+          <div class="qa-sub">IRT-based questions</div>
+        </button>
+        <button class="qa-btn"><span class="qa-icon">🤖</span>
+          <div class="qa-title">AI Tutor</div>
+          <div class="qa-sub">Bangla-তে প্রশ্ন করো</div>
+        </button>
+        <button class="qa-btn"><span class="qa-icon">📚</span>
+          <div class="qa-title">Subjects</div>
+          <div class="qa-sub">সব chapter দেখো</div>
+        </button>
+        <button class="qa-btn"><span class="qa-icon">📊</span>
+          <div class="qa-title">My Progress</div>
+          <div class="qa-sub">Theta & readiness</div>
+        </button>
+      </div>
+      <div class="dash-section-hdr">
+        <div class="dsh-title">তোমার শেখার পথ</div>
+      </div>
+      <div class="path-mini-list" id="mini-path-list"></div>
+      <button class="logout-link" onclick="doLogout()">🚪 লগ আউট</button>
+    </div>
+    <nav class="bnav">
+      <button class="nav-item active"><svg viewBox="0 0 24 24">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg><span class="nav-label">Home</span></button>
+      <button class="nav-item"><svg viewBox="0 0 24 24">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg><span class="nav-label">Subjects</span></button>
+      <button class="nav-item"><svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg><span class="nav-label">Quiz</span></button>
+      <button class="nav-item"><svg viewBox="0 0 24 24">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg><span class="nav-label">AI Tutor</span></button>
+      <button class="nav-item"><svg viewBox="0 0 24 24">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg><span class="nav-label">Progress</span></button>
+    </nav>
+  </div>
+
+  <script>
+    // ── DATA ──
+    const STEPS = [
+      { orb: 'c1', icon: '🌱', tag: 'Class ৮', tagCls: 't-green', name: 'Junior Foundation', desc: 'বিজ্ঞান, গণিত ও বাংলার মৌলিক ধারণা গড়ে ওঠে। Class 5-6-এর জন্য এটাই ভিত্তি।', chips: ['বিজ্ঞান', 'গণিত', 'বাংলা', 'ইংরেজি'], link: 'Class 5-6 এর সাথে: Algebra, Cell Biology, Grammar — এখানেই শুরু', linkLabel: '🔗' },
+      { orb: 'c2', icon: '📘', tag: 'Class 9-10 ⭐', tagCls: 't-cyan', name: 'SSC Core Curriculum', desc: 'Physics, Chemistry, Biology, Math, ICT — NCTB textbook থেকে সরাসরি। IRT adaptive quiz ও AI tutor এই স্তরের জন্য সবচেয়ে বেশি।', chips: ['Physics', 'Chemistry', 'Biology', 'Math', 'ICT', 'বাংলা'], link: 'Class ৮ থেকে আসছে: Basic Science → HSC-তে: Higher Physics, Organic Chem, Calculus', linkLabel: '🔗', active: true },
+      { orb: 'c3', icon: '🚀', tag: 'Class 11-12', tagCls: 't-teal', name: 'HSC Advanced Science', desc: 'SSC Physics → Higher Physics, SSC Math → Calculus', chips: ['উচ্চতর গণিত', 'Organic Chemistry', 'Genetics'], link: '9-10-এর উপর নির্ভর: Newton → Dynamics, Periodic Table → Organic Reactions', linkLabel: '🔗' },
+      { orb: 'c4', icon: '🎓', tag: 'Admission', tagCls: 't-purple', name: 'University Admission Prep', desc: 'BUET, Medical, DU Admission — MCQ pattern, shortcut techniques ও previous year questions।', chips: ['Engineering', 'Medical', 'ভার্সিটি',], link: '9-10 ও HSC একসাথে: সম্পূর্ণ NCTB revision required', linkLabel: '🔗' },
+      { orb: 'c5', icon: '⚖️', tag: 'Job Prep', tagCls: 't-amber', name: 'Government Job Preparation', desc: 'Bank, Primary, NTRCA — General Math, English, Bangla, GK। SSC & HSC-র সব topic এখানেও কাজে আসে।', chips: ['General Math', 'English', 'GK', 'Bangla'], link: '', linkLabel: '' },
+      { orb: 'c6', icon: '🏆', tag: 'BCS', tagCls: 't-coral', name: 'BCS Complete Prep', desc: 'Preliminary থেকে Viva পর্যন্ত। Class ৮ থেকে BCS — সব কিছু NextEdu-তে।', chips: ['200 Marks', 'Bangladesh', 'Int\'l Affairs', 'Science'], link: '9-10 থেকে সরাসরি: Science 15 marks, Math 15 marks, English 35 marks', linkLabel: '🔗' },
+    ];
+    const ORB_COLORS = { c1: 'rgba(16,185,129,.15)', c2: 'rgba(34,211,238,.15)', c3: 'rgba(0,212,170,.15)', c4: 'rgba(129,140,248,.15)', c5: 'rgba(245,158,11,.15)', c6: 'rgba(244,63,94,.15)' };
+    const ORB_BORDERS = { c1: 'rgba(16,185,129,.35)', c2: 'rgba(34,211,238,.35)', c3: 'rgba(0,212,170,.35)', c4: 'rgba(129,140,248,.35)', c5: 'rgba(245,158,11,.35)', c6: 'rgba(244,63,94,.35)' };
+    const ORB_TEXT = { c1: '#10b981', c2: '#22d3ee', c3: '#00d4aa', c4: '#818cf8', c5: '#f59e0b', c6: '#f43f5e' };
+    const TAG_STYLES = {
+      't-green': 'background:rgba(16,185,129,.1);color:#10b981;border:1px solid rgba(16,185,129,.2)',
+      't-cyan': 'background:rgba(34,211,238,.1);color:#22d3ee;border:1px solid rgba(34,211,238,.2)',
+      't-teal': 'background:rgba(0,212,170,.1);color:#00d4aa;border:1px solid rgba(0,212,170,.2)',
+      't-purple': 'background:rgba(129,140,248,.1);color:#818cf8;border:1px solid rgba(129,140,248,.2)',
+      't-amber': 'background:rgba(245,158,11,.1);color:#f59e0b;border:1px solid rgba(245,158,11,.2)',
+      't-coral': 'background:rgba(244,63,94,.1);color:#f43f5e;border:1px solid rgba(244,63,94,.2)',
+    };
+
+    const FEATURES = [
+      { icon: '🤖', title: '১. অ্যাডাপ্টিভ AI টিউটর', body: 'Bangla AI Tutor প্রতিটি শিক্ষার্থীর মেধার সাথে নিজেকে মানিয়ে নেয়। কোনো বিষয় না বুঝলে ধাপে ধাপে সহজ বাংলায় বুঝিয়ে দেয়। Web Speech API সমর্থিত ভয়েস ইনপুট ও রিপ্লাই আছে।' },
+      { icon: '🎯', title: '২. AI Exam Prep Engine', body: 'Item Response Theory (IRT 2PL) মডেল চালিত adaptive quiz। সঠিক উত্তরে কঠিন প্রশ্ন, ভুলে সহজ — শিক্ষার্থীর সঠিক theta (θ) পরিমাপ করে।' },
+      { icon: '🩹', title: '৩. Remedial Learning Engine', body: 'কোনো টপিকে ভুল করলে সেই Learning Gap চিহ্নিত করে dashboard-এ বিশেষ remedial lesson ও অতিরিক্ত অনুশীলন সাজিয়ে দেয়।' },
+      { icon: '📷', title: '৪. Multimodal Assistant', body: 'খাতার গণিত বা জীববিদ্যার চিত্র ছবি তুলে আপলোড করো। Laser Scan OCR Engine স্ক্যান করে ভুলত্রুটি ও ধারণা ব্যাখ্যা করে দেয়।' },
+      { icon: '📊', title: '৫. Learning Analytics Dashboard', body: 'HTML5 Canvas দ্বারা রেন্ডারকৃত Knowledge Graph ও Skill Radar Chart দিয়ে কোন বিষয়ে দক্ষতা কতটুকু তা চমৎকারভাবে দেখা যায়।' },
+      { icon: '🔌', title: '৬. Offline PWA Support', body: 'বাংলাদেশের বিদ্যুৎ ও ইন্টারনেট সমস্যার কথা বিবেচনা করে সম্পূর্ণ সিস্টেম PWA হিসেবে offline-ও কাজ করে। Real-time canvas simulation ও teaching aid আছে।' },
+    ];
+
+    // ── SUPABASE ──
+    const SUPABASE_URL = 'https://yrfwxfumkuowolshahte.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_w4WnMs3TJLBBLLTSmprZlg_elNiAtUU';
+    let selectedClass = 'Class 9-10', currentProfile = null;
+    const sb = {
+      h(t) { const h = { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY }; if (t) h['Authorization'] = 'Bearer ' + t; return h; },
+      async signIn(e, p) { const r = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', { method: 'POST', headers: this.h(), body: JSON.stringify({ email: e, password: p }) }); return r.json(); },
+      async signUp(e, p) { const r = await fetch(SUPABASE_URL + '/auth/v1/signup', { method: 'POST', headers: this.h(), body: JSON.stringify({ email: e, password: p }) }); return r.json(); },
+      async signOut(t) { await fetch(SUPABASE_URL + '/auth/v1/logout', { method: 'POST', headers: this.h(t) }).catch(() => { }); }
+    };
+    const session = {
+      get() { try { return JSON.parse(localStorage.getItem('ne_sess')) || null } catch { return null } },
+      set(d) { localStorage.setItem('ne_sess', JSON.stringify(d)) },
+      clear() { localStorage.removeItem('ne_sess'); localStorage.removeItem('ne_prof') }
+    };
+
+    // ── BUILD STEPPER ──
+    function buildStepper() {
+      const el = document.getElementById('stepper'); if (!el) return;
+      el.innerHTML = STEPS.map((s, i) => `
+      <div class="step">
+        <div class="step-left">
+          <div class="step-orb" style="background:${ORB_COLORS[s.orb]};border-color:${ORB_BORDERS[s.orb]};color:${ORB_TEXT[s.orb]}" onclick="toggleStep(${i})">${s.icon}</div>
+          ${i < STEPS.length - 1 ? `<div class="step-line" style="background:${ORB_BORDERS[s.orb]}"></div>` : ''}
+        </div>
+        <div class="step-body">
+          <div class="step-header${s.active ? ' open' : ''}" id="sh-${i}" onclick="toggleStep(${i})">
+            <div class="step-header-left">
+              <span class="step-tag" style="${TAG_STYLES[s.tagCls]}">${s.tag}</span>
+              <span class="step-name">${s.name}</span>
+            </div>
+            <span class="step-chevron${s.active ? ' open' : ''}" id="sc-${i}">▼</span>
+          </div>
+          <div class="step-content${s.active ? ' open' : ''}" id="sct-${i}">
+            <div class="step-inner">
+              <div class="step-desc">${s.desc}</div>
+              <div class="step-chips">${s.chips.map(c => `<span class="s-chip">${c}</span>`).join('')}</div>
+              ${s.link ? `<div class="step-link">${s.linkLabel} ${s.link}</div>` : ''}
+            </div>
+          </div>
+        </div>
+      </div>`).join('');
+    }
+
+    function toggleStep(i) {
+      const hdr = document.getElementById('sh-' + i);
+      const chev = document.getElementById('sc-' + i);
+      const cont = document.getElementById('sct-' + i);
+      const isOpen = cont.classList.contains('open');
+      // close all
+      STEPS.forEach((_, j) => {
+        document.getElementById('sh-' + j)?.classList.remove('open');
+        document.getElementById('sc-' + j)?.classList.remove('open');
+        document.getElementById('sct-' + j)?.classList.remove('open');
+      });
+      if (!isOpen) { hdr.classList.add('open'); chev.classList.add('open'); cont.classList.add('open'); }
+    }
+
+    // ── BUILD ACCORDION ──
+    function buildAccordion() {
+      const el = document.getElementById('accordion'); if (!el) return;
+      el.innerHTML = FEATURES.map((f, i) => `
+      <div class="acc-item" id="acc-${i}">
+        <div class="acc-head" onclick="toggleAcc(${i})">
+          <div class="acc-icon">${f.icon}</div>
+          <div class="acc-title">${f.title}</div>
+          <div class="acc-arr" id="aa-${i}">▼</div>
+        </div>
+        <div class="acc-body" id="ab-${i}">
+          <div class="acc-inner">${f.body}</div>
+        </div>
+      </div>`).join('');
+    }
+
+    function toggleAcc(i) {
+      const item = document.getElementById('acc-' + i);
+      const arr = document.getElementById('aa-' + i);
+      const body = document.getElementById('ab-' + i);
+      const isOpen = body.classList.contains('open');
+      // close all
+      FEATURES.forEach((_, j) => {
+        document.getElementById('acc-' + j)?.classList.remove('open');
+        document.getElementById('aa-' + j)?.classList.remove('open');
+        document.getElementById('ab-' + j)?.classList.remove('open');
+      });
+      if (!isOpen) { item.classList.add('open'); arr.classList.add('open'); body.classList.add('open'); }
+    }
+
+    // ── TABS ──
+    function switchTab(btn, panelId) {
+      const allBtns = btn.parentElement.querySelectorAll('.tab-btn');
+      const wrap = btn.closest('.tab-wrap');
+      allBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      wrap.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      wrap.querySelector('#' + panelId)?.classList.add('active');
+    }
+
+    // ── BCS TOGGLE ──
+    function toggleBcs() {
+      const body = document.getElementById('bcs-body');
+      const arr = document.getElementById('bcs-arr');
+      const open = body.classList.contains('open');
+      body.classList.toggle('open', !open);
+      arr.classList.toggle('open', !open);
+    }
+
+    // ── AUTH TAB ──
+    function switchAuthTab(t) {
+      document.getElementById('tab-login').classList.toggle('active', t === 'login');
+      document.getElementById('tab-reg').classList.toggle('active', t === 'reg');
+      document.getElementById('panel-login').classList.toggle('active', t === 'login');
+      document.getElementById('panel-reg').classList.toggle('active', t === 'reg');
+    }
+
+    function pickCls(btn, val) {
+      document.querySelectorAll('#cls-grid .class-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); selectedClass = val;
+    }
+
+    // ── AUTH ACTIONS ──
+    async function doLogin() {
+      const email = document.getElementById('li-email').value.trim();
+      const pass = document.getElementById('li-pass').value;
+      const err = document.getElementById('li-err');
+      err.classList.remove('show');
+      if (!email || !pass) { err.textContent = 'ইমেইল ও পাসওয়ার্ড দিন।'; err.classList.add('show'); return; }
+      localStorage.setItem('ne_redirect_email', email);
+      localStorage.setItem('ne_redirect_pass', pass);
+      window.location.href = 'nextedu.html#login';
+    }
+    async function doRegister() {
+      const name = document.getElementById('su-name').value.trim();
+      const email = document.getElementById('su-email').value.trim();
+      const pass = document.getElementById('su-pass').value;
+      const err = document.getElementById('su-err');
+      err.classList.remove('show');
+      if (!name || !email || !pass) { err.textContent = 'সব তথ্য পূরণ করুন।'; err.classList.add('show'); return; }
+      if (pass.length < 6) { err.textContent = 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষর।'; err.classList.add('show'); return; }
+      localStorage.setItem('ne_redirect_name', name);
+      localStorage.setItem('ne_redirect_email', email);
+      localStorage.setItem('ne_redirect_pass', pass);
+      localStorage.setItem('ne_redirect_class', selectedClass);
+      window.location.href = 'nextedu.html#register';
+    }
+    function runDemo() { window.location.href = 'nextedu.html#demo'; }
+    function runBcsDemo() { window.location.href = 'nextedu.html?demo=true&class=BCS'; }
+    function scrollToAuth() { document.getElementById('auth-section').scrollIntoView({ behavior: 'smooth' }); }
+
+    // ── DASHBOARD ──
+    function enterDashboard(p) {
+      const n = document.getElementById('dg-name-span'); if (n) n.textContent = p.name?.split(' ')[0] || 'বন্ধু';
+      const av = document.getElementById('dh-avatar'); if (av) av.textContent = p.initials || 'N';
+      const st = document.getElementById('dh-streak'); if (st) st.textContent = '🔥 ' + (p.streak || 0);
+      const xp = document.getElementById('ds-xp'); if (xp) xp.textContent = (p.xp || 0).toLocaleString();
+      const isBcs = p.bcs || p.class === 'BCS';
+      const ci = document.getElementById('cb-icon'); if (ci) ci.textContent = isBcs ? '🏆' : '📘';
+      const ct = document.getElementById('cb-title'); if (ct) ct.textContent = isBcs ? 'BCS Cadre Aspirant' : p.class + ' Student';
+      const cs = document.getElementById('cb-sub'); if (cs) cs.textContent = isBcs ? 'BCS Preliminary · 200 Marks' : 'SSC 2026 · Adaptive Learning Mode';
+      renderMiniPath(p.class); setGreeting(); showScreen('dashboard');
+    }
+    function renderMiniPath(cls) {
+      const el = document.getElementById('mini-path-list'); if (!el) return;
+      const paths = [
+        { icon: '🌱', name: 'Class 8 Foundation', pct: 100, color: '#10b981' },
+        { icon: '📘', name: 'Class 9-10 Core', pct: 72, color: '#22d3ee', active: cls === 'Class 9-10' || cls === 'SSC' },
+        { icon: '🚀', name: 'HSC Advanced', pct: cls === 'HSC' ? 45 : 0, color: '#00d4aa' },
+        { icon: '🎓', name: 'Admission Prep', pct: cls === 'Admission' ? 30 : 0, color: '#818cf8' },
+        { icon: '⚖️', name: 'Government Job', pct: 0, color: '#f59e0b' },
+        { icon: '🏆', name: 'BCS Preparation', pct: cls === 'BCS' ? 38 : 0, color: '#f43f5e', active: cls === 'BCS' },
+      ];
+      el.innerHTML = paths.map(p => `
+      <div class="pml-item" style="${p.active ? 'border-color:rgba(0,212,170,.3)' : ''}">
+        <div class="pml-orb" style="background:${p.color}22;border:1px solid ${p.color}44">${p.icon}</div>
+        <div class="pml-name">${p.name}</div>
+        <div class="pml-pct" style="color:${p.color}">${p.pct}%</div>
+      </div>`).join('');
+    }
+    function doLogout() {
+      const t = session.get()?.access_token;
+      if (t) sb.signOut(t).catch(() => { });
+      session.clear(); currentProfile = null;
+      showToast('লগ আউট হয়েছে! 👋', 'amber');
+      setTimeout(() => showScreen('landing'), 400);
+    }
+
+    // ── UTILITIES ──
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + id)?.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+    function showToast(msg, type = 'teal') {
+      const t = document.getElementById('toast'); if (!t) return;
+      t.textContent = msg;
+      t.style.color = type === 'amber' ? 'var(--amber)' : type === 'coral' ? 'var(--coral)' : 'var(--teal)';
+      t.style.borderColor = type === 'amber' ? 'rgba(245,158,11,.35)' : type === 'coral' ? 'rgba(244,63,94,.35)' : 'rgba(0,212,170,.35)';
+      t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2800);
+    }
+    function setGreeting() {
+      const h = new Date().getHours();
+      const el = document.getElementById('dg-time');
+      if (el) el.textContent = h < 12 ? 'GOOD MORNING' : h < 17 ? 'GOOD AFTERNOON' : 'GOOD EVENING';
+    }
+    function initParticles() {
+      const pc = document.getElementById('particles'); if (!pc) return;
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('div'); p.className = 'particle';
+        const sz = Math.random() * 3 + 1, col = Math.random() > .5 ? 'rgba(0,212,170,' : 'rgba(34,211,238,';
+        p.style.cssText = `width:${sz}px;height:${sz}px;background:${col}${(Math.random() * .3 + .06)});left:${Math.random() * 100}%;animation-duration:${Math.random() * 16 + 10}s;animation-delay:${Math.random() * -22}s;`;
+        pc.appendChild(p);
+      }
+    }
+    function applyTheme(theme, save = true) {
+      document.body.classList.remove('theme-light', 'theme-dark', 'theme-blue');
+      document.body.classList.add('theme-' + theme);
+      if (save) localStorage.setItem('ne_theme', theme);
+    }
+    function applyFontSize(size, save = true) {
+      document.body.classList.remove('font-normal', 'font-large', 'font-xl');
+      document.body.classList.add('font-' + size);
+      if (save) localStorage.setItem('ne_font_size', size);
+    }
+    function initSettings() {
+      const t = localStorage.getItem('ne_theme') || 'dark';
+      const f = localStorage.getItem('ne_font_size') || 'normal';
+      applyTheme(t, false); applyFontSize(f, false);
+      const ts = document.getElementById('themeSelector'); if (ts) ts.value = t;
+      const fs = document.getElementById('fontSizeSelector'); if (fs) fs.value = f;
+    }
+
+    // ── INIT ──
+    document.addEventListener('DOMContentLoaded', () => {
+      initParticles(); initSettings(); buildStepper(); buildAccordion(); setGreeting();
+      setTimeout(() => document.getElementById('loader').classList.add('hide'), 800);
+      const s = session.get();
+      if (s?.access_token) {
+        const p = JSON.parse(localStorage.getItem('ne_prof') || 'null');
+        if (p) { currentProfile = p; enterDashboard(p); }
+      }
+      // animate theta dot
+      setTimeout(() => { const d = document.getElementById('theta-dot'); if (d) d.style.left = '50%'; }, 1200);
+    });
+  </script>
+</body>
+
+</html>

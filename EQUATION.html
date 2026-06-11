@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নিউটনের সমীকরণ — Interactive Teaching Aid</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+    :root {
+      --font: 'Space Grotesk','Noto Sans Bengali',sans-serif;
+      --display: 'Syne',sans-serif;
+      --r: 14px; --rl: 20px; --rxl: 28px;
+    }
+
+    body.theme-light {
+      --bg: #FFFFFF;
+      --bg2: #F3F4F6;
+      --bg3: #E5E7EB;
+      --bg4: #FFFFFF;
+      --text: #111827;
+      --text1: #111827;
+      --text2: #6B7280;
+      --text3: #374151;
+      --muted: #9CA3AF;
+      --teal: #00A63E;
+      --teal2: #00B14F;
+      --cyan: #008F3A;
+      --purple: #1D4ED8;
+      --amber: #F59E0B;
+      --coral: #DC2626;
+      --emerald: #059669;
+      --pink: #DB2777;
+      --glass: rgba(243, 244, 246, 0.7);
+      --glass2: rgba(0, 166, 62, 0.04);
+      --glass3: rgba(0, 166, 62, 0.1);
+      --border: rgba(0, 0, 0, 0.08);
+      --border2: rgba(0, 166, 62, 0.25);
+      --border3: rgba(0, 166, 62, 0.45);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --hover: #E6F7ED;
+    }
+    body.theme-dark {
+      --bg: #050a14;
+      --bg2: #080e1c;
+      --bg3: #0d1525;
+      --bg4: #111d30;
+      --teal: #00d4aa;
+      --teal2: #00f5c8;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #818cf8;
+      --emerald: #10b981;
+      --pink: #f472b6;
+      --glass: rgba(255,255,255,0.03);
+      --glass2: rgba(255,255,255,0.055);
+      --glass3: rgba(255,255,255,0.09);
+      --border: rgba(255,255,255,0.065);
+      --border2: rgba(0,212,170,0.25);
+      --border3: rgba(0,212,170,0.45);
+      --text: #e8f0ff;
+      --text1: #e8f0ff;
+      --text2: #7a8fad;
+      --text3: #344661;
+      --muted: #7a8fad;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(0, 212, 170, 0.12);
+    }
+    body.theme-blue {
+      --bg: #0f172a;
+      --bg2: #1e293b;
+      --bg3: #334155;
+      --bg4: #475569;
+      --teal: #3b82f6;
+      --teal2: #60a5fa;
+      --cyan: #93c5fd;
+      --amber: #f59e0b;
+      --coral: #f43f5e;
+      --purple: #2563eb;
+      --emerald: #10b981;
+      --pink: #ec4899;
+      --glass: rgba(255,255,255,0.02);
+      --glass2: rgba(255,255,255,0.05);
+      --glass3: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(59, 130, 246, 0.25);
+      --border3: rgba(59, 130, 246, 0.45);
+      --text: #f8fafc;
+      --text1: #f8fafc;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --muted: #94a3b8;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+      --hover: rgba(59, 130, 246, 0.12);
+    }
+
+    /* Font Sizing Controls */
+    body {
+      --font-scale: 1;
+    }
+    body.font-normal { --font-scale: 1; }
+    body.font-large { --font-scale: 1.25; }
+    body.font-xl { --font-scale: 1.45; }
+
+    body, p, span, a, li, td, th, label, input, select, textarea, button, .feat-desc, .path-desc, .sc-count, .eq-card, .metric, .step {
+      font-size: calc(14px * var(--font-scale)) !important;
+    }
+    h1, .hero-title { font-size: calc(2.4rem * var(--font-scale)) !important; }
+    h2, .sec-title { font-size: calc(1.8rem * var(--font-scale)) !important; }
+    h3 { font-size: calc(1.4rem * var(--font-scale)) !important; }
+
+    /* Settings Controls Styling */
+    .settings-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .settings-select {
+      background: var(--glass3);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .settings-select:hover {
+      background: var(--hover);
+      border-color: var(--teal);
+    }
+    .settings-select option {
+      background: var(--bg2);
+      color: var(--text);
+    }
+
+    body.theme-light .hero {
+      background: linear-gradient(135deg, #F3F4F6, #E6F7ED);
+      border: 1px solid rgba(0, 166, 62, 0.15);
+      color: #111827;
+    }
+    body.theme-light .hero-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 166, 62, 0.12);
+      color: #111827;
+    }
+    body.theme-light .hero p {
+      color: #4b5563 !important;
+    }
+    body.theme-light .hero-card p {
+      color: #4b5563 !important;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Space Grotesk', "Noto Sans Bengali", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 30px 30px;
+      opacity: 0.35;
+      z-index: -2;
+    }
+
+    .container {
+      width: min(1440px, 95%);
+      margin: 0 auto;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.25;
+      z-index: -1;
+      animation: float 12s ease-in-out infinite;
+    }
+
+    .orb.a {
+      width: 220px;
+      height: 220px;
+      left: -60px;
+      top: 90px;
+      background: rgba(0, 212, 170, 0.15);
+    }
+
+    .orb.b {
+      width: 160px;
+      height: 160px;
+      right: 5%;
+      top: 320px;
+      background: rgba(34, 211, 238, 0.12);
+      animation-delay: -4s;
+    }
+
+    .orb.c {
+      width: 120px;
+      height: 120px;
+      right: 18%;
+      bottom: 80px;
+      background: rgba(129, 140, 248, 0.1);
+      animation-delay: -7s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+      50% { transform: translateY(-24px) translateX(14px) scale(1.06); }
+    }
+
+    header {
+      padding: 34px 0 18px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+      padding: 40px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(8, 14, 28, 0.8), rgba(13, 21, 37, 0.8));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      isolation: isolate;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0, 212, 170, 0.05);
+      animation: pulse 7s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    .hero::before {
+      width: 280px;
+      height: 280px;
+      right: -80px;
+      top: -80px;
+    }
+
+    .hero::after {
+      width: 170px;
+      height: 170px;
+      left: 40%;
+      bottom: -40px;
+      animation-delay: -3s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: .7; }
+      50% { transform: scale(1.14); opacity: 1; }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.25);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal2);
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Syne', sans-serif;
+      margin-top: 0;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--text) 30%, var(--teal2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      max-width: 62ch;
+      color: var(--text2);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.22s, box-shadow 0.22s, opacity 0.22s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-light {
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: #050a14;
+      box-shadow: 0 4px 20px rgba(0, 212, 170, 0.3);
+    }
+
+    .btn-glass {
+      color: var(--text);
+      background: var(--glass3);
+      border: 1px solid var(--border);
+    }
+
+    .btn-glass:hover {
+      border-color: var(--border2);
+      color: var(--teal);
+    }
+
+    .hero-card {
+      background: rgba(5, 10, 20, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .formula-box {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 800;
+      padding: 16px;
+      margin: 18px 0;
+      border-radius: 16px;
+      background: rgba(0, 212, 170, 0.08);
+      border: 1px solid rgba(0, 212, 170, 0.18);
+      color: var(--teal2);
+      animation: glow 3s ease-in-out infinite;
+      letter-spacing: 1px;
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 0 rgba(0, 212, 170, 0); transform: scale(1); }
+      50% { box-shadow: 0 0 20px rgba(0, 212, 170, 0.15); transform: scale(1.02); }
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(28px);
+      background: var(--bg);
+      opacity: 0.95;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--teal2);
+      background: linear-gradient(135deg, var(--teal2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text2);
+      background: var(--glass2);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      transition: all 0.22s;
+    }
+
+    .nav-links a:hover {
+      transform: translateY(-1px);
+      background: rgba(0, 212, 170, 0.08);
+      border-color: rgba(0, 212, 170, 0.28);
+      color: var(--teal2);
+    }
+
+    main {
+      padding: 28px 0 58px;
+    }
+
+    section {
+      margin: 28px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      grid-column: span 12;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border2);
+    }
+
+    .two-col {
+      grid-column: span 6;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .tag {
+      background: rgba(0, 212, 170, 0.08);
+      color: var(--teal2);
+      border: 1px solid rgba(0, 212, 170, 0.18);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .highlight {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(0, 212, 170, 0.04);
+      border: 1px solid rgba(0, 212, 170, 0.12);
+      border-left: 4px solid var(--teal);
+      color: var(--text2);
+    }
+
+    .list,
+    .steps,
+    .quiz-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .list li,
+    .steps li,
+    .quiz-item,
+    .note-box {
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid var(--border);
+    }
+
+    .law-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .law-card::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(129, 140, 248, 0.04);
+    }
+
+    .equation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .eq-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid var(--border);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .eq-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border2);
+    }
+
+    .eq-card strong {
+      display: block;
+      color: var(--teal2);
+      margin-bottom: 6px;
+    }
+
+    .eq-big {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--teal2);
+      margin: 8px 0;
+    }
+
+    .interactive-wrap {
+      display: grid;
+      gap: 18px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .control {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid var(--border);
+    }
+
+    .control label {
+      display: block;
+      font-size: 13px;
+      color: var(--text2);
+      margin-bottom: 8px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+      background: rgba(255, 255, 255, 0.05);
+      height: 6px;
+      border-radius: 3px;
+      outline: none;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--border2);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+    }
+
+    .result-box {
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(0, 212, 170, 0.03);
+      border: 1px solid rgba(0, 212, 170, 0.12);
+      border-left: 4px solid var(--teal);
+    }
+
+    .result-box h3 {
+      font-size: 16px;
+      color: var(--teal2);
+      margin-bottom: 10px;
+    }
+
+    .calc-line {
+      font-size: 1.06rem;
+      margin: 6px 0;
+      color: var(--text2);
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .progress>div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--cyan));
+      transition: width .25s ease;
+      box-shadow: 0 0 10px var(--teal);
+    }
+
+    .motion-stage {
+      min-height: 220px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      padding: 18px;
+    }
+
+    .track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 34px;
+      height: 6px;
+      background: linear-gradient(90deg, #344661, #1e293b);
+      border-radius: 3px;
+    }
+
+    .cart {
+      position: absolute;
+      left: 28px;
+      bottom: 42px;
+      width: 74px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      box-shadow: 0 0 20px rgba(0, 212, 170, 0.25);
+      transition: transform .2s linear;
+    }
+
+    .wheel,
+    .wheel2 {
+      position: absolute;
+      bottom: -8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 2px solid var(--teal);
+    }
+
+    .wheel { left: 10px; }
+    .wheel2 { right: 10px; }
+
+    .force-arrow {
+      position: absolute;
+      left: 110px;
+      bottom: 48px;
+      font-size: 32px;
+      color: var(--teal2);
+      transition: transform .2s ease;
+    }
+
+    .metrics {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: grid;
+      gap: 8px;
+      max-width: 70%;
+      z-index: 5;
+    }
+
+    .metric {
+      background: rgba(5, 10, 20, 0.75);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--glass2);
+      color: var(--text2);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      transition: all 0.22s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: #050a14;
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(0, 212, 170, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .step-calc {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .step {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      font-size: 13px;
+    }
+
+    .quiz-item button {
+      margin-top: 10px;
+      border: none;
+      background: linear-gradient(135deg, var(--teal), var(--cyan));
+      color: #050a14;
+      padding: 8px 16px;
+      font-size: 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s;
+    }
+
+    .quiz-item button:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .answer {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: rgba(0, 212, 170, 0.06);
+      border: 1px solid rgba(0, 212, 170, 0.12);
+      border-radius: 10px;
+      color: var(--teal2);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 0 42px;
+      font-size: 12px;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp .6s ease forwards;
+    }
+
+    .d1 { animation-delay: .08s; }
+    .d2 { animation-delay: .16s; }
+    .d3 { animation-delay: .24s; }
+    .d4 { animation-delay: .32s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 28px;
+      }
+
+      .two-col,
+      .three-col {
+        grid-column: span 12;
+      }
+
+      .controls,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero,
+      .card {
+        padding: 18px;
+      }
+
+      .formula-box {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="orb c"></div>
+
+  <header class="container fade-up">
+    <div class="hero">
+      <div>
+        <span class="badge">🧠 নিউটনের সমীকরণ • Interactive Teaching Aid</span>
+        <h1>নিউটনের Equation গুলো আরও interactive ভাবে শেখো</h1>
+        <p>
+          এখানে নিউটনের গতিসূত্র, বলের সমীকরণ, ত্বরণ, ভর, ওজন, ভরবেগ এবং motion equation গুলো
+          ধাপে ধাপে ব্যাখ্যা করা হয়েছে। তুমি slider নেড়ে মান বদলাতে পারবে, animation দেখতে পারবে,
+          আর প্রতিটি সূত্রের calculation step-by-step বুঝতে পারবে।
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#force-law">F = ma Explorer</a>
+          <a class="btn btn-glass" href="#motion-eq">Motion Equation দেখো</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>সবচেয়ে গুরুত্বপূর্ণ সূত্র</h3>
+        <div class="formula-box">F = m × a</div>
+        <p><strong>F</strong> = বল (Newton)</p>
+        <p><strong>m</strong> = ভর (kg)</p>
+        <p><strong>a</strong> = ত্বরণ (m/s²)</p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="container nav-wrap">
+      <div class="brand" onclick="window.location.href='nextedu.html'" style="cursor:pointer;">Next<span>Edu</span> Lab</div>
+      <div class="nav-links" style="display:flex; align-items:center; gap:8px;">
+        <a href="nextedu.html" style="border-color:var(--border2); color:var(--teal2);">← Dashboard</a>
+        <a href="Home.html" style="border-color:var(--border2); color:var(--purple);">🎈 Force Lab</a>
+        <a href="#overview">Overview</a>
+        <a href="#force-law">F = ma</a>
+        <a href="#weight">Weight</a>
+        <a href="#momentum">Momentum</a>
+        <a href="#motion-eq">Motion Eq</a>
+        <a href="#quiz">Quiz</a>
+        
+        <div class="settings-controls" style="margin-left:12px;">
+          <select id="themeSelector" class="settings-select theme-selector-btn" onchange="applyTheme(this.value)">
+            <option value="light">☀️ Light</option>
+            <option value="dark">🌙 Dark</option>
+            <option value="blue">🔵 Blue</option>
+          </select>
+          <select id="fontSizeSelector" class="settings-select font-selector-btn" onchange="applyFontSize(this.value)">
+            <option value="normal">A</option>
+            <option value="large">A+</option>
+            <option value="xl">A++</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="overview" class="grid">
+      <article class="card two-col fade-up d1">
+        <div class="section-title">
+          <h2>নিউটনের সমীকরণগুলো কী কী?</h2>
+          <span class="tag">Formula Map</span>
+        </div>
+        <div class="equation-grid">
+          <div class="eq-card">
+            <strong>বল</strong>
+            <div class="eq-big">F = ma</div>
+            ভর ও ত্বরণ জানা থাকলে বল নির্ণয় করা যায়।
+          </div>
+          <div class="eq-card">
+            <strong>ওজন</strong>
+            <div class="eq-big">W = mg</div>
+            ভর ও মহাকর্ষজ ত্বরণ থেকে ওজন পাওয়া যায়।
+          </div>
+          <div class="eq-card">
+            <strong>ভরবেগ</strong>
+            <div class="eq-big">p = mv</div>
+            ভর ও বেগের গুণফল হলো ভরবেগ।
+          </div>
+          <div class="eq-card">
+            <strong>ত্বরণ</strong>
+            <div class="eq-big">a = (v-u)/t</div>
+            প্রাথমিক ও শেষ বেগের পরিবর্তন দিয়ে ত্বরণ বের করা হয়।
+          </div>
+        </div>
+      </article>
+
+      <article class="card two-col fade-up d2">
+        <div class="section-title">
+          <h2>কীভাবে মনে রাখবে?</h2>
+          <span class="tag">Shortcut</span>
+        </div>
+        <ul class="list">
+          <li><strong>F = ma:</strong> বেশি mass হলে একই acceleration পেতে বেশি force লাগবে।</li>
+          <li><strong>W = mg:</strong> mass একই থাকলেও g বদলালে weight বদলায়।</li>
+          <li><strong>p = mv:</strong> mass বা velocity যেটাই বাড়ে, momentum তত বাড়ে।</li>
+          <li><strong>a = (v-u)/t:</strong> velocity যত দ্রুত বদলাবে, acceleration তত বেশি হবে।</li>
+          <li><strong>s = ut + 1/2 at²:</strong> uniformly accelerated motion-এর distance equation।</li>
+        </ul>
+        <div class="highlight">
+          <strong>মনে রাখার টিপ:</strong> Newton-এর বেশিরভাগ equation-এ “পরিবর্তন” আর “কারণ” এর সম্পর্ক থাকে।
+          যেমন, force থাকলে motion বদলায়, velocity বদলালে acceleration হয়।
+        </div>
+      </article>
+    </section>
+
+    <section id="force-law" class="grid">
+      <article class="card two-col law-card fade-up d1">
+        <div class="section-title">
+          <h2>F = ma Explorer</h2>
+          <span class="tag">Interactive</span>
+        </div>
+        <p>
+          নিউটনের দ্বিতীয় সূত্র অনুযায়ী, বস্তুর উপর প্রযুক্ত বল = ভর × ত্বরণ। নিচের slider নেড়ে দেখো
+          mass বা acceleration বদলালে force কীভাবে বদলায়।
+        </p>
+        <div class="interactive-wrap">
+          <div class="controls">
+            <div class="control">
+              <label><strong>ভর (m)</strong>: <span id="massVal">5</span> kg</label>
+              <input id="mass" type="range" min="1" max="30" value="5" />
+            </div>
+            <div class="control">
+              <label><strong>ত্বরণ (a)</strong>: <span id="accVal">2</span> m/s²</label>
+              <input id="acc" type="range" min="0" max="20" value="2" />
+            </div>
+            <div class="control">
+              <label><strong>সময় (demo)</strong>: <span id="timeVal">3</span> s</label>
+              <input id="time" type="range" min="1" max="10" value="3" />
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-box">
+              <h3>Calculation</h3>
+              <div class="calc-line">সূত্র: <strong>F = m × a</strong></div>
+              <div class="calc-line" id="forceLine">F = 5 × 2 = 10 N</div>
+              <div class="calc-line" id="velocityLine">v = u + at = 0 + 2 × 3 = 6 m/s</div>
+              <div class="calc-line" id="distanceLine">s = 0 + 1/2 × 2 × 3² = 9 m</div>
+              <div class="progress">
+                <div id="forceBar"></div>
+              </div>
+            </div>
+            <div class="motion-stage">
+              <div class="metrics">
+                <div class="metric" id="metricForce">বল: 10 N</div>
+                <div class="metric" id="metricAcc">ত্বরণ: 2 m/s²</div>
+                <div class="metric" id="metricDist">সরন: 9 m</div>
+              </div>
+              <div class="force-arrow" id="arrow">➜</div>
+              <div class="cart" id="cart">
+                <div class="wheel"></div>
+                <div class="wheel2"></div>
+              </div>
+              <div class="track"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card two-col fade-up d2">
+        <div class="section-title">
+          <h2>F = ma ধাপে ধাপে ব্যাখ্যা</h2>
+          <span class="tag">Detail</span>
+        </div>
+        <div class="step-calc">
+          <div class="step"><strong>Step 1:</strong> ভর (m) ঠিক করো। এটি বস্তুর inertia বোঝায়।</div>
+          <div class="step"><strong>Step 2:</strong> ত্বরণ (a) ঠিক করো। velocity কত দ্রুত বদলাচ্ছে, সেটা বোঝায়।</div>
+          <div class="step"><strong>Step 3:</strong> m × a গুণ করলেই force পাওয়া যায়।</div>
+          <div class="step"><strong>Step 4:</strong> একই acceleration দিতে mass যত বেশি হবে, force তত বেশি লাগবে।</div>
+          <div class="step"><strong>Step 5:</strong> একই force দিয়ে mass বাড়ালে acceleration কমে যাবে।</div>
+        </div>
+        <div class="highlight">
+          <strong>ধরো:</strong> 5 kg ভরের বস্তুকে 2 m/s² ত্বরণ দিতে 10 N বল লাগবে। কিন্তু 10 kg ভর হলে একই ত্বরণ দিতে 20
+          N বল লাগবে।
+        </div>
+      </article>
+    </section>
+
+    <section id="weight" class="grid">
+      <article class="card two-col law-card fade-up d2">
+        <div class="section-title">
+          <h2>W = mg Explorer</h2>
+          <span class="tag">Weight</span>
+        </div>
+        <p>ওজন হলো পৃথিবী বা অন্য কোনো গ্রহের মহাকর্ষ বলের কারণে বস্তু যে বল অনুভব করে।</p>
+        <div class="controls">
+          <div class="control">
+            <label><strong>ভর</strong>: <span id="wmassVal">10</span> kg</label>
+            <input id="wmass" type="range" min="1" max="100" value="10" />
+          </div>
+          <div class="control">
+            <label><strong>g</strong>: <span id="gVal">9.8</span> m/s²</label>
+            <input id="gRange" type="range" min="2" max="20" value="10" />
+          </div>
+          <div class="control">
+            <label><strong>গ্রহ নির্বাচন</strong></label>
+            <select id="planetSelect"
+              style="width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(203,213,225,.95);font:inherit;">
+              <option value="9.8">পৃথিবী</option>
+              <option value="1.6">চাঁদ</option>
+              <option value="3.7">মঙ্গল</option>
+              <option value="24.8">বৃহস্পতি</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box" style="margin-top:16px;">
+          <div class="calc-line" id="weightLine">W = 10 × 9.8 = 98 N</div>
+          <div class="calc-line" id="weightExplain">একই ভরের বস্তুর ওজন সব গ্রহে এক হয় না, কারণ g পরিবর্তিত হয়।</div>
+        </div>
+      </article>
+
+      <article class="card two-col fade-up d3">
+        <div class="section-title">
+          <h2>W = mg ব্যাখ্যা</h2>
+          <span class="tag">Concept</span>
+        </div>
+        <ul class="list">
+          <li><strong>m</strong> হলো ভর — এটি সব জায়গায় একই থাকে।</li>
+          <li><strong>g</strong> হলো মহাকর্ষজ ত্বরণ — এটি স্থানভেদে বদলায়।</li>
+          <li><strong>W</strong> হলো ওজন — তাই এটি গ্রহভেদে বদলায়।</li>
+          <li>চাঁদে g কম, তাই একই মানুষের ওজন চাঁদে কম হবে।</li>
+        </ul>
+        <div class="highlight">
+          <strong>মনে রাখো:</strong> Weight হলো force, তাই একক Newton। Mass-এর একক kg।
+        </div>
+      </article>
+    </section>
+
+    <section id="momentum" class="grid">
+      <article class="card two-col law-card fade-up d1">
+        <div class="section-title">
+          <h2>p = mv Explorer</h2>
+          <span class="tag">Momentum</span>
+        </div>
+        <div class="controls">
+          <div class="control">
+            <label><strong>ভর</strong>: <span id="pmassVal">4</span> kg</label>
+            <input id="pmass" type="range" min="1" max="20" value="4" />
+          </div>
+          <div class="control">
+            <label><strong>বেগ</strong>: <span id="velVal">5</span> m/s</label>
+            <input id="vel" type="range" min="0" max="30" value="5" />
+          </div>
+          <div class="control">
+            <label><strong>Impulse time</strong>: <span id="impTimeVal">2</span> s</label>
+            <input id="impTime" type="range" min="1" max="10" value="2" />
+          </div>
+        </div>
+        <div class="result-box" style="margin-top:16px;">
+          <div class="calc-line" id="momentumLine">p = 4 × 5 = 20 kg·m/s</div>
+          <div class="calc-line" id="impulseLine">যদি এই ভরবেগ 2 s সময়ে সৃষ্টি হয়, গড় বল ≈ 10 N</div>
+        </div>
+      </article>
+
+      <article class="card two-col fade-up d2">
+        <div class="section-title">
+          <h2>Momentum কেন গুরুত্বপূর্ণ?</h2>
+          <span class="tag">Detail</span>
+        </div>
+        <ul class="list">
+          <li>একই velocity-তে বেশি mass হলে momentum বেশি হবে।</li>
+          <li>একই mass-এ velocity বেশি হলে momentum বেশি হবে।</li>
+          <li>road safety-তে momentum গুরুত্বপূর্ণ, কারণ বেশি momentum থামাতে বেশি force বা time লাগে।</li>
+          <li>Impulse ≈ ভরবেগের পরিবর্তন, তাই force কমাতে collision time বাড়ানো হয়।</li>
+        </ul>
+        <div class="highlight">
+          Seat belt ও airbag collision time বাড়িয়ে force কমাতে সাহায্য করে।
+        </div>
+      </article>
+    </section>
+
+    <section id="motion-eq" class="card fade-up d2">
+      <div class="section-title">
+        <h2>Motion Equation Lab</h2>
+        <span class="tag">u, v, a, t, s</span>
+      </div>
+      <div class="tab-row">
+        <button class="tab-btn active" data-tab="tab1">v = u + at</button>
+        <button class="tab-btn" data-tab="tab2">s = ut + 1/2at²</button>
+        <button class="tab-btn" data-tab="tab3">v² = u² + 2as</button>
+      </div>
+
+      <div id="tab1" class="tab-panel active">
+        <p>এই সূত্রটি uniform acceleration-এর ক্ষেত্রে final velocity বের করতে ব্যবহার করা হয়।</p>
+        <div class="controls">
+          <div class="control">
+            <label>u (প্রাথমিক বেগ)</label>
+            <input id="u1" type="number" value="0" />
+          </div>
+          <div class="control">
+            <label>a (ত্বরণ)</label>
+            <input id="a1" type="number" value="3" />
+          </div>
+          <div class="control">
+            <label>t (সময়)</label>
+            <input id="t1" type="number" value="4" />
+          </div>
+        </div>
+        <div class="step-calc" id="tab1Steps"></div>
+      </div>
+
+      <div id="tab2" class="tab-panel">
+        <p>এই সূত্রটি acceleration থাকলে displacement বের করতে ব্যবহার করা হয়।</p>
+        <div class="controls">
+          <div class="control">
+            <label>u (প্রাথমিক বেগ)</label>
+            <input id="u2" type="number" value="2" />
+          </div>
+          <div class="control">
+            <label>a (ত্বরণ)</label>
+            <input id="a2" type="number" value="2" />
+          </div>
+          <div class="control">
+            <label>t (সময়)</label>
+            <input id="t2" type="number" value="5" />
+          </div>
+        </div>
+        <div class="step-calc" id="tab2Steps"></div>
+      </div>
+
+      <div id="tab3" class="tab-panel">
+        <p>সময় জানা না থাকলে এই সূত্রটি খুব কাজে লাগে।</p>
+        <div class="controls">
+          <div class="control">
+            <label>u (প্রাথমিক বেগ)</label>
+            <input id="u3" type="number" value="3" />
+          </div>
+          <div class="control">
+            <label>a (ত্বরণ)</label>
+            <input id="a3" type="number" value="4" />
+          </div>
+          <div class="control">
+            <label>s (সরন)</label>
+            <input id="s3" type="number" value="10" />
+          </div>
+        </div>
+        <div class="step-calc" id="tab3Steps"></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="grid">
+      <article class="card two-col fade-up d3">
+        <div class="section-title">
+          <h2>Concept Check</h2>
+          <span class="tag">Quiz</span>
+        </div>
+        <div class="quiz-list">
+          <div class="quiz-item">
+            <strong>১. 5 kg ভরের বস্তুর ত্বরণ 4 m/s² হলে force কত?</strong>
+            <button onclick="toggleAnswer('q1')">উত্তর</button>
+            <div class="answer" id="q1">F = ma = 5 × 4 = 20 N</div>
+          </div>
+          <div class="quiz-item">
+            <strong>২. কেন চাঁদে মানুষের ওজন কম?</strong>
+            <button onclick="toggleAnswer('q2')">উত্তর</button>
+            <div class="answer" id="q2">কারণ চাঁদে g-এর মান পৃথিবীর তুলনায় অনেক কম।</div>
+          </div>
+          <div class="quiz-item">
+            <strong>৩. momentum বাড়াতে mass না velocity—কোনটি বাড়ালেই হবে?</strong>
+            <button onclick="toggleAnswer('q3')">উত্তর</button>
+            <div class="answer" id="q3">দুটোর যেকোনো একটি বাড়ালেই momentum বাড়বে, কারণ p = mv।</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card two-col fade-up d4">
+        <div class="section-title">
+          <h2>শেষ কথা</h2>
+          <span class="tag">Summary</span>
+        </div>
+        <div class="note-box">
+          <strong>এই ওয়েবসাইটে যা শিখলে:</strong>
+          <ul>
+            <li>F = ma দিয়ে force নির্ণয়</li>
+            <li>W = mg দিয়ে weight নির্ণয়</li>
+            <li>p = mv দিয়ে momentum বুঝা</li>
+            <li>v = u + at, s = ut + 1/2at², v² = u² + 2as ব্যবহার</li>
+            <li>slider ও animation দিয়ে equation-এর effect visualise করা</li>
+          </ul>
+        </div>
+        <div class="highlight">
+          <strong>Teacher tip:</strong> এই সাইটটি classroom demo, smart board explanation, অথবা assignment
+          presentation—সব জায়গায় ব্যবহার করা যাবে।
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="footer container">
+    Design By Basunia(UFTB) নিউটনের equation গুলোকে আরও interactive এবং detail-এ বোঝানোর জন্য তৈরি করা ওয়েবসাইট।
+  </div>
+
+  <script>
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // Tabs
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Force Explorer
+    const mass = document.getElementById('mass');
+    const acc = document.getElementById('acc');
+    const time = document.getElementById('time');
+    const massVal = document.getElementById('massVal');
+    const accVal = document.getElementById('accVal');
+    const timeVal = document.getElementById('timeVal');
+    const forceLine = document.getElementById('forceLine');
+    const velocityLine = document.getElementById('velocityLine');
+    const distanceLine = document.getElementById('distanceLine');
+    const metricForce = document.getElementById('metricForce');
+    const metricAcc = document.getElementById('metricAcc');
+    const metricDist = document.getElementById('metricDist');
+    const forceBar = document.getElementById('forceBar');
+    const cart = document.getElementById('cart');
+    const arrow = document.getElementById('arrow');
+
+    function updateForceExplorer() {
+      const m = Number(mass.value);
+      const a = Number(acc.value);
+      const t = Number(time.value);
+      const F = m * a;
+      const u = 0;
+      const v = u + a * t;
+      const s = u * t + 0.5 * a * t * t;
+      const maxForce = 30 * 20;
+      const percent = (F / maxForce) * 100;
+      const moveX = Math.min(220, s * 8);
+
+      massVal.textContent = m;
+      accVal.textContent = a;
+      timeVal.textContent = t;
+      forceLine.textContent = `F = ${m} × ${a} = ${F} N`;
+      velocityLine.textContent = `v = u + at = 0 + ${a} × ${t} = ${v.toFixed(1)} m/s`;
+      distanceLine.textContent = `s = 0 + 1/2 × ${a} × ${t}² = ${s.toFixed(1)} m`;
+      metricForce.textContent = `বল: ${F.toFixed(1)} N`;
+      metricAcc.textContent = `ত্বরণ: ${a.toFixed(1)} m/s²`;
+      metricDist.textContent = `সরন: ${s.toFixed(1)} m`;
+      forceBar.style.width = `${percent}%`;
+      cart.style.transform = `translateX(${moveX}px)`;
+      arrow.style.transform = `scale(${1 + percent / 200})`;
+    }
+    [mass, acc, time].forEach(el => el.addEventListener('input', updateForceExplorer));
+    updateForceExplorer();
+
+    // Weight Explorer
+    const wmass = document.getElementById('wmass');
+    const gRange = document.getElementById('gRange');
+    const planetSelect = document.getElementById('planetSelect');
+    const wmassVal = document.getElementById('wmassVal');
+    const gVal = document.getElementById('gVal');
+    const weightLine = document.getElementById('weightLine');
+    const weightExplain = document.getElementById('weightExplain');
+
+    function syncPlanetToRange() {
+      gRange.value = Math.round(Number(planetSelect.value));
+      updateWeight();
+    }
+
+    function updateWeight(fromRange = true) {
+      const m = Number(wmass.value);
+      let g = Number(gRange.value);
+      if (!fromRange) g = Number(planetSelect.value);
+      wmassVal.textContent = m;
+      gVal.textContent = g.toFixed(1);
+      const W = m * g;
+      weightLine.textContent = `W = ${m} × ${g.toFixed(1)} = ${W.toFixed(1)} N`;
+      weightExplain.textContent = `m স্থির থাকলেও g = ${g.toFixed(1)} হলে ওজন ${W.toFixed(1)} N হয়।`;
+    }
+
+    wmass.addEventListener('input', () => updateWeight(true));
+    gRange.addEventListener('input', () => updateWeight(true));
+    planetSelect.addEventListener('change', () => {
+      gRange.value = Number(planetSelect.value);
+      updateWeight(false);
+    });
+    updateWeight(true);
+
+    // Momentum Explorer
+    const pmass = document.getElementById('pmass');
+    const vel = document.getElementById('vel');
+    const impTime = document.getElementById('impTime');
+    const pmassVal = document.getElementById('pmassVal');
+    const velVal = document.getElementById('velVal');
+    const impTimeVal = document.getElementById('impTimeVal');
+    const momentumLine = document.getElementById('momentumLine');
+    const impulseLine = document.getElementById('impulseLine');
+
+    function updateMomentum() {
+      const m = Number(pmass.value);
+      const v = Number(vel.value);
+      const t = Number(impTime.value);
+      const p = m * v;
+      const avgF = t === 0 ? 0 : p / t;
+      pmassVal.textContent = m;
+      velVal.textContent = v;
+      impTimeVal.textContent = t;
+      momentumLine.textContent = `p = ${m} × ${v} = ${p} kg·m/s`;
+      impulseLine.textContent = `যদি এই ভরবেগ ${t} s সময়ে তৈরি হয়, গড় বল ≈ ${(avgF).toFixed(1)} N`;
+    }
+    [pmass, vel, impTime].forEach(el => el.addEventListener('input', updateMomentum));
+    updateMomentum();
+
+    // Motion equations
+    const u1 = document.getElementById('u1');
+    const a1 = document.getElementById('a1');
+    const t1 = document.getElementById('t1');
+    const tab1Steps = document.getElementById('tab1Steps');
+
+    function updateTab1() {
+      const u = Number(u1.value);
+      const a = Number(a1.value);
+      const t = Number(t1.value);
+      const v = u + a * t;
+      tab1Steps.innerHTML = `
+        <div class="step"><strong>সূত্র:</strong> v = u + at</div>
+        <div class="step"><strong>মান বসাই:</strong> v = ${u} + (${a} × ${t})</div>
+        <div class="step"><strong>গণনা:</strong> v = ${u} + ${a * t}</div>
+        <div class="step"><strong>উত্তর:</strong> v = ${v.toFixed(2)} m/s</div>
+      `;
+    }
+    [u1, a1, t1].forEach(el => el.addEventListener('input', updateTab1));
+    updateTab1();
+
+    const u2 = document.getElementById('u2');
+    const a2 = document.getElementById('a2');
+    const t2 = document.getElementById('t2');
+    const tab2Steps = document.getElementById('tab2Steps');
+
+    function updateTab2() {
+      const u = Number(u2.value);
+      const a = Number(a2.value);
+      const t = Number(t2.value);
+      const s = u * t + 0.5 * a * t * t;
+      tab2Steps.innerHTML = `
+        <div class="step"><strong>সূত্র:</strong> s = ut + 1/2at²</div>
+        <div class="step"><strong>মান বসাই:</strong> s = (${u} × ${t}) + 1/2 × ${a} × ${t}²</div>
+        <div class="step"><strong>গণনা:</strong> s = ${u * t} + ${0.5 * a * t * t}</div>
+        <div class="step"><strong>উত্তর:</strong> s = ${s.toFixed(2)} m</div>
+      `;
+    }
+    [u2, a2, t2].forEach(el => el.addEventListener('input', updateTab2));
+    updateTab2();
+
+    const u3 = document.getElementById('u3');
+    const a3 = document.getElementById('a3');
+    const s3 = document.getElementById('s3');
+    const tab3Steps = document.getElementById('tab3Steps');
+
+    function updateTab3() {
+      const u = Number(u3.value);
+      const a = Number(a3.value);
+      const s = Number(s3.value);
+      const v2 = (u * u) + (2 * a * s);
+      const v = Math.sqrt(Math.max(v2, 0));
+      tab3Steps.innerHTML = `
+        <div class="step"><strong>সূত্র:</strong> v² = u² + 2as</div>
+        <div class="step"><strong>মান বসাই:</strong> v² = ${u}² + 2 × ${a} × ${s}</div>
+        <div class="step"><strong>গণনা:</strong> v² = ${u * u} + ${2 * a * s} = ${v2}</div>
+        <div class="step"><strong>উত্তর:</strong> v = √${v2} = ${v.toFixed(2)} m/s</div>
+      `;
+    }
+    [u3, a3, s3].forEach(el => el.addEventListener('input', updateTab3));
+    updateTab3();
+
+    // Theme & FontSize Script
+    function initSettings() {
+      const savedTheme = localStorage.getItem('ne_theme') || 'light';
+      const savedFontSize = localStorage.getItem('ne_font_size') || 'normal';
+      applyTheme(savedTheme, false);
+      applyFontSize(savedFontSize, false);
+      
+      const tSel = document.getElementById('themeSelector');
+      const fSel = document.getElementById('fontSizeSelector');
+      if (tSel) tSel.value = savedTheme;
+      if (fSel) fSel.value = savedFontSize;
+    }
+
+    function applyTheme(theme, save = true) {
+      document.body.classList.remove('theme-light', 'theme-dark', 'theme-blue');
+      document.body.classList.add('theme-' + theme);
+      if (save) {
+        localStorage.setItem('ne_theme', theme);
+      }
+      document.querySelectorAll('.theme-selector-btn').forEach(sel => {
+        sel.value = theme;
+      });
+    }
+
+    function applyFontSize(size, save = true) {
+      document.body.classList.remove('font-normal', 'font-large', 'font-xl');
+      document.body.classList.add('font-' + size);
+      if (save) {
+        localStorage.setItem('ne_font_size', size);
+      }
+      document.querySelectorAll('.font-selector-btn').forEach(sel => {
+        sel.value = size;
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', initSettings);
+  </script>
+</body>
+
+</html>
